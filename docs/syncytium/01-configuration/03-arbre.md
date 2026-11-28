@@ -448,7 +448,9 @@ dossier. Il y a quatre dossiers possibles :
 - `beta/`, sur le staging ;
 - `production/`, sur la production ;
 - `deprecated/`, les versions dépréciées, conservées ;
-- `forbidden/`, les versions interdites, conservées.
+- `forbidden/`, les versions interdites, conservées. Une version que
+  l'on quitte par une restauration y est déplacée : sans ce geste, le
+  moteur y retournerait (D2194).
 
 Il n'y a pas de dossier `sandbox/` (D2165, D2167). Une version `beta`
 fonctionne dans une sandbox, l'environnement que son statut désigne :

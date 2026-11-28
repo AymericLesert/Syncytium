@@ -1405,9 +1405,11 @@ d'écran. *(D346, amendé par D803 ; D1625, D1627)*
 historique : par l'administrateur seul, sous condition, tracée ; elle est
 elle-même une modification, historisée. La restauration d'une **version**,
 après une bascule, fait pointer Syncytium vers l'instance de la version
-antérieure et vers la version d'ingestion correspondante : son coût est
+antérieure et vers la version ingérée correspondante : son coût est
 infime, mais les données traitées depuis la bascule sont perdues.
-*(D171, D678, D2136)*
+L'administrateur déplace ensuite le dossier de la version quittée vers
+`forbidden/` : sans ce geste, le moteur y retournerait.
+*(D171, D678, D2136, D2194)*
 
 **Résumé** (`summary:`) — L'enregistrement en bref, petit par principe :
 il se déploie depuis une référence. Il n'existe que déclaré.

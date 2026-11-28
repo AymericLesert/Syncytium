@@ -513,10 +513,23 @@ socle (D574).
 | le geste | un coût infime : un changement de référence, sans copie ni reconstruction |
 | les données | dans le pire des cas, celles qui ont été traitées depuis la bascule sont perdues |
 
+La restauration ne suffit pas seule. Le dossier de la version quittée
+est toujours à sa place, et l'application rejoint la version la plus
+élevée de son statut (D801) : le moteur y retournerait à la prochaine
+période de faible affluence. L'administrateur déplace donc ce dossier
+vers `versions/forbidden/` (D2194). C'est un geste de fichier, comme
+toute transition d'une version : de `production` vers `forbidden`
+(D344).
+
 Dans l'entrepôt (le cas 5), la version 1.0.0.1 bascule dans la nuit du
-mardi au mercredi. Le jeudi, l'administrateur revient à la 1.0.0.0.
-L'application retrouve aussitôt ses données de l'instant de la
-bascule ; ce qui a été saisi depuis est perdu.
+mardi au mercredi. Le jeudi :
+
+- l'administrateur revient à la 1.0.0.0. L'application retrouve
+  aussitôt ses données de l'instant de la bascule ; ce qui a été saisi
+  depuis est perdu ;
+- il déplace le dossier `v1.0.0.1/` de `versions/production/` vers
+  `versions/forbidden/`. La nuit suivante, le moteur ne remigre pas ;
+- le concepteur corrige, et dépose une 1.0.0.2.
 
 Chaque instance porte sa version dans une table système : c'est
 [l'estampille](02-ingestion.md#lestampille), et rien n'est à deviner

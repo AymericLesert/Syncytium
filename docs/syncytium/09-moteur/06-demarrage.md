@@ -219,8 +219,9 @@ situations un compte à part, le compte de secours. Il n'y en a qu'un
 
 Dans l'entrepôt (le cas 5), l'authentification passe par Azure AD. Un
 lundi matin, l'annuaire ne répond plus : l'administrateur entre par le
-compte de secours. C'est le même compte qui a servi à l'installation,
-pour créer le premier administrateur.
+compte de secours, qui s'est activé de lui-même. C'est le bris de
+glace. C'est aussi le compte qui a servi à l'installation, pour créer
+le premier administrateur.
 
 ## Les trois secours
 
@@ -231,8 +232,12 @@ trois. Chacun répond à une situation, et tous s'ouvrent par lui
 | Le secours | La situation | Ce qu'il ouvre |
 |---|---|---|
 | l'amorçage | aucun compte administrateur n'existe | l'application en service |
-| le bris de glace | l'authentification ne répond plus | l'application en service |
-| le mode safe | l'annuaire, le SSO ou les droits sont hors d'usage | le module d'administration seul, au lancement |
+| le bris de glace | l'authentification ne répond plus : l'annuaire est muet, le SSO est cassé | l'application en service |
+| le mode safe | le bris de glace ne suffit pas : les droits sont verrouillés, la configuration est cassée | le module d'administration seul, au lancement |
+
+Quand l'authentification manque, le bris de glace vient donc d'abord
+(D2192) : le compte de secours s'active de lui-même, dans l'application
+en service. Le mode safe ne sert que si cela ne suffit pas.
 
 ### L'amorçage
 
@@ -266,9 +271,11 @@ décide (D81) :
 > l'application : le module d'administration seul, ouvert au compte de
 > secours ([glossaire](../../glossaire.md)).
 
-L'annuaire est injoignable, le SSO est cassé, ou les droits ont été
-verrouillés par erreur : plus personne n'entre, pas même pour réparer.
-Le mode safe est la porte de secours de cette situation (D718) :
+Le bris de glace ouvre l'application quand l'annuaire est injoignable,
+ou le SSO cassé. Il ne suffit pas toujours : les droits ont été
+verrouillés par erreur, ou la configuration est cassée, et plus
+personne n'entre, pas même pour réparer. Le mode safe est la porte de
+secours de cette situation (D718, D2192) :
 
 | Ce qui le caractérise | Le détail |
 |---|---|

@@ -90,6 +90,11 @@ local).
 
 ### Le mode safe (D718)
 
+*Depuis le 28/11/2026 (D2192)* : quand l'authentification manque, le
+bris de glace vient d'abord, dans l'application en service ; le mode
+safe ne sert que s'il ne suffit pas, les droits verrouillés ou la
+configuration cassée.
+
 **La porte de secours** — quand l'annuaire est injoignable, le SSO
 cassé ou les droits verrouillés par erreur : **un mode d'exécution
 au lancement** de l'application (jamais atteignable depuis

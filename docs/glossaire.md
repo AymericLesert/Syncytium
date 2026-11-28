@@ -118,7 +118,9 @@ jamais. *(D601, D1605)*
 
 **Bris de glace** — L'activation du compte de secours quand
 l'authentification est indisponible ; indépendant de tout connecteur
-externe, toujours audité et alerté. *(D81, D2163)*
+externe, toujours audité et alerté. Il vient d'abord quand l'annuaire
+ou le SSO ne répond plus : le mode safe ne sert que s'il ne suffit pas.
+*(D81, D2163, D2192)*
 
 **Cache d'une migration** (`cache`) — Le mécanisme qui garde des valeurs
 le temps d'un passage. Il n'y en a qu'un, et deux façons de l'utiliser :
@@ -1008,8 +1010,9 @@ garantit que la transaction des mises à jour reste cohérente d'un bout
 
 **Mode safe** — Un mode d'exécution choisi au lancement de
 l'application : le module d'administration seul, ouvert au compte de
-secours. La porte de secours quand l'annuaire, le SSO ou les droits
-sont hors d'usage ; toujours tracé. *(D718, D745, D2163)*
+secours. La porte de secours quand le bris de glace ne suffit pas :
+les droits sont verrouillés, la configuration est cassée ; toujours
+tracé. *(D718, D745, D2163, D2192)*
 
 **Mode d'un champ** (`mode`) — Son mode d'écriture : modifiable
 (`editable`), lecture seule (`read-only`), écrit une fois pour toutes

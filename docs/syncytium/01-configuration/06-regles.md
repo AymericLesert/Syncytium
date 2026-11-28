@@ -48,7 +48,6 @@ La description se vérifie en entier à l'ingestion, avant de servir
   (D1029) ;
 - une référence de fichier non marquée `~{…}` (D956), un fichier absent,
   une clé de configuration inconnue ;
-- un secret en clair dans le `.env` (D902) ;
 - `alias:` écrit sur un connecteur storage dont la classe ne sait pas
   publier de nom stable (D2171) ;
 - sous `beta`, un `from:` qui nomme une version absente ; sous
@@ -80,6 +79,10 @@ La description se vérifie en entier à l'ingestion, avant de servir
   exemple (D2012) ;
 - deux règles d'un même processus de migration qui portent le même
   `name:` (D2016).
+
+Un secret en clair dans le `.env` se refuse ailleurs : au démarrage de
+l'instance, qu'il empêche (D902). Voir
+[les vérifications du démarrage](../09-moteur/06-demarrage.md#les-vérifications-du-démarrage).
 
 Une alerte signale sans refuser :
 

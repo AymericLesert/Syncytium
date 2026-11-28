@@ -89,7 +89,7 @@ porte les fichiers du chapitre que l'auteur relit.
 
 | # | Le chapitre | Les documents d'aujourd'hui | La destination | La lecture | La réorganisation |
 |---|---|---|---|---|---|
-| 1 | **La configuration et son écriture** | `configuration.md` | `syncytium/01-configuration/` | fait le 29/10/2026 (13 points, D1528–D1540) | fait le 29/10/2026 (six fichiers, D1541) ; réécrite le 29/10/2026 (D1542–D1544), illustrée le 08/11/2026 (D1854, validée D1862) ; la dépréciation d'un élément ajoutée le 10/11/2026 (D1874, D1875), à relire ; reprise du temps 4 au temps 7 de la compétence (D2189) : la relecture de l'auteur attendue depuis le 28/11/2026, six fichiers à lire |
+| 1 | **La configuration et son écriture** | `configuration.md` | `syncytium/01-configuration/` | fait le 29/10/2026 (13 points, D1528–D1540) | fait le 29/10/2026 (six fichiers, D1541) ; réécrite le 29/10/2026 (D1542–D1544), illustrée le 08/11/2026 (D1854, validée D1862) ; la dépréciation d'un élément ajoutée le 10/11/2026 (D1874, D1875), à relire ; reprise du temps 4 au temps 7 de la compétence (D2189) : la relecture de l'auteur en cours depuis le 28/11/2026 (D2197), six fichiers à lire |
 | 2 | **Le modèle et les types** | `entity.md`, `types.md` | `syncytium/02-modele/` | fait le 30/10/2026 (25 points, D1549–D1560) | fait le 30/10/2026 (huit fichiers, D1561) ; réécrite le 30/10/2026 (D1562, les définitions), illustrée le 08/11/2026 (D1855, D1859, validée D1862) ; la dépréciation d'un élément ajoutée le 10/11/2026 (D1874, D1875), à relire ; à reprendre du temps 4 au temps 7 de la compétence (D2189) |
 | 3 | **Le langage d'expression** | le registre ; `syncytium/02-modele/types.md` (la signature des types) ; `syncytium/01-configuration/mecanismes.md` §2.7 | `syncytium/03-langage/` | fait le 31/10/2026 (13 points, D1565–D1584) | fait le 31/10/2026 (quatre fichiers, D1586) ; réécrite le 31/10/2026 ; à reprendre du temps 4 au temps 7 de la compétence (D2189) |
 | 4 | **Les surfaces et les composants** | `composants.md` | `syncytium/04-composants/` | fait le 01/11/2026 (21 points, D1593–D1645) | fait le 01/11/2026 (sept fichiers, D1646) ; réécrite le 01/11/2026, relue (D1647–D1656), illustrée le 08/11/2026 (D1856, D1860, validée D1862) ; la dépréciation d'un élément ajoutée le 10/11/2026 (D1874, D1875), à relire ; à reprendre du temps 4 au temps 7 de la compétence (D2189) |
@@ -123,8 +123,8 @@ Le chapitre 1, la configuration et son écriture — repris dans la compétence
 `doc-coauthoring`, du temps 4 au temps 7 (D2189) : l'auteur relit les
 chapitres 1 à 8, faits dans les trois temps, avec ses commentaires et ses
 compléments ; chaque chapitre se réécrit, il le valide, un lecteur tiers le
-lit en dernier (D2133). Un chapitre à la fois, le chapitre 1 d'abord, *en
-proposition* : l'auteur peut en ouvrir un autre, la table le suit. Sa vision
+lit en dernier (D2133). Un chapitre à la fois : l'auteur a ouvert la
+relecture du chapitre 1 le 28/11/2026 (D2197). Sa vision
 globale (D1787) : la forme de la configuration d'abord — sa nature, puis les
 mécanismes qui reviennent partout (1–2) ; vient l'arbre des fichiers, du
 projet à ce qu'une version porte (3–4) ; puis ce que le socle décide et ce

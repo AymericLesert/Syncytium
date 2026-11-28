@@ -55,13 +55,14 @@ Elles disent le temps en cours et l'état de chaque point. Reprendre là, sans
 refaire un temps déjà fait, sans sauter le suivant.
 
 Les chapitres 1 à 8 ont été faits avant l'essai, dans les trois temps : la
-lecture point par point, la réorganisation, la réécriture. Ils sont repris
-au temps 4 (D2189) : la relecture de l'auteur, la réécriture, sa
-validation, le lecteur tiers. *En proposition, miens* : les temps 1 à 3 ne
-se refont pas pour eux, et aucune page d'arbitrages ne s'écrit ; un écart
-que la relecture révèle se présente comme un arbitrage tardif, dans la
-forme de `references/gabarit-arbitrage.md` ; un chapitre à la fois, dans
-l'ordre des numéros, sauf si l'auteur en ouvre un autre.
+lecture point par point, la réorganisation, la réécriture. L'auteur les a
+relus et validés dans cette ancienne méthode : ils passent au seul temps 7,
+le lecteur tiers, lancé sur les huit à la fois (D2201, qui amende D2189).
+*En proposition, miens* : les rapports se trient chapitre par chapitre, une
+décision par chapitre ; un défaut de sens que le lecteur révèle se présente
+comme un arbitrage tardif, dans la forme de
+`references/gabarit-arbitrage.md`, un point à la fois ; la table des points
+porte alors un point par chapitre.
 
 ## 1. Ouvrir
 

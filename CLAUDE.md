@@ -126,8 +126,8 @@ l'auteur, qui arbitre, et Claude, qui propose, consigne et met en forme.
   valider ; un lecteur tiers le lit en dernier** (D2131, D2133) ; la
   compétence `doc-coauthoring`, dans `.claude/skills/`, tient l'ordre
   des sept temps. **Les chapitres 1 à 8, faits dans les trois temps,
-  sont repris du temps 4 au temps 7** (D2189) : la relecture de
-  l'auteur, la réécriture, sa validation, le lecteur tiers.
+  relus et validés par l'auteur dans cette ancienne méthode, passent
+  au seul temps 7, le lecteur tiers** (D2189, D2201).
 - Un chapitre dit **ce qui est**, pas ce qui a été : l'historique reste au
   registre (D1822 — l'histoire est le récit du projet, `docs/histoire/`) ; les décisions sont citées entre parenthèses, elles
   renverront aux ADR.

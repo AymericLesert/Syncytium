@@ -7,9 +7,9 @@
 
 Avant de servir le premier écran, le moteur s'assure qu'il peut le
 faire sans risque : ses secrets sont chiffrés, il est servi en HTTPS,
-il sait alerter l'administrateur, et la base est à la version qu'il
-attend. Si une de ces vérifications échoue, il ne démarre pas, et il
-dit pourquoi. Un moteur s'arrête aussi, parfois sans prévenir : il lui
+il sait alerter l'administrateur, la base est à la version qu'il
+attend, et le dossier des versions est cohérent. Si une de ces
+vérifications échoue, il ne démarre pas, et il dit pourquoi. Un moteur s'arrête aussi, parfois sans prévenir : il lui
 faut alors redémarrer proprement. Reste un cas à part : celui où ce qui
 manque est justement ce qui permet d'entrer, l'annuaire ou
 l'authentification. Un compte de secours y répond, qui ouvre trois
@@ -123,7 +123,8 @@ Ses gestes, dans l'ordre :
 Dans l'entrepôt (le cas 5), un arrêt demandé à 2 h 05 surprend le delta
 de la nuit. Tant qu'il n'a pas basculé, le passage est interrompu : rien
 de l'entrepôt n'est touché, et l'administrateur le relance au
-redémarrage.
+redémarrage. S'il bascule déjà, la bascule va à son terme : elle ne
+s'interrompt pas (D1077).
 
 ### La position de repli
 
@@ -140,7 +141,7 @@ contribue déjà :
 |---|---|
 | une migration de version | la migration est transactionnelle : la base reste dans l'état précédent, et l'instance en service n'a pas été touchée (D9, D1974) |
 | un passage de reprise | la bascule s'applique en entier, ou pas du tout ; avant elle, rien de l'existant n'est touché (D1041, D1044) |
-| une tâche | elle n'est pas rejouée d'elle-même : elle se relance depuis la supervision (D57) |
+| une tâche | elle n'est pas rejouée d'elle-même : elle se relance depuis la supervision des tâches, au chapitre 10 (D57) |
 
 ### Le redémarrage après un arrêt brutal
 
@@ -164,7 +165,8 @@ Ce que la vérification trouve, et ce que le moteur en fait :
 | le dossier interne d'une version en cours d'ingestion | il est supprimé : la relance ne part jamais d'une version partielle |
 
 Les trois suppressions suivent la même idée : ce qui était en
-construction est défait, puis refait en entier. Aucune ne touche à ce
+construction est défait, pour être refait en entier, par le moteur pour
+une version, par l'administrateur pour un passage. Aucune ne touche à ce
 qui sert : ni l'instance en service, ni la base de l'application, ni
 les versions déjà ingérées. Le dossier interne est décrit avec
 l'ingestion : voir [le dossier interne](02-ingestion.md#le-dossier-interne).
@@ -244,8 +246,9 @@ autres. Le compte de secours tient ce rôle (D33) :
 > l'authentification est indisponible
 > ([glossaire](../../glossaire.md)).
 
-Le compte de secours s'active aussi quand le connecteur
-d'authentification ne répond plus (D81) :
+Le compte de secours s'active aussi, de lui-même, quand le connecteur
+d'authentification ne répond plus : c'est la santé du connecteur qui le
+décide (D81) :
 
 - il ne dépend d'aucun connecteur externe ;
 - son activation est auditée, et elle déclenche une alerte : c'est un
@@ -271,9 +274,11 @@ Le mode safe est la porte de secours de cette situation (D718) :
 Une porte de secours n'est jamais une porte dérobée : le mode safe est
 toujours tracé.
 
-Le mode safe désactive toutes les conditions indispensables (D745).
-L'envoi d'un mail n'y est plus exigé pour démarrer : c'est le seul mode
-qui en soit exempté. Il sert précisément quand le reste manque.
+Le mode safe désactive les conditions indispensables (D745) : l'envoi
+d'un mail, la seule à ce jour, n'y est plus exigé pour démarrer. C'est
+le seul mode qui en soit exempté ; la classe `none` du `smtp`, elle, est
+une déclaration, non un mode. Il sert précisément quand le reste
+manque.
 
 Le quotidien des comptes, l'invitation, le mot de passe oublié, le
 verrouillage, relève de l'administration : il est au chapitre 10.

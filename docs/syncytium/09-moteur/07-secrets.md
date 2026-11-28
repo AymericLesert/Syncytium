@@ -8,7 +8,9 @@ Une application parle à une base, à un annuaire, à un service de
 messagerie : elle détient donc des mots de passe. Elle est servie à des
 navigateurs, et appelle d'autres systèmes : ses échanges peuvent être
 écoutés. Le moteur répond à ces deux risques par des règles simples,
-qu'aucune configuration ne peut assouplir. Ce fichier les suit : le
+que la configuration ne peut pas assouplir en silence : la seule
+exception, un appel en clair, se déclare et se voit. Ce fichier les
+suit : le
 patron unique des secrets, avec les trois gardes qui refusent une
 valeur en clair ; la rotation des clés ; le chiffrement en transit, que
 le reverse proxy assure ; ce que le moteur sert au navigateur ; et le
@@ -115,8 +117,9 @@ gardes se suivent :
 
 - **à l'initialisation**, le wizard demande les secrets et les chiffre
   lui-même ;
-- **avant le dépôt**, une compétence du projet Syncytium repère une
-  valeur laissée en clair, et la fait chiffrer (D2155). Elle complète
+- **avant le dépôt**, une compétence du projet Syncytium, un
+  savoir-faire écrit pour un assistant d'IA, repère une valeur laissée
+  en clair, et la fait chiffrer (D2155). Elle complète
   le refus du démarrage, elle ne le remplace pas ;
 - **au démarrage**, une valeur en clair, pour une variable qu'une clé
   marquée `*` référence, vaut refus de démarrer. Le moteur donne la
@@ -225,7 +228,9 @@ listen:
 Deux règles tiennent dans les deux cas :
 
 - **le certificat relève de l'infrastructure** : le moteur ne l'émet
-  pas, et ne le renouvelle pas ;
+  pas, et ne le renouvelle pas. Le certificat auto-signé du poste
+  informatique domestique est le seul que Syncytium fournit, une fois,
+  à l'initialisation ;
 - **au démarrage, le moteur vérifie qu'il est servi en HTTPS**. Servi
   en clair, il refuse de démarrer, et dit pourquoi.
 
@@ -244,7 +249,8 @@ Le moteur ne la laisse pas dormir dans un fichier :
 ## Ce que le moteur sert au navigateur
 
 Le navigateur est le lieu le plus exposé de l'application. Le moteur y
-tient quatre règles (D918).
+tient quatre règles (D918) : les origines autorisées, le rendu des
+valeurs saisies, l'échappement des gabarits, et un seul code tiers.
 
 ### Les origines autorisées
 
@@ -300,8 +306,8 @@ Deux niveaux ne se confondent pas (D706) :
 | le chiffrement du stockage : la base, le disque | l'infrastructure, non Syncytium |
 | le chiffrement d'une valeur | le type du champ |
 
-Chiffrer une valeur est un pouvoir de type. Le type qui l'a chiffre par
-ses fonctions de valeur, et déclare ce qu'il sait encore faire : la
+Chiffrer une valeur est un pouvoir de type. Le type qui a ce pouvoir
+chiffre par ses fonctions de valeur, et déclare ce qu'il sait encore faire : la
 recherche stricte au mieux, le tri perdu (D579, D582, D683). Le type
 `password` en est l'exemple (D463) : il s'écrit, il ne se relit pas, et
 seule son empreinte est gardée. Voir

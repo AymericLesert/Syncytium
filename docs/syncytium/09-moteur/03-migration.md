@@ -45,7 +45,7 @@ Les décisions citées entre parenthèses renvoient au
 
 ## Ce qui déclenche le mécanisme
 
-Toute version nouvelle ne migre pas. Le mécanisme part de l'une de
+Une version nouvelle ne migre pas toujours. Le mécanisme part de l'une de
 trois causes (D1969, D1979) :
 
 | La cause | Un exemple |
@@ -54,7 +54,9 @@ trois causes (D1969, D1979) :
 | des règles de transformation, écrites dans `exchange/` | une valeur renommée dans une liste (D1971) |
 | un changement de connecteur, dans un environnement | la base passe de MySQL à PostgreSQL |
 
-Sans aucune des trois, la version s'active sans migration. L'absence
+Sans aucune des trois, la version s'active sans migration : tout au
+plus le moteur vérifie-t-il, à blanc, que les données respectent une
+règle nouvelle. L'absence
 d'écart de structure ne suffit pas à l'écarter : une règle de
 transformation peut modifier les valeurs d'un champ sans toucher à sa
 forme (D1969). Un champ calculé, lui, ne touche jamais au stockage
@@ -81,7 +83,13 @@ Le moteur ne modifie donc pas l'instance en service : le modèle et ses
 données, tels que le connecteur les porte. Il construit le schéma de la
 nouvelle version dans la facette de stockage du connecteur, et le
 compare au schéma en production. Un schéma tenu en mémoire peut suffire
-à cette comparaison. Tout le reste en découle :
+à cette comparaison.
+
+Deux mots se précisent ici. « L'instance » est, dans tout ce fichier,
+l'instance de la base de données, non l'installation du client. Et
+« les deux facettes » sont deux états de la même facette, le stockage :
+celui de la version en service, celui de la nouvelle. Tout le reste en
+découle :
 
 <p align="center"><img src="schemas/migration.svg" alt="La migration de version : la comparaison des facettes et ses deux chemins"></p>
 
@@ -127,7 +135,8 @@ qu'un tiers porte encore `it` :
 - la vérification échoue sur cette valeur ;
 - le concepteur écrit, dans `exchange/`, la transformation qui la
   traduit ;
-- à l'essai suivant, le moteur prévoit une nouvelle instance : la
+- à l'essai suivant, sous un build incrémenté, le moteur prévoit une
+  nouvelle instance : la
   transformation y passe d'abord, la vérification ensuite.
 
 ## Les deux facettes diffèrent
@@ -163,7 +172,8 @@ changement de référence, que Syncytium tient (D2136) : voir
 
 Le plan de reprise suit le protocole d'une reprise : seule l'origine
 change. Ses correspondances se déduisent des deux descriptions, sans
-que le concepteur écrive rien (D632).
+que le concepteur écrive rien de plus que ses renommages et ses règles
+de transformation (D632).
 
 ## L'issue
 
@@ -174,7 +184,7 @@ Les deux chemins mènent à la même alternative (D1974) :
 | Le constat | Ce que fait le moteur |
 |---|---|
 | tout est correct | la version s'active ; quand une nouvelle instance a été créée, Syncytium bascule vers elle |
-| une erreur apparaît | c'est une erreur d'ingestion : la bascule est annulée, la nouvelle instance est supprimée |
+| une erreur apparaît | c'est une erreur d'ingestion : la bascule n'a pas lieu, la nouvelle instance est supprimée |
 
 La migration est transactionnelle (D9) : elle réussit entièrement, ou
 la base reste dans l'état précédent. Avant la bascule, revenir en
@@ -197,7 +207,8 @@ Une règle écrite par le concepteur se juge autrement. Dans une reprise,
 une formule qui range un texte trop long est refusée dès l'ingestion,
 avant toute donnée : voir
 [le texte trop long](../08-migration/05-controles.md#le-texte-trop-long).
-La migration de version, elle, n'a pas de formule : elle n'a que des
+Le plan de reprise d'une migration de version, lui, se déduit des deux
+descriptions : il n'a pas de formule à juger d'avance, il n'a que des
 données (D1977).
 
 ### Le défaut qui change
@@ -245,7 +256,7 @@ ne conserve pas les données est au chapitre 8 :
 
 Une migration de version se joue sans arrêter l'application (D801).
 Elle a pourtant un coût pour ceux qui travaillent : des tâches
-attendent, et la bascule suspend un instant les requêtes. Le moteur le
+attendent, et la bascule fait attendre un instant. Le moteur le
 réduit en trois temps : il choisit son moment, il met les tâches à
 l'abri, puis il laisse l'activité continuer pendant qu'il migre.
 
@@ -256,7 +267,7 @@ l'abri, puis il laisse l'activité continuer pendant qu'il migre.
 > ([glossaire](../../glossaire.md)).
 
 Une migration fait attendre : les tâches sont mises en pause, et la
-bascule suspend un instant les requêtes. Pour que cette attente touche
+bascule retient un instant les demandes. Pour que cette attente touche
 le moins de monde possible, le moteur ne migre pas dès le dépôt de la
 version : il attend une période de faible affluence (D7, D2163). Seule
 la migration attend : la description, elle, est contrôlée dès le dépôt
@@ -264,11 +275,12 @@ la migration attend : la description, elle, est contrôlée dès le dépôt
 
 Le moteur choisit ce moment par une analyse statistique (D2178) :
 
-- **elle porte sur des créneaux de vingt-quatre heures** : le moteur
+- **elle porte sur la journée de vingt-quatre heures** : le moteur
   regarde l'historique d'exécution des tâches et des appels, journée
   par journée, et y lit l'affluence au fil des heures ;
-- **le créneau horaire le moins fréquenté est choisi** : celui de la
-  journée qui, sur la durée de `delay:`, compte le moins d'affluence.
+- **le créneau horaire le moins fréquenté est choisi** : la tranche de
+  la journée où, pendant la durée de `delay:`, l'affluence est la plus
+  faible.
   La migration de version s'y déclenche.
 
 Trois paramètres règlent cette analyse (D2164) :
@@ -294,10 +306,11 @@ dix heures, en pleine activité :
 - sa description est contrôlée aussitôt. Une formule mal typée serait
   dite au concepteur à dix heures, et il la corrigerait dans la
   journée ;
-- la migration attend. Supposons un laps de temps de trente minutes.
-  L'entrepôt n'écrit pas `window:` : le moteur analyse la dernière
-  semaine, et y trouve la demi-heure la moins fréquentée de la
-  journée : entre quatre heures et
+- la migration attend. L'entrepôt n'écrit pas le bloc `low_traffic:` :
+  supposons que le moteur ait calculé un laps de temps de trente
+  minutes. Il analyse la dernière semaine, la plage par défaut, et y
+  trouve la demi-heure la moins fréquentée de la journée : entre quatre
+  heures et
   quatre heures trente, supposons-le, après le passage de la nuit. La
   migration se déclenche à quatre heures.
 
@@ -335,8 +348,8 @@ démarre pas au milieu de l'une d'elles (D2136) :
 - il met en pause toutes les autres ;
 - à la fin de la migration, ou en cas d'échec, les tâches reprennent.
 
-Ex. : une génération de documents est en cours quand la version est
-déposée. Elle va à son terme. L'envoi de mails qui la suivait dans la
+Ex. : une génération de documents est en cours quand le créneau
+arrive. Elle va à son terme. L'envoi de mails qui la suivait dans la
 file attend. La migration se joue, réussit ou échoue, puis l'envoi
 part.
 
@@ -351,7 +364,7 @@ l'activité continue sur l'instance en service (D1974) :
 | les écritures | elles s'appliquent à l'instance en service, et sont enregistrées, comme pour un plan de reprise ou de continuité d'activité |
 | le rejeu | les écritures enregistrées sont appliquées à la nouvelle instance par la compatibilité ascendante, comme l'appel d'une API d'une version antérieure : aucune mécanique dédiée (D677) |
 | les tâches | elles sont en pause, et reprennent à la fin de la migration, ou à son échec (D24, D2136) |
-| la bascule | c'est un changement de référence : elle est rapide, et les lectures n'attendent que ce temps (D8, D679, D2136) |
+| la bascule | c'est un changement de référence : elle est rapide, et les lectures comme les écritures n'attendent que ce temps (D8, D679, D2136) |
 
 Une erreur au rejeu, dans la nouvelle instance, est une erreur
 d'ingestion : la version est refusée.
@@ -389,7 +402,7 @@ sequenceDiagram
 La bascule ne copie rien, et ne renomme rien : tout a été préparé avant
 elle. Elle tient en un changement de référence (D2136). Syncytium
 pointait vers la version antérieure ; il pointe vers la version cible.
-Une version est en effet un couple de deux pointeurs (D2138) :
+Une version en service tient en effet en deux pointeurs (D2138) :
 
 | Le pointeur | Ce qu'il désigne |
 |---|---|
@@ -445,8 +458,10 @@ lecteur trouve, où qu'il se connecte.
 Supposons que le connecteur de l'entrepôt (le cas 5) déclare
 `alias: entrepot_bi`. Un rapport de BI y lit les tiers. La version
 1.0.0.1 bascule dans la nuit : au matin, le rapport lit l'instance de
-la 1.0.0.1, sans que sa connexion ait changé. L'annonce de la bascule
-dit à son auteur que le nom abrégé du tiers a été renommé.
+la 1.0.0.1, sans que sa connexion ait changé. L'annonce de la bascule,
+que l'administrateur reçoit dans le mail des faits marquants, dit que
+le nom abrégé du tiers a été renommé : il en prévient l'auteur du
+rapport.
 
 Une limite demeure : seule l'API garde la forme d'une version
 antérieure (D11–D13). Un lecteur qui ne veut subir aucun changement lit
@@ -466,12 +481,13 @@ de temps, que la rétention règle (D2136) :
 
 | Le moment | Ce que devient la version antérieure |
 |---|---|
-| pendant la rétention | elle est conservée, entière : son instance, et sa version d'ingestion |
+| pendant la rétention | elle est conservée, entière : son instance, et sa version ingérée |
 | au terme de la rétention | elle est supprimée |
 
 La durée s'écrit par `retention:`, dans le fichier de l'environnement,
-à côté de `storage:` (D2137). Sans la clé, la version antérieure est
-conservée sept jours. Aucun cas n'écrit la clé : l'entrepôt garde les
+à côté de `storage:` (D2137). Elle ne se confond pas avec `retention:`
+sous `mirror:`, qui règle le détail des passages d'une reprise. Sans la
+clé, la version antérieure est conservée sept jours. Aucun cas n'écrit la clé : l'entrepôt garde les
 sept jours. En illustration, une production qui garde la version
 antérieure deux semaines :
 
@@ -489,7 +505,7 @@ dimensionne son espace, voir
 
 La restauration est le geste inverse de la bascule. Elle fait pointer
 Syncytium vers l'instance de la version antérieure, et vers la version
-d'ingestion correspondante (D2136). C'est l'opération `restore` du
+ingérée correspondante (D2136). C'est l'opération `restore` du
 socle (D574).
 
 | Ce qu'elle coûte | Combien |

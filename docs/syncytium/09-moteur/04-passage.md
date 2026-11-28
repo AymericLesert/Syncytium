@@ -4,7 +4,9 @@
 > l'opération `migrate` : la lecture, les cinq phases de contrôle, la
 > comparaison, la bascule ([glossaire](../../glossaire.md)).
 
-Le chapitre 8 décrit la reprise telle que le concepteur l'écrit : la
+Une reprise est la migration des données d'un autre système, la source,
+vers l'application : dans ce fichier, « migration » désigne cette
+reprise. Le chapitre 8 la décrit telle que le concepteur l'écrit : la
 source, les règles, les contrôles. Tout cela reste immobile tant que
 `migrate` n'est pas lancé. Ce fichier dit ce qui se passe alors, d'un
 bout à l'autre d'un passage : son déroulé, la lecture de la source, les
@@ -96,8 +98,8 @@ flowchart LR
 
 Avant de lire une seule ligne, le moteur regarde si la source est
 encore celle que le concepteur a décrite. Le connecteur lit le schéma
-réel ; le moteur le compare à la description. Les écarts se traitent
-toujours de la même façon (D1053) :
+réel ; le moteur le compare à la description. Chaque écart a son
+traitement, toujours le même (D1053) :
 
 | L'écart | Ce qu'il produit |
 |---|---|
@@ -114,7 +116,8 @@ convertissent l'un dans l'autre.
 
 `filter:` est le périmètre déclaré : voir
 [le filtre](../08-migration/03-sources.md#le-filtre). Une ligne hors du
-filtre n'est jamais lue, et rien n'en est gardé (D663, D1032).
+filtre n'est jamais lue, et rien n'en est gardé, sinon leur nombre
+(D663, D1032).
 
 ### La partition et la dernière valeur parcourue
 
@@ -153,9 +156,8 @@ Trois règles en découlent :
 
 ### La lecture par lots
 
-La plage relue ne se lit pas ligne à ligne : le moteur la lit par lots
-(D2158). La taille du lot se règle à l'entité source, par `lot_size:`
-(D2160, D2172) :
+Le moteur lit la plage relue par lots (D2158). Le concepteur en règle
+la taille à l'entité source, par `lot_size:` (D2160, D2172) :
 
 | `lot_size:` | Ce que le passage fait |
 |---|---|
@@ -172,7 +174,18 @@ de quelques milliers de lignes s'en passe. Voir
 
 Les cinq phases sont définies au chapitre 8 :
 [les phases de contrôle](../08-migration/05-controles.md#les-phases-de-contrôle).
-Voici comment le moteur les conduit.
+Voici comment le moteur les conduit. En rappel :
+
+| La phase | Ce qu'elle contrôle |
+|---|---|
+| 1 | la validation des données sources : les types, l'identité, les liens |
+| 2 | la vérification des règles de l'entité source |
+| 3 | le mapping, qui construit l'enregistrement dans la base miroir |
+| 4 | la validation des règles du mapping |
+| 5 | la validation des règles de destination, sur la base miroir complète |
+
+Un enregistrement « tombe » quand une phase l'écarte : il n'est pas
+écrit, et une anomalie le relève.
 
 ### Ce qui vaut pour toutes
 
@@ -193,7 +206,7 @@ Voici comment le moteur les conduit.
 | l'identité de la source n'est pas respectée | 1 | l'entité entière, puis ce qui la référence (D1042) |
 | une référence orpheline, qu'une règle du mapping utilise | 1 | l'enregistrement (D1040) |
 | une règle de la source, ou de la règle de mapping, enfreinte | 2, 4 | l'enregistrement |
-| deux enregistrements de même identité, dans la base miroir | 5 | le second (D1046) |
+| deux enregistrements de même clé principale, dans la base miroir | 5 | le second (D1046) |
 | la validation d'un parent qui lit ses enfants | 5 | le parent, et tous ses enfants (D933) |
 
 Quatre de ces lignes appellent une explication :
@@ -216,8 +229,8 @@ utilise cette référence ; sinon il passe, et l'orphelin reste relevé en
 anomalie (D1040).
 
 **L'identité de la destination ne bloque jamais.** Elle se vérifie en
-phase 5, dans la base miroir : de deux enregistrements de même clé, le
-second tombe, et le passage continue. Au moment de la bascule, la base
+phase 5, dans la base miroir : de deux enregistrements de même clé
+principale, le second tombe, et le passage continue. Au moment de la bascule, la base
 miroir et la base de l'application portent les mêmes identités
 validées : deux enregistrements de même clé sont le même
 enregistrement, qui se compare et se met à jour (D1046).
@@ -227,7 +240,8 @@ L'échec dans une composition suit les trois cas du chapitre 8 :
 
 ### Selon le mode
 
-Ce qui précède vaut en mode `relative` : l'enregistrement en erreur
+Ce qui précède vaut en mode `relative`, le mode par défaut (D1889) :
+l'enregistrement en erreur
 tombe seul, et le passage continue. En mode `absolute`, le tout ou
 rien, un passage en erreur n'écrit rien (D649, D671) : voir
 [les deux modes](../08-migration/02-declaration.md#les-deux-modes).
@@ -240,7 +254,8 @@ rien, un passage en erreur n'écrit rien (D649, D671) : voir
 
 ### Une base à part, le temps du passage
 
-La base miroir se déclare dans le fichier de l'environnement : voir
+La base miroir se déclare dans le fichier de l'environnement, par la
+clé `mirror:`, qui nomme un connecteur : voir
 [la base miroir](../08-migration/02-declaration.md#la-base-miroir).
 Pour le moteur, c'est un storage, un connecteur comme un autre : la
 manière de tenir la base est l'affaire de sa classe (D1045, D2164).
@@ -270,7 +285,8 @@ La reprise est une transaction (D1041) :
 - la table des clés d'origine et la dernière valeur parcourue suivent
   la même transaction : un passage interrompu ne fait rien avancer.
 
-L'erreur qui interrompt est un incident : le connecteur perdu, l'arrêt
+L'erreur qui interrompt la bascule est un incident : le connecteur
+perdu, l'arrêt
 du serveur, une écriture refusée. Un enregistrement refusé par une
 phase de contrôle n'interrompt rien : il tombe seul.
 
@@ -298,8 +314,8 @@ attend donc (D1954, D1956) :
 - **ce contrôle différé vaut pour les identités secondaires**. La clé
   principale, elle, désigne l'enregistrement à chaque étape ;
 - **un doublon qui subsiste à ce moment est une anomalie** (D1955) :
-  les deux enregistrements qui portent la même clé tombent, et
-  l'anomalie les nomme tous les deux (D2164).
+  les deux enregistrements qui portent la même clé secondaire tombent,
+  et l'anomalie les nomme tous les deux (D2164).
 
 Reprenons l'exemple du chapitre 8, les factures d'octobre de Dupont et
 de Martin. Si, à la fin de la lecture, toutes deux portent encore le
@@ -396,8 +412,8 @@ reporte.
 Les gestes, dans l'ordre :
 
 1. il attend : la bascule se fait dès qu'aucune tâche ne tourne ;
-2. il met en pause toutes les autres tâches, et arrête les lectures et
-   les écritures ;
+2. il met en pause les tâches qui attendent dans la file, et arrête les
+   lectures et les écritures ;
 3. il bascule ;
 4. il reprend la suite : les tâches, les lectures et les écritures
    repartent.
@@ -405,7 +421,7 @@ Les gestes, dans l'ordre :
 Une demande arrivée pendant la pause n'est pas refusée : elle est mise
 en attente (D2146), et servie quand la suite reprend.
 
-Ex. : dans l'entrepôt (le cas 5), le delta de la nuit est prêt à
+Ex. : dans l'entrepôt (le cas 5), le passage de la nuit est prêt à
 basculer alors qu'une génération de documents tourne encore. Le moteur
 attend sa fin. Il met en pause l'envoi de mails qui la suivait dans la
 file, et les demandes de lecture et d'écriture qui arrivent sont mises
@@ -419,7 +435,7 @@ Une migration de version se conduit autrement :
 |---|---|---|
 | ce qui change | l'instance courante, modifiée en une transaction | le pointeur, vers une nouvelle instance préparée à part |
 | les tâches | en pause le temps de la bascule | en pause dès le démarrage de la migration |
-| les lectures et les écritures | arrêtées le temps de la bascule ; les demandes attendent | elles continuent ; les écritures sont rejouées dans la nouvelle instance |
+| les lectures et les écritures | arrêtées le temps de la bascule ; les demandes attendent | elles continuent pendant la migration, les écritures rejouées dans la nouvelle instance ; seule la bascule les fait attendre un instant |
 
 Voir [pendant la migration](03-migration.md#pendant-la-migration).
 
@@ -443,7 +459,7 @@ Il n'y a qu'un mécanisme de cache, et deux façons de s'en servir
 (D1923). Le chapitre 8 dit comment l'utiliser et le déclarer ; voici
 comment il fonctionne (D1920) :
 
-| | Le cache que le moteur tient | L'entrée que le concepteur déclare |
+| | Le cache que le moteur tient | L'entrée que le concepteur nomme |
 |---|---|---|
 | ce qui l'écrit | le moteur, quand un champ calculé lit une autre entité | une règle, par `cache.push` |
 | sa clé | l'entité, l'expression et les valeurs des critères (D965) | le nom de l'entrée, puis la clé donnée |
@@ -457,7 +473,7 @@ du même article, l'article n'est lu qu'une fois. L'exemple est au
 chapitre 8 :
 [la lecture d'une autre table](../08-migration/03-sources.md#la-lecture-dune-autre-table).
 
-**L'entrée déclarée** relie deux règles d'un même passage. Elle naît à
+**L'entrée nommée** relie deux règles d'un même passage. Elle naît à
 son premier `push`, sans déclaration (D1925). Dans la banque (le
 cas 4), la règle des écritures empile, et la règle de complément
 dépile :
@@ -572,8 +588,8 @@ autre. Si une règle de validation la refuse, elle est refusée, et
 l'outil la signale.
 
 Ce refus peut venir d'un changement des règles de validation : le
-legacy était laxiste, Syncytium est plus strict (D2149). L'opérateur,
-celui qui a saisi la modification, a alors deux voies :
+legacy était laxiste, Syncytium est plus strict (D2149). L'opérateur
+de saisie, celui qui a entré la modification, a alors deux voies :
 
 - corriger la donnée dans le legacy, pour que la modification soit
   valable dans Syncytium ;

@@ -37,7 +37,7 @@ les renvois. Les décisions citées entre parenthèses renvoient au
 | le délai d'une fonction complexe | une fonction du langage classée complexe a un délai d'exécution, réglable ; une fonction simple n'en a pas (D104) | [le langage](../03-langage/README.md) |
 | le délai d'un calcul | un hook de calcul est pur, et son exécution a un délai maximal | [le mécanisme des hooks](../01-configuration/04-version.md#39-hooks--le-mécanisme-des-hooks) |
 | la file des tâches | toutes les tâches passent par une file, qui borne la concurrence ; chacune signale qu'elle vit (D55) | [la file](../06-operations/05-taches.md#la-file) |
-| le temps de repos d'une opération | appelée par l'API, une opération ne s'exécute qu'une fois par période, pour les mêmes paramètres ; l'appel de trop est refusé (D58) | [les tâches](../06-operations/05-taches.md) |
+| le temps de repos d'une opération | appelée par l'API, une opération ne s'exécute qu'une fois par période, pour les mêmes paramètres ; l'appel de trop est refusé, sauf pour une opération déterministe, qui rend son résultat gardé (D58, D59) | [les tâches](../06-operations/05-taches.md) |
 | la limite des appels | quinze requêtes par seconde pour l'instance, par défaut, ajustable par compte technique ; au-delà, la réponse 429 dit quand revenir (D105) | [l'API au porteur](../07-securite/03-entree.md#lapi-au-porteur) |
 
 ### Trois portées
@@ -100,9 +100,9 @@ appeler un système qu'on ne lui a pas confié. Le moteur ne s'en remet
 donc pas à la bonne volonté du code : il l'exécute dans des frontières,
 qu'aucun hook ne franchit.
 
-Un exemple suit toute la section : l'opération `dupliquer` de la banque
-(le cas 4). C'est un hook du projet, qui duplique une écriture entre
-deux dates.
+Un exemple l'illustre : l'opération `dupliquer` de la banque (le
+cas 4). C'est un hook du projet, qui duplique une écriture bancaire
+entre deux dates, au pas choisi.
 
 ### Le même chemin pour tous
 
@@ -211,8 +211,9 @@ Un connecteur est lui aussi une extension, tournée vers l'extérieur. Il
 garde ses propres bornes, qu'un hook ne déplace pas :
 
 - **ses valeurs vivent à l'environnement** (D617) : l'adresse, le
-  compte, le mot de passe d'un connecteur sont au fichier de
-  l'environnement, jamais dans la version. Un hook emploie le
+  compte, le mot de passe d'un connecteur se déclarent à
+  l'environnement, par des variables du déploiement, jamais dans la
+  version. Un hook emploie le
   connecteur tel qu'il est déclaré ;
 - **l'annuaire ne s'écrit pas** (D633) : le connecteur `directory` n'a
   que des méthodes de lecture ;
@@ -262,10 +263,15 @@ Le détail est dans le chapitre de chaque famille :
 
 Une montée de version n'arrête pas l'application (D801). Elle attend
 une période de faible affluence (D2163). Les lectures continuent, les
-écritures sont enregistrées puis rejouées. La tâche en
-cours se termine avant le démarrage, et les autres attendent la fin de
-la migration (D24, D2136) : voir
+écritures sont enregistrées puis rejouées. La tâche en cours se termine
+avant le démarrage de la migration, et les autres attendent sa fin
+(D24, D2136) : voir
 [pendant la migration](03-migration.md#pendant-la-migration).
+
+La bascule d'un passage de reprise est le seul moment où les lectures
+et les écritures s'arrêtent : Syncytium passe en mode pause, un
+instant, et les demandes attendent (D2143, D2146). Voir
+[la bascule](04-passage.md#la-bascule).
 
 La continuité d'une instance à l'autre, la sauvegarde, la restauration
 et l'instance passive, relève de l'exploitation : elle est au

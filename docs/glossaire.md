@@ -393,7 +393,7 @@ résultat, une édition à cartouche, journalisée ; la famille `rgpd` des
 opérations réglementaires, où `anonymize` entre comme `rgpd.anonymize`.
 *(D1149, D1331–D1333)*
 
-**Exécution à blanc** (Dry-run) — La répétition générale afin de valider la conformité d'une nouvelle version du modèle. Cela ouvre droit à un rapport sur les non-repects ou les impossibilités liés à la migration. Le but est de garantir la stabilité du système et sa continuité de service. *(D120)*
+**Exécution à blanc** (Dry-run) — La répétition générale afin de valider la conformité d'une nouvelle version du modèle. Cela ouvre droit à un rapport sur les non-repects ou les impossibilités liés à la migration. Le but est de garantir la stabilité du système et sa continuité de service. *(D120)* Pour une reprise, c'est un passage arrêté après la comparaison : les différences se montrent sans être reportées. *(D649, D1044)*
 
 **Dictionnaire de la donnée** — Le titre de la documentation de
 l'information : la donnée du projet par sa structure, ses évolutions,
@@ -686,7 +686,8 @@ est contrôlée dès le dépôt. *(D7, D2163, D2164, D2169, D2177–D2179)*
 **Fusible** — Une limite que le moteur pose à une exécution, pour qu'un
 traitement qui s'emballe ne prive pas les autres du service : le délai
 d'une fonction complexe, la file des tâches, le temps de repos d'une
-opération, la limite des appels. *(D55, D58, D104, D105)*
+opération, la limite des appels, et le délai d'un hook de calcul.
+*(D55, D58, D104, D105)*
 
 **Gabarit** — Un texte à trous, dont les accolades citent des valeurs :
 le message d'une validation, le visage d'une entité, le libellé d'un
@@ -889,6 +890,16 @@ devient la composition. *(D166/D362)*
 **Liste (la surface)** (`lists:`) — La porte d'entrée de l'entité : ses
 enregistrements en tableau ou en widgets, la recherche, le tri, les
 opérations. À ne pas confondre avec la Liste (type). *(D486, D492)*
+
+**Logique interne** — La forme compilée d'une description, que le
+moteur exécute : l'ingestion y convertit les fichiers une fois pour
+toutes. Les fichiers sont ensuite inertes ; la forme compilée est gardée
+au dossier interne, prête à l'emploi à la relance. *(D327, D329)*
+
+**Mail des faits marquants** — Le résumé d'exploitation que Syncytium
+envoie, au rythme choisi : les utilisateurs connectés, les erreurs et
+les avertissements, les changements de l'état de santé. Il annonce
+aussi la bascule d'une version, avec ses écarts. *(D733, D2139)*
 
 **Mapping** (`mapping:`, `mapping/`) — Les règles de correspondance qu'une
 **migration** applique pour porter les données d'une description vers une
@@ -1176,6 +1187,10 @@ son nom au lieu de répéter leur niveau et leurs groupes ; jamais nommé
 hiérarchie d'héritage, son identité gardée : le tiers devient client à sa
 première commande. Voir État hiérarchique. *(D145, D355)*
 
+**Promotion d'une version** — Le passage d'une version d'un statut au
+suivant, de `beta` vers `production` : un geste de fichier, le dossier
+de la version déplacé. *(D344, D345)*
+
 **Propriété** — Une clé portée par un élément de la configuration, qui
 en règle un aspect : `type:`, `label:`, `required:`, `formula:` sur un
 champ ; `identity:`, `history:` sur une entité. *(D364, D391)*
@@ -1218,8 +1233,9 @@ D1812)*
 
 **Rétention des fichiers** (`cleanup.yml`) — Les règles qui
 suppriment, dans un dossier, les fichiers d'un pattern au-delà d'une
-durée ou d'un nombre : le journal, les watchers, le détail des
-migrations. *(D1070–D1076)*
+durée ou d'un nombre : le journal, les watchers. Le détail des passages
+d'une reprise n'en relève pas : `retention:`, sous `mirror:`, le règle.
+*(D1070–D1076, D1892)*
 
 **Rétention d'une version** (`retention:`, au fichier de
 l'environnement) — La durée pendant laquelle la version antérieure est
@@ -1398,7 +1414,8 @@ il se déploie depuis une référence. Il n'existe que déclaré.
 clé courante, de tout ce que l'instance tient chiffré : le fichier des
 variables, les champs des types chiffrants, les fichiers de détail des
 passages (D2171). Déclenchée à chaque
-restauration, à la duplication d'une sandbox, par la commande, et pour
+restauration, à la copie d'une origine dans la sandbox d'une beta, par
+la commande, et pour
 changer d'algorithme : c'est le seul geste qui rechiffre ou rehache.
 *(D730, D915, D916)*
 
@@ -1595,7 +1612,7 @@ Les nombres permettent de trier par ordre croissant les différentes versions d'
 Chaque version peut avoir l'un des 4 statuts : bêta, production, dépréciée, interdite.
 Le fait de déposer une version, nous considérons que la version est publiée. *(D324/D340)*
 Dans la configuration, chaque version fera l'objet d'une entrée et cette entrée est un sous-dossier de l'application. Chaque sous-dossier reprend alors tous les éléments nécessaires au bon fonctionnement de l'application.
-*Ex. : `2.1.0.14.yml` → `2.1.0.14/`.* *(D322)*
+*Ex. : le dossier `v1.0.0.1/`, et son `version.yml`.* *(D322)*
 
 **Vignette, visionneuse** — La vignette est l'image réduite d'un fichier,
 en cellule ou en place. La visionneuse l'ouvre en grand, au clic.

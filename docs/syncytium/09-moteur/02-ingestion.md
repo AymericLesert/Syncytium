@@ -55,12 +55,12 @@ d'entre elles peuvent l'arrêter ou la retenir :
 |---|---|---|
 | la découverte | il lit le dossier des versions, et y trouve une version qu'il n'a pas encore ingérée (D324) | — |
 | l'en-tête | il lit le format que la description déclare (D322) | un format plus récent que lui (D330) |
-| le dossier des versions | il vérifie les statuts, leurs transitions, et le `from:` d'une beta (D344, D928, D2166) | une version dans deux statuts, un `from:` cassé, ou resté sous `production` |
+| le dossier des versions | il vérifie les statuts, leurs transitions, et le `from:` d'une beta, la clé qui nomme son origine (D344, D928, D2166) | une version dans deux statuts, un `from:` cassé, ou resté sous `production` |
 | la description | il la vérifie en entier, dès le dépôt (D328, D2164) | toute erreur d'ingestion |
 | la conversion | il la compile dans sa logique interne (D327, D329) | — |
 | l'attente | il attend une période de faible affluence (D7, D2163) | rien : elle la retient, sans la refuser |
-| la migration à blanc | il joue la migration de version sur les données, sans rien toucher (D1974) | une donnée qui ne passe pas |
-| l'activation | la version s'active, l'estampille avance, le registre consigne (D93, D326) | — |
+| la migration à blanc | il joue la migration de version sur une nouvelle instance de la base, sans toucher à celle qui sert (D1974) | une donnée qui ne passe pas, à la migration ou au rejeu des écritures |
+| l'activation | la version s'active, l'estampille avance, le registre consigne (D93, D326) | un écart de bijection la retient : elle attend la validation du concepteur (D1994) |
 
 <p align="center"><img src="schemas/ingestion.svg" alt="Le chemin d'une version, de son dépôt à son activation"></p>
 
@@ -85,7 +85,7 @@ moment :
 | Ce qui se joue | Quand | Pourquoi |
 |---|---|---|
 | le contrôle de la description | dès le dépôt (D2164) | une erreur est dite au concepteur sans attendre |
-| la migration des données | à la première période de faible affluence (D7, D2163) | elle met les tâches en pause, et la bascule suspend un instant les requêtes |
+| la migration des données | au créneau de faible affluence que le moteur choisit (D7, D2163) | elle met les tâches en pause, et la bascule fait attendre un instant |
 
 Dans l'entrepôt (le cas 5), la version 1.0.0.1 est déposée un mardi à
 dix heures. Sa description est contrôlée à dix heures. Ses données sont
@@ -97,8 +97,8 @@ les écrans (D328).
 L'application rejoint la version la plus élevée du statut de son mode
 d'exécution : `beta` ou `production` (D801, D2165). Le numéro qui compte
 est celui que `version.yml` porte en tête. Le statut dit
-l'environnement qui sert la version. Dans l'entrepôt, le statut `beta`
-désigne le staging :
+l'environnement qui sert la version. Dans l'entrepôt, le fichier du
+statut `beta`, `beta.yml`, désigne le staging :
 
 ```yaml
 # Les versions beta s'exécutent sur l'environnement de développement.
@@ -166,7 +166,8 @@ Le moteur vérifie ces gestes avant d'ingérer :
 
 Les dossiers sont le geste, l'état ingéré est la vérité : le statut
 d'une version est porté par son ingestion, que le registre consigne
-(D344). Aucun lien ne se devine : il s'écrit, ou c'est une erreur.
+(D344). Un lien écrit ne se résout jamais en silence : cassé, c'est une
+erreur.
 
 ### La description, vérifiée en entier
 
@@ -184,10 +185,13 @@ validé avec la description : un hook en défaut arrête l'ingestion (D52).
 
 L'ingestion d'une version comprend la migration de ses données, jouée à
 blanc (D1974, D1977). Quand l'affluence est faible, le moteur prépare
-une nouvelle instance et y porte les données existantes, sans toucher à
-ce qui est en service. Une valeur qui ne passe pas fait une erreur
-d'ingestion : la version est refusée, et rien n'a changé. Le mécanisme
-est décrit dans [la migration de version](03-migration.md).
+une nouvelle instance de la base de données et y porte les données
+existantes, sans toucher à ce qui est en service. « À blanc » veut dire
+cela : rien de ce qui sert n'est touché. Une valeur qui ne passe pas
+fait une erreur d'ingestion : la version est refusée, et rien n'a
+changé. Si tout est correct, cette nouvelle instance devient celle que
+l'application sert. Le mécanisme est décrit dans
+[la migration de version](03-migration.md).
 
 ## L'identité d'une version
 
@@ -202,12 +206,13 @@ L'identité d'une version ne tient donc à aucun outil. C'est un couple
 (D920, D927) :
 
 - **l'environnement** ;
-- **le numéro de la version**, en quatre nombres.
+- **le numéro de la version**, en quatre nombres : la majeure, la
+  mineure, l'indice et le build.
 
 Le contenu n'y entre pas. Une version ingérée l'est une fois : si la
 configuration change sous le même numéro, dans le même environnement,
-elle n'est pas relue. Il n'y a ni refus, ni relecture : la version en
-service reste celle de l'ingestion.
+elle n'est pas ingérée de nouveau. Il n'y a ni refus, ni nouvelle
+ingestion : la version en service reste celle de la première.
 
 ### L'empreinte
 
@@ -280,7 +285,8 @@ base dit donc elle-même où elle en est. L'estampille porte deux axes
 - **la version du moteur**, son format.
 
 Ce sont des paramètres du moteur : le concepteur ne les édite pas.
-Chaque schéma porte sa version dans une table système (D678).
+Chaque instance de la base porte sa version dans une table système
+(D678).
 
 Au démarrage, le moteur compare l'estampille à ce qu'il est et à ce
 qu'il doit servir. Quand le doute existe, il ne sert pas :
@@ -288,7 +294,7 @@ qu'il doit servir. Quand le doute existe, il ne sert pas :
 | Ce que l'estampille dit | Ce que fait le moteur |
 |---|---|
 | les données sont à la version attendue | il sert |
-| les données sont en retard sur la description | il migre : voir [la migration de version](03-migration.md) |
+| les données sont en retard sur la description | il migre, quand l'affluence est faible : voir [la migration de version](03-migration.md) |
 | les données sont en avance : le moteur est plus ancien qu'elles | il refuse de démarrer |
 | l'estampille est absente ou corrompue | il initialise la base, ou il refuse |
 
@@ -306,10 +312,11 @@ qui sert (D327) :
 
 - **les fichiers sont inertes** : les modifier après la lecture ne
   reconstruit rien, et n'altère rien de l'existant ;
-- **rien n'est revérifié** à chaque sollicitation, ni à chaque
-  relance ;
+- **la description n'est pas revérifiée** à chaque sollicitation, ni à
+  chaque relance ;
 - **la forme compilée est gardée** : le moteur traduit les descriptions
-  dans un journal à son format, propre à la performance. À la relance,
+  dans un journal à son format, propre à la performance : une forme
+  compilée, non un fichier de traces. À la relance,
   les règles sont prêtes à l'emploi, et les optimisations déjà faites
   resservent (D329).
 
@@ -438,7 +445,7 @@ son origine est donc la 1.0.0.0.
 ### La migration de la copie, au choix du concepteur
 
 Par défaut, la copie est migrée : la beta est servie sur une base à sa
-version. Le concepteur peut s'en passer, une fois pour la version, par
+version. Le concepteur peut s'en passer, pour toute la version, par
 la clé `migrate:` de `version.yml` (D2168, D2171) :
 
 ```yaml
@@ -450,7 +457,7 @@ migrate: false
 | `migrate:` | La base de la sandbox | Comment la beta lit ses données |
 |---|---|---|
 | `true`, la valeur par défaut | elle est copiée, puis portée à la version de la beta | directement |
-| `false` | elle est copiée, et reste au modèle de l'origine | par les règles de migration ascendantes, qui délivrent les données dans la forme de la dernière version (D1996, D2164) |
+| `false` | elle est copiée, et reste au modèle de l'origine | par les règles de migration ascendantes, qui délivrent les données dans la forme de la beta, la dernière version (D1996, D2164) |
 
 Supposons que la 1.0.0.1 renomme un champ. Avec la migration, la base
 du staging porte le nouveau nom. Sans elle, la base garde l'ancien nom,

@@ -81,6 +81,9 @@ donneraient le même hash.
 | `reset: true` | vidées avant l'import | gardée : les compteurs continuent (D1051) |
 | `reset_coverage` | intactes | gardée : seule la dernière valeur parcourue revient au départ (D1030) |
 
+Aucun de ces deux gestes ne vide donc la table des clés d'origine : elle
+vit autant que la migration.
+
 ## Le modèle lu et ses versions
 
 Le moteur garde les versions du modèle que le connecteur lit dans la
@@ -105,7 +108,7 @@ L'instantané fait qu'un passage se relit tel qu'il s'est exécuté, sans
 rechercher la version de la configuration qui valait alors (D1054).
 
 La ligne d'exécution, ses compteurs et ses indicateurs se gardent sans
-délai (D1068). Ce sont eux qui tracent la qualité dans le temps : des
+limite de durée (D1068). Ce sont eux qui tracent la qualité dans le temps : des
 indicateurs qui montent, au fil des ajustements du concepteur (D668).
 
 ## Les compteurs
@@ -175,7 +178,8 @@ quel.
 Une anomalie est un fait daté (D1059). La suite des faits d'une clé
 d'origine donne toutes ses alternatives, et tous ses changements de
 statut : acceptée, refusée pour une cause, refusée pour une autre, de
-nouveau acceptée. Les motifs d'un refus sont gardés pour cela (D1032) :
+nouveau acceptée. Les motifs d'un refus sont gardés pour cela, le temps
+de la rétention du détail (D1032) :
 ils font, et refont, les rapports, et montrent ce qui a changé d'une
 reprise à l'autre.
 
@@ -187,7 +191,7 @@ volume et son usage (D2164) :
 | Ce qui se garde | Où | Combien de temps |
 |---|---|---|
 | le détail des anomalies, exhaustif | dans des fichiers, au dossier interne de l'application | le temps de `retention:`, sous `mirror:` : quatre-vingt-dix jours par défaut (D1892) |
-| les statistiques et les indicateurs : la ligne d'exécution, ses compteurs, ses indicateurs | en base, dans le module `_migration` | sans délai (D1068) |
+| les statistiques et les indicateurs : la ligne d'exécution, ses compteurs, ses indicateurs | en base, dans le module `_migration` | sans limite de durée (D1068) |
 | la table des clés d'origine | en base, dans le module `_migration` | autant que la migration |
 
 ### Deux endroits, deux raisons
@@ -247,8 +251,8 @@ et ses indicateurs restent.
 
 ### La copie d'un environnement
 
-À la copie d'un environnement, le détail des anomalies n'est pas copié
-(D2180). La copie emporte la base : la cible reçoit donc les
+À la copie d'un environnement, par la commande `syncytium copy`, le
+détail des anomalies n'est pas copié (D2180). La copie emporte la base : la cible reçoit donc les
 statistiques et les indicateurs, sans les fichiers de détail. Dans
 l'entrepôt, le staging copié depuis la production connaît le nombre
 d'anomalies de chaque passage, pas leur liste.

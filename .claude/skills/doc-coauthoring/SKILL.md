@@ -54,6 +54,15 @@ quinze chapitres », puis la table « Les points de la lecture en cours ».
 Elles disent le temps en cours et l'état de chaque point. Reprendre là, sans
 refaire un temps déjà fait, sans sauter le suivant.
 
+Les chapitres 1 à 8 ont été faits avant l'essai, dans les trois temps : la
+lecture point par point, la réorganisation, la réécriture. Ils sont repris
+au temps 4 (D2189) : la relecture de l'auteur, la réécriture, sa
+validation, le lecteur tiers. *En proposition, miens* : les temps 1 à 3 ne
+se refont pas pour eux, et aucune page d'arbitrages ne s'écrit ; un écart
+que la relecture révèle se présente comme un arbitrage tardif, dans la
+forme de `references/gabarit-arbitrage.md` ; un chapitre à la fois, dans
+l'ordre des numéros, sauf si l'auteur en ouvre un autre.
+
 ## 1. Ouvrir
 
 Le but est de donner à l'auteur une vue d'ensemble avant le texte, sans lui

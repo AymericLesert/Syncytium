@@ -1549,7 +1549,9 @@ tout en une seule fois ; un nombre, la taille exploitable quand le
 volume est trop grand pour un seul lot. Elle se déclare par entité, de
 la source ou du modèle, par `lot_size:` : une entité aux champs
 nombreux ou complexes demande des lots plus modestes. Sans la clé, tout
-se traite en une seule fois. *(D688, D689, D2158–D2160, D2172, D2173)*
+se traite en une seule fois. Un passage lit selon la taille de l'entité
+source, et écrit selon celle de l'entité du modèle qui reçoit.
+*(D688, D689, D2158–D2160, D2172, D2173, D2193)*
 
 **Traitement (RGPD)** — Une opération ou une suite d'opérations —
 un wizard, une action, un déclencheur — impliquant au moins un champ

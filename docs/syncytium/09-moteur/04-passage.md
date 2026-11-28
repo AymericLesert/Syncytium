@@ -170,6 +170,12 @@ millions de lignes : c'est là qu'une taille de lot s'écrit. Une table
 de quelques milliers de lignes s'en passe. Voir
 [le traitement en masse](README.md#le-traitement-en-masse).
 
+Cette taille ne règle que la lecture. À la bascule, les différences
+s'écrivent par lots de la taille que déclare l'entité du modèle qui les
+reçoit (D2193). Dans l'entrepôt, les mouvements de PMI se lisent selon
+la `lot_size:` de leur entité source, et s'écrivent selon celle de
+l'entité des mouvements de stock.
+
 ## Les cinq phases, en marche
 
 Les cinq phases sont définies au chapitre 8 :

@@ -211,8 +211,8 @@ tient en trois moments :
 
 | Le moment | Ce que devient le fichier |
 |---|---|
-| pendant la migration | le moteur y écrit les anomalies, au fil du passage |
-| après la migration | il est chiffré ; la rotation des clés le rechiffre, comme tout ce que l'instance tient chiffré |
+| pendant le passage | le moteur y écrit les anomalies, au fil de la lecture |
+| à la fin du passage | il est chiffré ; la rotation des clés le rechiffre, comme tout ce que l'instance tient chiffré |
 | à la consultation, par le module d'administration | il est déchiffré avant l'affichage du détail |
 
 Les données personnelles du détail suivent deux règles (D1065) :

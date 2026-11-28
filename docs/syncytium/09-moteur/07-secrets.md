@@ -150,7 +150,7 @@ Quatre situations la déclenchent :
 
 | Ce qui la déclenche | Pourquoi |
 |---|---|
-| chaque restauration | l'image restaurée vit peut-être sur une autre machine : la clé a changé (D730) |
+| chaque restauration d'une sauvegarde | l'image restaurée vit peut-être sur une autre machine : la clé a changé (D730) |
 | la copie d'une origine dans la sandbox d'une beta, et sa recharge | la sandbox est un environnement, donc une clé : la copie de l'origine est rechiffrée sous la sienne (D915) |
 | la commande | à la demande de l'administrateur |
 | un changement d'algorithme | `rotate` est le seul geste qui rechiffre ou rehache (D916) |
@@ -227,10 +227,10 @@ listen:
 
 Deux règles tiennent dans les deux cas :
 
-- **le certificat relève de l'infrastructure** : le moteur ne l'émet
-  pas, et ne le renouvelle pas. Le certificat auto-signé du poste
-  informatique domestique est le seul que Syncytium fournit, une fois,
-  à l'initialisation ;
+- **le moteur n'émet ni ne renouvelle aucun certificat**. Sur un
+  serveur, le certificat relève de l'infrastructure ; sur un poste
+  informatique domestique, l'auto-signé est fourni une fois, à
+  l'initialisation ;
 - **au démarrage, le moteur vérifie qu'il est servi en HTTPS**. Servi
   en clair, il refuse de démarrer, et dit pourquoi.
 

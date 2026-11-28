@@ -361,7 +361,7 @@ l'activité continue sur l'instance en service (D1974) :
 | L'activité | Ce qu'elle devient |
 |---|---|
 | les lectures | elles continuent : lire ne modifie ni les données, ni leur structure (D676) |
-| les écritures | elles s'appliquent à l'instance en service, et sont enregistrées, comme pour un plan de reprise ou de continuité d'activité |
+| les écritures | elles s'appliquent à l'instance en service, et sont enregistrées, comme pour un plan de continuité d'activité |
 | le rejeu | les écritures enregistrées sont appliquées à la nouvelle instance par la compatibilité ascendante, comme l'appel d'une API d'une version antérieure : aucune mécanique dédiée (D677) |
 | les tâches | elles sont en pause, et reprennent à la fin de la migration, ou à son échec (D24, D2136) |
 | la bascule | c'est un changement de référence : elle est rapide, et les lectures comme les écritures n'attendent que ce temps (D8, D679, D2136) |
@@ -484,8 +484,8 @@ de temps, que la rétention règle (D2136) :
 | pendant la rétention | elle est conservée, entière : son instance, et sa version ingérée |
 | au terme de la rétention | elle est supprimée |
 
-La durée s'écrit par `retention:`, dans le fichier de l'environnement,
-à côté de `storage:` (D2137). Elle ne se confond pas avec `retention:`
+La durée s'écrit par `retention:`, à la racine du fichier de
+l'environnement, à côté de la clé `storage:` de l'application (D2137). Elle ne se confond pas avec `retention:`
 sous `mirror:`, qui règle le détail des passages d'une reprise. Sans la
 clé, la version antérieure est conservée sept jours. Aucun cas n'écrit la clé : l'entrepôt garde les
 sept jours. En illustration, une production qui garde la version

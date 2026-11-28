@@ -203,10 +203,10 @@ Un enregistrement « tombe » quand une phase l'écarte : il n'est pas
 | Ce que le moteur constate | La phase | Ce qui tombe |
 |---|---|---|
 | une valeur qui ne se convertit pas dans le type décrit | 1 | l'enregistrement (D1053) |
-| l'identité de la source n'est pas respectée | 1 | l'entité entière, puis ce qui la référence (D1042) |
+| l'identité déclarée d'une entité source n'est pas unique dans la source | 1 | l'entité entière, puis ce qui la référence (D1042) |
 | une référence orpheline, qu'une règle du mapping utilise | 1 | l'enregistrement (D1040) |
 | une règle de la source, ou de la règle de mapping, enfreinte | 2, 4 | l'enregistrement |
-| deux enregistrements de même clé principale, dans la base miroir | 5 | le second (D1046) |
+| deux enregistrements construits de même clé principale de destination, dans la base miroir | 5 | le second (D1046) |
 | la validation d'un parent qui lit ses enfants | 5 | le parent, et tous ses enfants (D933) |
 
 Quatre de ces lignes appellent une explication :
@@ -270,8 +270,8 @@ temporaire:
   class: memory
 ```
 
-- la base miroir vit le temps de la migration : son schéma est supprimé
-  à la finalisation (D1044) ;
+- la base miroir vit le temps du passage : son schéma est supprimé
+  quand le passage se termine (D1044) ;
 - tant que le passage la construit, rien de l'existant n'est touché :
   les utilisateurs continuent de travailler.
 
@@ -285,7 +285,7 @@ La reprise est une transaction (D1041) :
 - la table des clés d'origine et la dernière valeur parcourue suivent
   la même transaction : un passage interrompu ne fait rien avancer.
 
-L'erreur qui interrompt la bascule est un incident : le connecteur
+L'erreur qui fait échouer la bascule est un incident : le connecteur
 perdu, l'arrêt
 du serveur, une écriture refusée. Un enregistrement refusé par une
 phase de contrôle n'interrompt rien : il tombe seul.
@@ -392,11 +392,11 @@ La suppression se joue sur la partition relue (D1052) :
 
 Les différences sont reportées dans la base de l'application en une
 seule transaction (D1041). C'est le seul moment où l'existant change,
-et le seul qui ne s'interrompt pas. Jusque-là, le passage a construit
+et le seul que l'administrateur ne peut pas interrompre. Jusque-là, le passage a construit
 la reprise à part, dans la base miroir, sans gêner personne.
 
-Une reprise ne crée pas de nouvelle instance : elle modifie l'instance
-courante (D2144). Pour basculer, Syncytium passe donc en mode pause
+Une reprise ne crée pas de nouvelle instance de la base : elle modifie
+l'instance courante (D2144). Pour basculer, Syncytium passe donc en mode pause
 (D2142), le temps de la seule bascule. La pause arrête trois choses
 (D2143) :
 

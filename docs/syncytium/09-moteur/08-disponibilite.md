@@ -81,8 +81,9 @@ Deux règles l'encadrent, au démarrage :
 
 - l'application ne démarre que si elle peut alerter : c'est
   [la condition indispensable](06-demarrage.md#la-condition-indispensable) ;
-- le mode safe en est seul exempté, et tout refus de démarrer
-  s'explique (D745).
+- le mode safe en est le seul mode exempté, et la classe `none` du
+  `smtp` permet de passer outre ; tout refus de démarrer s'explique
+  (D745, D763).
 
 ## Les frontières d'extension
 
@@ -264,13 +265,14 @@ Le détail est dans le chapitre de chaque famille :
 Une montée de version n'arrête pas l'application (D801). Elle attend
 une période de faible affluence (D2163). Les lectures continuent, les
 écritures sont enregistrées puis rejouées. La tâche en cours se termine
-avant le démarrage de la migration, et les autres attendent sa fin
-(D24, D2136) : voir
+avant le démarrage de la migration, et les autres attendent la fin de
+la migration (D24, D2136) : voir
 [pendant la migration](03-migration.md#pendant-la-migration).
 
-La bascule d'un passage de reprise est le seul moment où les lectures
-et les écritures s'arrêtent : Syncytium passe en mode pause, un
-instant, et les demandes attendent (D2143, D2146). Voir
+La bascule d'un passage de reprise demande davantage : Syncytium passe
+en mode pause, arrête les lectures et les écritures le temps de
+reporter les différences, et met les demandes en attente (D2143,
+D2146). Voir
 [la bascule](04-passage.md#la-bascule).
 
 La continuité d'une instance à l'autre, la sauvegarde, la restauration

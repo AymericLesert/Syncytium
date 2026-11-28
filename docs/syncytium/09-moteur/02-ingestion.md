@@ -58,8 +58,8 @@ d'entre elles peuvent l'arrêter ou la retenir :
 | le dossier des versions | il vérifie les statuts, leurs transitions, et le `from:` d'une beta, la clé qui nomme son origine (D344, D928, D2166) | une version dans deux statuts, un `from:` cassé, ou resté sous `production` |
 | la description | il la vérifie en entier, dès le dépôt (D328, D2164) | toute erreur d'ingestion |
 | la conversion | il la compile dans sa logique interne (D327, D329) | — |
-| l'attente | il attend une période de faible affluence (D7, D2163) | rien : elle la retient, sans la refuser |
-| la migration à blanc | il joue la migration de version sur une nouvelle instance de la base, sans toucher à celle qui sert (D1974) | une donnée qui ne passe pas, à la migration ou au rejeu des écritures |
+| l'attente | si la version demande une migration, il attend une période de faible affluence (D7, D2163) | rien : elle la retient, sans la refuser |
+| la migration à blanc | il joue alors la migration de version sur une nouvelle instance de la base, sans toucher à celle qui sert (D1974) | une donnée qui ne passe pas, à la migration ou au rejeu des écritures |
 | l'activation | la version s'active, l'estampille avance, le registre consigne (D93, D326) | un écart de bijection la retient : elle attend la validation du concepteur (D1994) |
 
 <p align="center"><img src="schemas/ingestion.svg" alt="Le chemin d'une version, de son dépôt à son activation"></p>
@@ -186,8 +186,8 @@ validé avec la description : un hook en défaut arrête l'ingestion (D52).
 L'ingestion d'une version comprend la migration de ses données, jouée à
 blanc (D1974, D1977). Quand l'affluence est faible, le moteur prépare
 une nouvelle instance de la base de données et y porte les données
-existantes, sans toucher à ce qui est en service. « À blanc » veut dire
-cela : rien de ce qui sert n'est touché. Une valeur qui ne passe pas
+existantes, sans toucher à ce qui est en service. Ici, « à blanc » veut
+dire cela : rien de ce qui sert n'est touché. Une valeur qui ne passe pas
 fait une erreur d'ingestion : la version est refusée, et rien n'a
 changé. Si tout est correct, cette nouvelle instance devient celle que
 l'application sert. Le mécanisme est décrit dans
@@ -341,10 +341,11 @@ Une version a donc deux dossiers, qui ne se confondent pas (D2154) :
 | le dossier de la version, dans le dépôt du client | la description : le code source | le concepteur | il est versionné, et synchronisé par git ou par un autre dispositif (D336) |
 | le dossier interne de la version | tout ce que l'ingestion génère pour elle | le moteur | dans l'application : ni versionné, ni poussé sur un git |
 
-La séparation vaut dans les deux sens. Le moteur n'écrit jamais dans le
-dépôt du client : les fichiers du concepteur ne sont pas réécrits
-(D331, D332). Et rien de ce que le moteur génère ne remonte vers ce
-dépôt.
+La séparation vaut dans les deux sens. Le moteur n'écrit jamais dans
+les fichiers que le dépôt du client versionne : les fichiers du
+concepteur ne sont pas réécrits (D331, D332). Et rien de ce que le
+moteur génère ne remonte vers ce dépôt : le dossier interne en est
+exclu.
 
 Le dossier interne se déclare au fichier de l'environnement, par la clé
 `volume:`, comme le dossier des journaux (D2171, D2174). Il se nomme par

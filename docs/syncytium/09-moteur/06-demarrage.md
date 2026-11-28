@@ -9,8 +9,9 @@ Avant de servir le premier écran, le moteur s'assure qu'il peut le
 faire sans risque : ses secrets sont chiffrés, il est servi en HTTPS,
 il sait alerter l'administrateur, la base est à la version qu'il
 attend, et le dossier des versions est cohérent. Si une de ces
-vérifications échoue, il ne démarre pas, et il dit pourquoi. Un moteur s'arrête aussi, parfois sans prévenir : il lui
-faut alors redémarrer proprement. Reste un cas à part : celui où ce qui
+vérifications échoue, il ne démarre pas, et il dit pourquoi. Un moteur
+s'arrête aussi, parfois sans prévenir : il lui faut alors redémarrer
+proprement. Reste un cas à part : celui où ce qui
 manque est justement ce qui permet d'entrer, l'annuaire ou
 l'authentification. Un compte de secours y répond, qui ouvre trois
 secours. Ce fichier suit donc les vérifications du démarrage, l'arrêt
@@ -18,6 +19,11 @@ de l'application et le redémarrage qui suit un arrêt brutal, puis le
 compte de secours et les trois secours qu'il ouvre : l'amorçage, le
 bris de glace et le mode safe. Les décisions citées entre parenthèses
 renvoient au [registre](../../conception.md).
+
+Dans ce fichier, « l'instance » seule est cette installation. « La
+nouvelle instance » et « l'instance en service », à propos d'une
+migration de version, sont des instances de la base de données : voir
+[la comparaison des facettes](03-migration.md#la-comparaison-des-facettes).
 
 ## Le sommaire
 

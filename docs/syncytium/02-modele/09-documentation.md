@@ -182,7 +182,7 @@ section suit cet ordre (D1232) :
 6. **les règles** : le `message:` montré par un exemple, le gabarit
    résolu sur les `placeholder:` (D1229).
 
-Six règles complètent la section.
+Cinq règles complètent la section.
 
 - **Les compositions** sont des sous-sections de leur possesseur.
   L'entrée de sous-menu d'une composition ouvre la liste de l'enfant,

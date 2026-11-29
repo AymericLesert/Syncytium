@@ -159,7 +159,9 @@ la saisie, le calcul et les valeurs, la documentation.
   ligne (D1015, D1017).
 - **`filter:`** et **`check:`** s'écrivent sur une référence : le filtre
   des candidats, l'origine citée par `me.` ; le contrôle, `selection` par
-  défaut, ou `immutable` (D394–D396).
+  défaut — le filtre ne joue qu'à la sélection —, ou `immutable` — il
+  doit rester vrai ensuite, et une valeur qui le brise est à corriger
+  (D394–D396).
 
 ### La saisie
 
@@ -268,7 +270,8 @@ nom_court:
 
 - **Les données suivent.** La migration de version porte les valeurs
   de l'ancien nom au nouveau. L'API des versions antérieures continue
-  de servir l'ancien nom (D651).
+  de servir l'ancien nom : voir
+  [la migration de version](../08-migration/07-version.md).
 - **L'origine s'écrit.** `from: <ancien nom>@<version>` nomme la
   version d'origine, le numéro sans `v` (D1987). Elle doit être la
   dernière version connue : sinon, c'est une erreur d'ingestion

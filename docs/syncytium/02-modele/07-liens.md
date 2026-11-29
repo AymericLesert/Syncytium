@@ -78,7 +78,9 @@ article:
 ```
 
 - **Le filtre** des candidats lit l'origine par `me.`.
-- **Le contrôle**, `check:` : `selection`, le défaut, ou `immutable`.
+- **Le contrôle**, `check:` : `selection`, le défaut, où le filtre ne
+  joue qu'à la sélection ; ou `immutable`, où il doit rester vrai
+  ensuite (D395).
 - **L'accès retour** est automatique, par une liste nommée : l'entité
   pointée atteint ceux qui la pointent sans rien déclarer.
 
@@ -319,9 +321,12 @@ numero:
   se nomme au crochet, `counter[mon_compteur].update(valeur)` (D1555).
 - **Le rejeu** retrouve l'enregistrement par son identité, jamais par une
   nouvelle allocation (D930).
-- **Dans une identité**, le compteur fait une identité acquise (D1171,
-  [02-entite.md](02-entite.md)) : le champ n'est pas obligatoire, et l'identité
-  ne vaut qu'une fois le compteur attribué.
+- **Dans une identité qui n'est pas la première**, le compteur fait une
+  identité acquise (D1171, [02-entite.md](02-entite.md)) : le champ n'est
+  pas obligatoire, et l'identité ne vaut qu'une fois le compteur
+  attribué. Dans l'identité unique, ou la première, il est obligatoire
+  comme tout champ d'identité (D1170) : le numéro d'une commande de
+  vente de l'entrepôt.
 
 ### Le champ calculé, `formula:`
 

@@ -67,7 +67,7 @@ montant:
 - **La devise par défaut** se règle dans les settings, sous `field:` et
   le nom du type, `amount: { currency: EUR }` (D991, D993, D1239).
 - **Le constructeur à un argument**, `amount(v)`, prend la devise du
-  champ s'il en déclare une, celle des settings sinon (D359). La reprise
+  champ s'il en déclare une, celle des settings sinon (D993). La reprise
   de l'entrepôt lit ainsi des prix sans colonne de devise :
   `prix_moyen_pondere: amount(ARCNPMP)`.
 

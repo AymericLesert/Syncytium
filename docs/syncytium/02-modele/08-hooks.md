@@ -195,8 +195,8 @@ isbn: isbn
 
 Un type ajouté n'apporte pas que des valeurs : il apporte aussi ses
 calculs. Une fonction est en effet une méthode d'un type (D1674) ; la
-fonction n'est pas une famille de hooks (D1702). Le hook de fonction est
-porté par le type qui expose ses fonctions (D1676). Un type apporté par
+fonction n'est pas une famille de hooks (D1702). Une fonction du projet
+se code donc avec le type qui l'expose (D1676). Un type apporté par
 un hook décrit donc ses méthodes dans sa propre fiche, sous la clé
 `methods:`, une clé par méthode avec la description d'une fonction
 (D1700). L'appel s'écrit `isbn.check()`, la forme des méthodes. Une

@@ -61,8 +61,11 @@ Quatre ambitions s'y complètent :
    documentaires et réglementaires. La description porte ses propres
    explications, et la documentation s'en génère.
 3. **Construire** : permettre différentes implémentations à partir d'un
-   socle commun. La description ne dit pas la technique : la base,
-   l'annuaire, la messagerie s'y branchent par des connecteurs.
+   socle commun. L'implémentation est la concrétisation du projet : son
+   architecture technique et son développement. Les spécifications se
+   partagent avec la communauté : une autre équipe peut se les
+   approprier et développer sa propre solution. L'auteur développera la
+   sienne, pour les besoins de ses clients.
 4. **Faire évoluer** : exploiter l'IA pour accompagner la transformation
    continue du système d'information. Une nouvelle version se dépose, les
    données migrent ; le moteur donne à l'IA ses consignes pour construire

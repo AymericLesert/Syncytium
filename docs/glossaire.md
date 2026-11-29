@@ -819,6 +819,12 @@ dans la complétude du schéma, pas dans la couverture. En forme courte,
 `<nom>: ignored` ; en bloc, la propriété `ignored: true`, `false` par
 défaut. *(D657, D868, D947, D1909)*
 
+**Implémentation** — L'architecture technique et le développement de
+Syncytium : la concrétisation du projet. Les spécifications sont une
+base de travail partagée avec la communauté ; une autre équipe peut se
+les approprier et développer sa propre solution.
+*(D2217 ; D314, D1823)*
+
 **Inactivation** — La suppression dans Syncytium : l'enregistrement
 devient inactif, sort des listes par défaut, reste lisible et cité ;
 l'effacement réel est une purge distincte. *(D137–D141)*

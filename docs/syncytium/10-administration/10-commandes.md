@@ -127,7 +127,10 @@ ce qu'il lance (D2208, D2219, D2224, D2234).
 | une version nommée | cette version-là. C'est obligatoire pour une version `beta` : chacune a son instance. Une version de production antérieure à la dernière se lance aussi par son numéro : elle fonctionne par la compatibilité ascendante, pour vérifier un comportement |
 | le nom de l'instance | un nom libre, donné en paramètre d'appel : `Prod`, `UAT`, `MonApp` |
 
-Le lancement ne nomme pas l'environnement : la version le précise.
+Le lancement ne nomme pas l'environnement : la version le précise, par
+son statut (D2236). Le fichier du statut nomme l'environnement de ses
+versions : voir
+[le dossier des versions](../01-configuration/03-arbre.md).
 
 Dans l'entrepôt (le cas 5), la production se lance sur `latest` : elle
 sert la 1.0.0.0, et suivra la version qui lui succédera. La version à

@@ -186,8 +186,9 @@ Trois règles complètent le `select` :
 
 Un nul stocké est légitime : une date de vente pas encore posée. Un nul
 évalué dans une expression est une anomalie, capturée selon l'endroit où
-l'expression s'emploie (D308, D310). Le langage donne deux moyens d'en
-tenir compte.
+l'expression s'emploie (D308, D310). Un filtre fait exception : le nul
+stocké n'y est pas une anomalie, et un filtre peut cibler les lignes
+vides (D310). Le langage donne deux moyens de tenir compte du nul.
 
 **Le test du nul** s'écrit `a is null`, son inverse `a is not null`
 (D1573). Il rend toujours vrai ou faux, jamais une anomalie. `a = null`
@@ -201,7 +202,8 @@ validation:
 ```
 
 **La fonction `ifnull(p, v)`** rend `p`, ou `v` quand `p` est nul (D1574).
-`p` et `v` sont du même type, et `ifnull` ne lève jamais d'anomalie
+`p` et `v` sont du même type, ou promus sans perte, et `ifnull` ne lève
+jamais d'anomalie
 (D1585) :
 
 ```yaml

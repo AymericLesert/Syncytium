@@ -57,7 +57,9 @@ s'écrit aussi en méthode du texte : `me.trim()`, `me.upper()`,
   caractères ; un texte plus long reste tel quel (D1567).
 
 `lpad(me, 4, "0")` met un code sur quatre positions, comme
-`right("0000" + me, 4)` ; en méthode, `me.lpad(4, "0")`.
+`right("0000" + me, 4)`, tant que le code tient en quatre caractères :
+au-delà, `lpad` le garde entier et `right` le coupe. En méthode,
+`me.lpad(4, "0")`.
 
 **Comparer et extraire par une expression régulière** :
 

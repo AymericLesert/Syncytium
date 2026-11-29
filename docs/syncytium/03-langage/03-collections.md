@@ -92,7 +92,8 @@ Deux méthodes préparent une collection avant de la résumer :
   champs nommés ; la fonction qui suit s'évalue par cellule, et le
   résultat est un hypercube aux dimensions de ces champs (D1015) ;
 - **`sort(champ, …)`** trie ; `first()` et `last()` sans argument rendent
-  alors la tête ou la queue de la liste triée (D1017).
+  alors la tête ou la queue de la liste triée :
+  `commandes_vente.sort(owner.date).last().client` (D1017).
 
 ```yaml
 # Le contrôle du stock : la somme des entrées moins les sorties, par emplacement et par article
@@ -145,7 +146,8 @@ une, ou la construire. Deux écritures font ainsi une liste à partir de
 valeurs :
 
 - **la liste littérale** écrit des valeurs en dur, entre crochets
-  (D1572) ; ses valeurs sont du même type, et elle se lit telle quelle,
+  (D1572) ; ses valeurs sont du même type, ou promues sans perte, et
+  elle se lit telle quelle,
   sans retirer de doublon ;
 - **le constructeur `list(a, b, …)`** assemble des valeurs calculées
   (D971, D579, D659).
@@ -208,4 +210,5 @@ nb_jours:
   ne regarde jamais un autre véhicule ;
 - **l'étendue globale passe par l'entité**, la clé des parents en tête,
   `transport.consommation[…]` (D842) ;
-- **une identité nommée** se cite, `factures[numero: v]` (D1550).
+- **une identité nommée**, autre que la première, se cite par son nom,
+  `factures[numero: v]` ; la première se vise sans nom (D1550).

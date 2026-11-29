@@ -78,11 +78,12 @@ l'endroit où elle s'écrit :
   - l'enregistrement d'origine, dans le filtre d'une référence ;
 - **`owner`** désigne le possesseur d'une composition :
   `owner.km_initial` (D760, D841) ;
-- **`context`** désigne le contexte courant : `context.now`,
-  `context.today`, `context.user`, `context.settings.<nom>` (D254, D575,
+- **`context`** désigne le contexte courant : `context.now`, l'instant
+  présent, `context.today`, la date du jour, `context.user`,
+  l'utilisateur, `context.settings.<nom>`, un réglage (D254, D575,
   D588) ;
 - **`connector`** et **`cache`** servent dans une règle de migration :
-  la ligne lue, le rapprochement de deux règles (D821, D845).
+  la ligne lue, le rapprochement de deux règles (D821, D822, D849).
 
 ## L'expression multivaluée
 

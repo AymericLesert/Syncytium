@@ -51,6 +51,7 @@ décisions citées entre parenthèses renvoient au
 5. [L'inventaire des défauts du socle](05-defauts.md)
    - [Les décisions de l'inventaire](05-defauts.md#les-décisions-de-linventaire)
    - [Le bloc `rgpd:` des settings (D1323)](05-defauts.md#le-bloc-rgpd-des-settings-d1323)
+   - [Le bloc `global_key:` des settings (D2230)](05-defauts.md#le-bloc-global_key-des-settings-d2230)
    - [Hors de l'inventaire](05-defauts.md#hors-de-linventaire)
 6. [Les règles](06-regles.md)
    - [4. Les cascades — le plus proche l'emporte](06-regles.md#4-les-cascades--le-plus-proche-lemporte)

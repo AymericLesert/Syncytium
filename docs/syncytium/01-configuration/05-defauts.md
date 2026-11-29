@@ -187,6 +187,7 @@ application:
 
 - [Les décisions de l'inventaire](#les-décisions-de-linventaire)
 - [Le bloc `rgpd:` des settings (D1323)](#le-bloc-rgpd-des-settings-d1323)
+- [Le bloc `global_key:` des settings (D2230)](#le-bloc-global_key-des-settings-d2230)
 - [Hors de l'inventaire](#hors-de-linventaire)
 
 ## Les décisions de l'inventaire
@@ -250,6 +251,23 @@ par le traitement, propriété par propriété : quatre niveaux (D1322,
 D1324–D1325) ; le contact et le DPO sont au projet (D1330). Ils n'ont pas
 de défaut du socle : absent, le registre des traitements écrit « non
 précisé ».
+
+## Le bloc `global_key:` des settings (D2230)
+
+Le bloc `global_key:` est à la racine des settings. Il règle la
+recherche générale : sa clé `similarity:` pose le seuil de toutes les
+recherches sur les descriptions, celles des entités, des champs et des
+opérations (D2229). La recherche elle-même est au chapitre 2 :
+[la recherche générale](../02-modele/02-entite.md#la-recherche-générale).
+
+```yaml
+# La recherche générale
+# Le seuil de similarité de toutes les recherches sur les descriptions : 0.8, la valeur de départ du socle.
+global_key: { similarity: 0.8 }
+```
+
+À ne pas confondre avec la propriété `global_key:` d'une entité, qui
+déclare ses clés de recherche.
 
 ## Hors de l'inventaire
 

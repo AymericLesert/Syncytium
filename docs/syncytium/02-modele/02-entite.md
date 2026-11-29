@@ -278,7 +278,10 @@ modèle déclare déjà (D2226 à D2228, D2229) :
 - les descriptions des champs et des opérations y entrent aussi, pour
   ceux auxquels l'utilisateur a accès ;
 - un réglage dédié pose cette similarité, pour toutes les recherches
-  sur les descriptions.
+  sur les descriptions : `global_key: { similarity: 0.8 }`, dans les
+  settings
+  ([les défauts](../01-configuration/05-defauts.md#le-bloc-global_key-des-settings-d2230) ;
+  D2230).
 
 D'autres clés viendront : pour créer un enregistrement d'une entité
 depuis cet écran, ou pour lister ses enregistrements.

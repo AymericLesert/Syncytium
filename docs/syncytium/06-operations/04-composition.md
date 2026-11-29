@@ -47,11 +47,11 @@ sequenceDiagram
     participant B as La base
     participant E as Les effets et les actions
     D->>F: l'opération est déclenchée, une tâche
-    F->>H: run, dans une transaction
+    F->>H: execute, dans une transaction
     H->>B: lit et écrit, sous les droits
     H-->>F: le résultat, les valeurs nommées
-    F->>B: le commit
-    F->>E: les effets, notify, document, set, webhook
+    F->>B: le commit, set et document compris
+    F->>E: après le scellé, notify et webhook
     F->>F: les actions suivantes, une tâche chacune
 ```
 

@@ -34,10 +34,12 @@ D1196, D1227). Une opération composée se décrit par la liste de ses
 étapes, chacune avec sa description (D1227). « Ce qui la déclenche »
 vient de la déclaration : le bouton, le `when:`, le calendrier, le
 formulaire d'appel et ses champs (D428, D609, D775). Les opérations que
-l'utilisateur ne déclenche pas, `migrated`, `generated`, figurent parce
-qu'elles transforment ce qu'il voit (D1209). Sans `label:`, le nom
-(D1181). Le md est une configuration : ni décision ni histoire du cas
-(D1085). La notification sans destinataire remonte à tout le monde ;
+l'utilisateur ne déclenche pas, celles que lancent les événements
+`migrated` et `generated`, figurent parce qu'elles transforment ce
+qu'il voit (D1209). Sans `label:`, le nom (D1181), et la complétude
+compte ce libellé absent (D1182). Le md est une configuration : ni
+décision ni histoire du cas (D1085). La notification sans destinataire
+remonte à tout le monde, c'est-à-dire à tous ceux qui voient l'entité ;
 la section le dit ainsi (D1228, D1685).
 
 ### La réglementation

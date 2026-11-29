@@ -22,11 +22,12 @@ le commit, la dépréciation, puis l'exemple de la banque.
 > une tâche ([glossaire](../../glossaire.md)).
 
 Une opération ne se construit pas dans la configuration : il lui faut
-toujours un hook de code (D570). Le hook porte le code de l'opération ;
+toujours un hook de code, le sien ou ceux du socle qu'elle enchaîne
+(D570, D609). Le hook porte le code de l'opération ;
 l'opération est sa déclaration, dans le bloc `operations:` de l'entité,
 une suite d'actions dont l'exécution du hook est la première (D432,
-D609, D1771). Le hook et la déclaration portent le même nom, un verbe
-(D797). Dans un écran, une opération n'apparaît que là où
+D609, D1771). Quand le projet écrit le hook, le hook et la déclaration
+portent le même nom, un verbe (D797). Dans un écran, une opération n'apparaît que là où
 un acte la place, `operation[<nom>]` dans un formulaire, son nom en
 colonne d'une liste ; sans déclaration, elle n'apparaît pas (D1772).
 L'API l'expose d'office (D428).
@@ -38,7 +39,7 @@ La déclaration porte :
 - **`form:`**, le formulaire d'appel : ses champs sont les paramètres
   du hook, et la validation du formulaire est l'opération (D775) ;
 - **`if:`**, la garde, une expression qui grise le bouton quand elle est
-  fausse (D430) ;
+  fausse ; l'API refuse alors l'appel proprement (D430) ;
 - **`commit:`**, le mode de validation, ci-dessous ;
 - **`scope:`**, la portée, ci-dessous ;
 - **`when:`** et **`every:`**, le déclencheur quand il n'est pas l'acte
@@ -87,14 +88,17 @@ quand elle se scelle. `commit:` dit comment l'opération se valide
 - **`auto`**, sans relecture : la transaction se scelle dès que le hook
   a fini ;
 - **`confirm`**, avec relecture : le moteur présente ce que l'opération
-  a mis dans la transaction, l'utilisateur confirme ou annule.
+  a mis dans la transaction, l'utilisateur confirme ou annule. C'est le
+  défaut, quand la clé manque.
 
 La forme riche est `commit: { mode:, form:, message: }` (D600, D1606) :
 `form:` nomme le formulaire de la relecture ; `message:` est un gabarit
 nourri des valeurs nommées que l'opération rend, `{nb_creations}
 factures créées` (D598). `commit: confirm` en est le raccourci. Sans
 `form:` ni `message:`, le formulaire par défaut, `record`, s'ouvre en
-lecture seule (D1645). Le wizard porte le même `commit:` (D1652).
+lecture seule (D1645) ; avec `message:` seul, une boîte de dialogue de
+validation s'affiche, sans formulaire (D601). Le wizard porte le même
+`commit:` (D1652).
 
 ## La dépréciation d'une opération
 

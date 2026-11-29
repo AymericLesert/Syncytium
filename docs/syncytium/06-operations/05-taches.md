@@ -89,7 +89,10 @@ Par l'API, une opération ne se rejoue pas dans sa fenêtre de
 `cooldown:` : une exécution par période, mesurée de la fin de
 l'exécution au début de l'appel suivant, le rappel refusé et journalisé
 (D43, D58, D904) ; le défaut est le paramètre d'administration
-`operation.cooldown`, une minute.
+`operation.cooldown`, une minute. La période se compte par opération et
+par paramètres (D58). Une opération déterministe fait exception : le
+même appel, dans sa fenêtre de déterminisme, reçoit le résultat
+mémorisé, sans nouvelle exécution (D59).
 
 ## La supervision
 

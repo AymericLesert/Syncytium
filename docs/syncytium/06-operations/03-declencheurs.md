@@ -31,7 +31,8 @@ s'écrivent sur l'opération, par `every:`, `when:` ou `actions:`.
   suivi, au chapitre 13 (D24).
 - **Le calendrier.** `every:` planifie, dans la grammaire des durées et
   du calendaire, `5min`, `daily[02:00]`, `weekly[tuesday at 15:30]`,
-  `monthly[1 at 03:00]` (D434, D476).
+  `monthly[1 at 03:00]` ; les heures se lisent en UTC du serveur (D434,
+  D476).
 - **L'événement de données.** `when:` porte une expression, évaluée à
   chaque mise à jour de l'entité et déclenchée à la première vraie, au
   cliquet : si la condition redevient fausse, l'acquis se garde (D354,
@@ -76,7 +77,7 @@ Dans le cas 3 (véhicule), `transport/vehicule/operations.yml` déclare
 trois automatismes et un bouton :
 
 ```yaml
-# Les opérations du véhicule : le cycle de vie de l'échéancier, deux automatismes et un bouton. Une opération
+# Les opérations du véhicule : le cycle de vie de l'échéancier, trois automatismes et un bouton. Une opération
 # automatique porte son déclencheur (when), une expression évaluée à chaque mise à jour de l'entité et déclenchée à la
 # première vraie, comme un cliquet ; le bouton n'a pas de when, et sa garde (if) le grise. La validation (commit) est
 # auto, sans relecture, ou confirm, avec. Le hook porte le code de l'opération.

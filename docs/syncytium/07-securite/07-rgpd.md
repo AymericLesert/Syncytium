@@ -23,7 +23,6 @@ D1756). Les décisions citées entre parenthèses renvoient au
 - [L'anonymisation](#lanonymisation)
 - [La rétention](#la-rétention)
 - [Les droits des personnes](#les-droits-des-personnes)
-- [Vos données](#vos-données)
 
 ## Le client responsable
 

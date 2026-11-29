@@ -2,8 +2,9 @@
 
 > **L'audit des lectures** enregistre qui a lu quoi, quand et par où,
 > dans un stockage distinct de l'historisation, une entité du module
-> d'administration. `trace:` l'allume sur un module, une entité ou un
-> champ ([glossaire](../../glossaire.md)).
+> d'administration. `trace:` se règle en cascade, des settings au
+> champ. Sur une entité auditée, toute action est tracée, la lecture
+> comme l'écriture ([glossaire](../../glossaire.md)).
 
 La sécurité ne fait pas qu'autoriser : elle enregistre, pour l'audit, ce
 qui a été lu, écrit et refusé, et par qui. Ce fichier dit les quatre

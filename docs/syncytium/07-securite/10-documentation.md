@@ -101,9 +101,12 @@ affiché, seules les données de l'instance suivent les droits du lecteur
 ### La documentation du développeur
 
 - **Le filtre du contrat** : un compte technique ne voit que ce que ses
-  groupes et l'exposition lui permettent, rien en négatif, l'astérisque
-  excepté (D1394, D1395).
-- **Le « pour le compte de »** est l'intersection des droits (D1396) ;
+  groupes et l'exposition lui permettent. Ce qui lui est refusé n'y
+  paraît pas, pas même pour dire qu'il est refusé (D1394). Un petit
+  astérisque marque seulement une fonctionnalité manquante, et renvoie
+  à l'administrateur pour faire évoluer ses droits (D1395).
+- **Le « pour le compte de »** est l'intersection des droits du compte
+  appelant et du compte nommé (D1396) ;
   l'édition est produite pour un compte (D1400) ; le concepteur voit tout
   l'inventaire (D1404) ; un projet `private` montre la référence (D1411).
 
@@ -121,9 +124,10 @@ affiché, seules les données de l'instance suivent les droits du lecteur
   technique, le concepteur ou une société tierce (D1154, D1456).
 - **Le degré requis par chaque fiche**, `administrator` sauf la promotion,
   le geste du concepteur ; les comptes et les affectations (D341).
-- **Le mode safe** et son compte principal, le mot de passe fixé à
-  l'installation, inaccessible dès qu'un administrateur existe (D718,
-  D1459).
+- **Le mode safe** et le compte de secours qui l'ouvre : un seul
+  compte, dont le mot de passe vit, chiffré, dans les variables
+  d'environnement (D718, D2163, D2164) ; voir
+  [le compte de secours](../09-moteur/06-demarrage.md#le-compte-de-secours).
 
 ### La maintenance, les risques et les améliorations
 
@@ -207,7 +211,8 @@ affiché, seules les données de l'instance suivent les droits du lecteur
 ### Le D.A.T.
 
 - **Les secrets** par leur nom, jamais leur valeur (D944), chiffrés par le
-  wizard (D902) ; **HTTPS et le certificat** par environnement (D919) ;
+  wizard (D902) ; **HTTPS**, qu'un reverse proxy assure partout, et son
+  certificat, par environnement (D919, D2155) ;
   **`cors:`** à l'environnement (D918) ; **les `countries:`** et les flux
   de données personnelles (D1345).
 - **La veille des CVE**, la voie b, le fichier d'avis de sécurité signé et
@@ -218,13 +223,14 @@ affiché, seules les données de l'instance suivent les droits du lecteur
 ### Le guide d'exploitation
 
 - **Les secrets** : `encrypt`, le clair refusé au démarrage (D902), la
-  rotation (D730), le certificat (D919).
+  rotation (D730), le certificat du reverse proxy (D919, D2155, D2156).
 - **Les événements de sécurité** du journal, à leur niveau, jamais un
   secret (D343).
 - **Les CVE à traiter** à la santé et au mail (D1451), le fichier d'avis
   de sécurité consulté et lu à la main (D1445).
-- **Le mode safe**, le dernier recours, son mot de passe en clair au
-  guide puis inaccessible (D1459).
+- **Le mode safe**, le dernier recours, ouvert par le compte de
+  secours ; son mot de passe ne paraît pas au guide, il est chiffré
+  dans les variables d'environnement (D2163, D2164).
 - **Les erreurs techniques** dans la langue technique de l'instance
   (D1460, D1473), les traces codifiées des hooks et leur arbre
   (D1461–D1464).

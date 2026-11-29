@@ -181,8 +181,9 @@ D1803, D1805) :
   rotation ; les jetons des comptes techniques sont créés et révoqués par
   l'administration ;
 - **le « pour le compte de »** est un paramètre de chaque appel, un
-  en-tête dédié : une délégation bornée au périmètre du sujet, chaque
-  appel attribuable (D76) ;
+  en-tête dédié : une délégation bornée, où jouent les seuls droits
+  communs au compte technique et au compte nommé, chaque appel
+  attribuable (D76, D1396) ;
 - **le compte technique est aux groupes** comme les autres ; sans
   groupe, il est un `reader` (D746, D1793).
 

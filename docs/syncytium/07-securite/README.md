@@ -61,7 +61,6 @@ télémétrie, le chapitre 11 (D1786). Les décisions citées entre parenthèses
    - [L'anonymisation](07-rgpd.md#lanonymisation)
    - [La rétention](07-rgpd.md#la-rétention)
    - [Les droits des personnes](07-rgpd.md#les-droits-des-personnes)
-   - [Vos données](07-rgpd.md#vos-données)
 8. [Ce que la sécurité enregistre](08-audit.md)
    - [L'audit des lectures](08-audit.md#laudit-des-lectures)
    - [La trace des écritures](08-audit.md#la-trace-des-écritures)

@@ -200,7 +200,9 @@ la saisie, le calcul et les valeurs, la documentation.
   ont `searchable:` (D1632). La recherche générale, pour toute
   l'application, ne passe pas par `searchable:` : l'entité déclare ses
   clés par `global_key:`
-  ([l'entité](02-entite.md#la-recherche-générale), D2218).
+  ([l'entité](02-entite.md#la-recherche-générale), D2218). La recherche
+  ouverte du « ? », elle, s'appuie sur les champs qui portent
+  `searchable:` (D2227).
 - **Les facettes propres à un type**, `currencies:`, `units:`,
   `decimals:`, sont décrites à sa fiche ([05-types.md](05-types.md),
   [06-composes.md](06-composes.md)).

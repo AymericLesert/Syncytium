@@ -75,7 +75,9 @@ répondent chacune à l'un de ces besoins :
   D1984).
 - **`title:`** est son nom d'usage, celui qu'on montre : l'entrée de menu
   par défaut, la vue d'ensemble du modèle, les titres de la
-  documentation (D1120). Il s'écrit par langue, au singulier ; le
+  documentation (D1120). La recherche du « ? » le reconnaît dans la
+  saisie, et précise ainsi l'écran associé (D2227). Il s'écrit par
+  langue, au singulier ; le
   `label:` d'une entrée de menu dit le pluriel (D1277). Sans `title:`,
   c'est le `name:`. Un formulaire sans `title:` prend celui de l'entité.
 - **`hint:`** est la description courte, un mot de précision ;
@@ -261,6 +263,14 @@ porte sur la documentation, et aussi sur les enregistrements, au-delà
 des clés de `global_key:`. On y écrit une question, « Comment créer un
 nouveau véhicule ? », ou des mots libres, « Peugeot Partner » (D1371,
 D1374, D2226).
+
+Cette recherche ouverte s'appuie sur ce que le modèle déclare déjà
+(D2227) :
+
+- les enregistrements se cherchent par leurs champs qui portent
+  `searchable:` ([les champs](03-champs.md)) ;
+- le `title:` d'une entité, reconnu dans la saisie, précise l'écran
+  associé : « véhicule » mène à l'écran du véhicule.
 
 D'autres clés viendront : pour créer un enregistrement d'une entité
 depuis cet écran, ou pour lister ses enregistrements.

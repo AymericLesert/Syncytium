@@ -3927,7 +3927,9 @@ fonctionnelle (§6, les compléments du rang 1), depuis le même menu. *Depuis
 le 29/11/2026 (D2225)* : la recherche des enregistrements se tient à la
 page d'accueil, et s'étend à la documentation quand aucun
 enregistrement ne répond ; le « ? » garde la recherche de la
-documentation, et s'étendrait aux enregistrements. **À l'ouverture** (D1366) : le ticket paraît
+documentation, et s'étend aux enregistrements par des recherches plus
+ouvertes que `global_key:` — « Comment créer un nouveau véhicule ? »,
+« Peugeot Partner » (D2226). **À l'ouverture** (D1366) : le ticket paraît
 au profil de l'utilisateur, qui y retrouve tous ses tickets, et en
 notification **du groupe que la surface désigne pour ce type** (D1372 :
 « un composant gui (wizard, screen, ...) porte 3 propriétés faisant

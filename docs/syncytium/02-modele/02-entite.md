@@ -256,8 +256,11 @@ recherche (D2225) :
 - les enregistrements passent d'abord. Si la saisie ne répond à aucun
   enregistrement, la recherche s'étend à la documentation.
 
-Le « ? » d'une surface garde sa propre recherche, dans la
-documentation (D1371, D1374).
+Le « ? » d'une surface garde sa propre recherche, plus ouverte. Elle
+porte sur la documentation, et aussi sur les enregistrements, au-delà
+des clés de `global_key:`. On y écrit une question, « Comment créer un
+nouveau véhicule ? », ou des mots libres, « Peugeot Partner » (D1371,
+D1374, D2226).
 
 D'autres clés viendront : pour créer un enregistrement d'une entité
 depuis cet écran, ou pour lister ses enregistrements.

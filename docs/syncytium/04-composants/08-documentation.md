@@ -165,9 +165,9 @@ le décrire.
   les anomalies, les questions et les évolutions, héritable par la
   cascade (D1372, D1374).
 - **Son « ? »** ouvre la documentation de l'écran, un ticket, une
-  question, la recherche dans la documentation (D1366, D1371). La
-  recherche générale des enregistrements se tient, elle, à la page
-  d'accueil (D2225).
+  question, une recherche ouverte, dans la documentation et dans les
+  enregistrements (D1366, D1371, D2226). La recherche générale, par les
+  clés de `global_key:`, se tient à la page d'accueil (D2225).
 - **Le ticket** porte l'ancre de la surface et l'enregistrement montré
   (D1364).
 - **Les questions closes** de la surface rejoignent la F.A.Q. de la

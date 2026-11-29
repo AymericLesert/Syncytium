@@ -1414,9 +1414,10 @@ entité y entre par `global_key:` : chaque clé donne un champ ou un
 gabarit, cherché à l'identique, ou lui associe un mode par
 `searchable:`. Un résultat est un enregistrement de l'entité qui porte
 la clé. À ne pas confondre avec la recherche d'une liste, limitée à
-son entité.
+son entité, ni avec la recherche du « ? », plus ouverte : une question
+ou des mots libres, dans la documentation et dans les enregistrements.
 *Ex. : `global_key: siret`.*
-*(D2206, D2218, D2220, D2223, D2225 ; D226, D1371)*
+*(D2206, D2218, D2220, D2223, D2225, D2226 ; D226, D1371)*
 
 **Recherche mutualisée** (`mutualizable[nom]`) — Une boîte de recherche
 partagée par plusieurs champs : on y tape une fois, elle cherche

@@ -82,8 +82,8 @@ répondent chacune à l'un de ces besoins :
   c'est le `name:`. Un formulaire sans `title:` prend celui de l'entité.
 - **`hint:`** est la description courte, un mot de précision ;
   **`description:`** la description longue, l'aide détaillée et la
-  matière du tutoriel (D209, D258, D840). La recherche générale s'en
-  sert aussi, par similarité (D2228, D2229).
+  matière du tutoriel (D209, D258, D840). La recherche générale se sert
+  des deux, par similarité (D2228, D2229, D2233).
 - **`label:`** est le visage texte de l'entité : un gabarit qui cite ses
   champs, `"{nom}"`, `"{code} — {nom}"` (D397). Un champ `image` de
   l'entité en est le visage image (D386).
@@ -272,8 +272,8 @@ modèle déclare déjà (D2226 à D2228, D2229) :
   `searchable:` ([les champs](03-champs.md)) ;
 - le `title:` d'une entité, reconnu dans la saisie, précise l'écran
   associé : « véhicule » mène à l'écran du véhicule ;
-- les descriptions se cherchent par similarité : la saisie n'a qu'à
-  s'approcher du texte. Le client de l'entrepôt se décrit « le tiers
+- les descriptions, `description:` et `hint:`, se cherchent par
+  similarité : la saisie n'a qu'à s'approcher du texte. Le client de l'entrepôt se décrit « le tiers
   qui achète à l'entreprise » ; « le tiers qui achète » mène à l'écran
   du client ;
 - les descriptions des champs et des opérations y entrent aussi, pour
@@ -284,8 +284,9 @@ modèle déclare déjà (D2226 à D2228, D2229) :
   ([les défauts](../01-configuration/05-defauts.md#le-bloc-global_key-des-settings-d2230) ;
   D2230).
 
-D'autres clés viendront : pour créer un enregistrement d'une entité
-depuis cet écran, ou pour lister ses enregistrements.
+Aucune autre clé n'est à écrire pour créer un enregistrement d'une
+entité ou pour lister les siens : son `title:`, son `hint:` et sa
+`description:` suffisent à mener à ses écrans (D2233).
 
 ## La validation
 

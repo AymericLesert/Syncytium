@@ -3928,8 +3928,8 @@ le 30/11/2026 (D2225 à D2229)* : la recherche du « ? » et celle de la page
 d'accueil donnent les mêmes résultats — les enregistrements, par les
 clés de `global_key:` et par les champs `searchable:`, puis la
 documentation ; les entités, les champs et les opérations se
-reconnaissent par leur `title:` ou, par similarité, par leur
-description. **À l'ouverture** (D1366) : le ticket paraît
+reconnaissent par leur `title:` ou, par similarité, par leur `hint:`
+ou leur description (D2233). **À l'ouverture** (D1366) : le ticket paraît
 au profil de l'utilisateur, qui y retrouve tous ses tickets, et en
 notification **du groupe que la surface désigne pour ce type** (D1372 :
 « un composant gui (wizard, screen, ...) porte 3 propriétés faisant

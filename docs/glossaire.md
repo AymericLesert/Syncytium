@@ -1414,11 +1414,12 @@ s'étend à la documentation. Une entité y entre par `global_key:` :
 chaque clé donne un champ ou un gabarit, cherché à l'identique, ou lui
 associe un mode par `searchable:`. La recherche s'appuie aussi sur les
 champs `searchable:`, sur le `title:` des entités et, par similarité,
-sur les descriptions des entités, des champs et des opérations
+sur le `hint:` et la `description:` des entités, des champs et des
+opérations
 auxquels l'utilisateur a accès. À ne pas confondre avec la recherche
 d'une liste, limitée à son entité.
 *Ex. : `global_key: siret`.*
-*(D2206, D2218, D2220, D2223, D2225 à D2228, D2229 ; D226, D1371)*
+*(D2206, D2218, D2220, D2223, D2225 à D2229, D2233 ; D226, D1371)*
 
 **Recherche mutualisée** (`mutualizable[nom]`) — Une boîte de recherche
 partagée par plusieurs champs : on y tape une fois, elle cherche

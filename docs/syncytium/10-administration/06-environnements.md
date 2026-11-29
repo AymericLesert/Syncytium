@@ -100,8 +100,9 @@ La sauvegarde a son fichier : [la sauvegarde](07-sauvegarde.md).
 > ([glossaire](../../glossaire.md)).
 
 Un environnement ne tourne pas dans le même serveur qu'un autre. Chaque
-démarrage de Syncytium sert une instance d'exécution, et une
-installation en a une ou plusieurs (D2208, D2219) :
+démarrage de Syncytium sert une instance d'exécution. Il y a une
+installation par environnement, et une installation a une ou plusieurs
+instances (D2208, D2219, D2221) :
 
 | L'installation | Ses instances d'exécution |
 |---|---|
@@ -110,9 +111,11 @@ installation en a une ou plusieurs (D2208, D2219) :
 | un staging, ou plusieurs | une instance sur la version `beta` qui lui est dédiée |
 
 Une version de production antérieure fonctionne par le mécanisme de
-compatibilité ascendante. Ce n'est pas un fonctionnement cible : il
-sert à vérifier si un comportement était conforme dans une ancienne
-version.
+compatibilité ascendante. Elle n'a pas sa propre base : elle travaille
+sur celle de la production, qui reste à la forme de la dernière
+version, et les règles de migration traduisent entre les deux. Ce
+n'est pas un fonctionnement cible : il sert à vérifier si un
+comportement était conforme dans une ancienne version.
 
 Cette séparation protège la production : une version à l'essai qui
 s'emballe ne touche pas le serveur où l'entreprise travaille. Le
@@ -123,6 +126,8 @@ version : voir
 Dans l'entrepôt, cela fait deux installations, d'une instance
 chacune : la production, qui sert la 1.0.0.0, et le staging, où la
 version 1.0.0.1 est à l'essai.
+Y intégrer une préproduction demanderait de créer une troisième
+installation.
 
 ### Ce qui est propre à chacun
 

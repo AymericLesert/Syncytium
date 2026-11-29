@@ -846,10 +846,12 @@ Syncytium devra prouver, décision par décision : ce que le socle garantit
 quoi que la configuration déclare. Treize, la liste de contrôle du
 chapitre 7. *(D1823)*
 
-**Installation** — Syncytium mis en place pour un environnement : une
-installation de production, une de préproduction, une ou plusieurs de
-staging. Elle a besoin d'une ou de plusieurs instances d'exécution.
-*(D16, D2208, D2219)*
+**Installation** — Syncytium mis en place pour un environnement, une
+installation par environnement : une de production, une de
+préproduction, une ou plusieurs de staging. Elle a besoin d'une ou de
+plusieurs instances d'exécution. *Ex. : l'entrepôt en a deux, la
+production et le staging.*
+*(D16, D2208, D2219, D2221)*
 
 **Instance d'exécution**, ou **instance** — Un serveur que sert un
 démarrage de Syncytium : elle fait fonctionner une version, dans une

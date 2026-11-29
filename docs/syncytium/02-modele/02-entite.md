@@ -207,10 +207,13 @@ Une clé associe deux choses :
 - **`value:`** dit ce qui se compare à la saisie : un champ, ou un
   gabarit qui en assemble plusieurs ;
 - **`searchable:`** dit comment, avec les mots du champ : `strict`, la
-  valeur égale ; `similarity[0.8]`, la valeur proche, au seuil donné.
+  valeur égale ; `normalized`, la valeur égale aux accents près ;
+  `similarity[0.8]`, la valeur proche, au seuil donné. `range` et
+  `mutualizable[<nom>]` restent à la recherche d'une liste (D2222).
 
 Une forme courte ne donne que le champ, ou le gabarit : la recherche
-est alors `strict`. `global_key:` porte une clé, ou une liste de clés.
+est alors `strict`. `global_key:` porte une clé, ou une liste de clés :
+une clé unique s'écrit sans liste, `global_key: siret`.
 Pour un tiers, sa raison sociale, son SIRET et ses contacts, cela
 s'écrit ainsi :
 

@@ -1404,12 +1404,13 @@ frappe (`similarity[0.8]`), par plage (`range`) — ou pas du tout
 **Recherche générale** (`global_key:`) — Un écran de recherche pour
 toute l'application : on y saisit le nom d'un client ou un numéro de
 facture, et l'on arrive aux enregistrements qui y répondent, triés par
-pertinence, chacun en vignette avec son taux de correspondance. Une
-entité y entre par `global_key:`, qui associe un mode de recherche à
-un champ ou à un gabarit. À ne pas confondre avec la recherche d'une
-liste, limitée à son entité (`searchable:`).
-*Ex. : `global_key: { search: equal, value: siret }`.*
-*(D2206, D2218 ; D226, D1371)*
+pertinence, chacun dans un widget avec son taux de correspondance. Une
+entité y entre par `global_key:` : chaque clé donne un champ ou un
+gabarit, cherché à l'identique, ou lui associe un mode par
+`searchable:`. À ne pas confondre avec la recherche d'une liste,
+limitée à son entité.
+*Ex. : `global_key: siret`.*
+*(D2206, D2218, D2220 ; D226, D1371)*
 
 **Recherche mutualisée** (`mutualizable[nom]`) — Une boîte de recherche
 partagée par plusieurs champs : on y tape une fois, elle cherche

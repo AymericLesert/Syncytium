@@ -196,44 +196,47 @@ l'ordre (D968) : c'est un mécanisme de la
 > facture, et l'on arrive aux enregistrements qui y répondent
 > ([glossaire](../../glossaire.md)).
 
-`searchable:` sert la recherche de l'écran d'une liste : elle reste
-dans une seule entité ([les champs](03-champs.md)). La recherche
-générale, elle, traverse l'application. Une entité y entre en
-déclarant ses clés de recherche, par `global_key:` (D2206, D2218).
+Au champ, `searchable:` sert la recherche de l'écran d'une liste :
+elle reste dans une seule entité ([les champs](03-champs.md)). La
+recherche générale, elle, traverse l'application. Une entité y entre
+en déclarant ses clés de recherche, par `global_key:` (D2206, D2218,
+D2220).
 
 Une clé associe deux choses :
 
 - **`value:`** dit ce qui se compare à la saisie : un champ, ou un
   gabarit qui en assemble plusieurs ;
-- **`search:`** dit comment : `equal`, la valeur égale ;
-  `similarity[0.8]`, la valeur proche, au seuil donné.
+- **`searchable:`** dit comment, avec les mots du champ : `strict`, la
+  valeur égale ; `similarity[0.8]`, la valeur proche, au seuil donné.
 
-`global_key:` porte une clé, ou une liste de clés. Pour un tiers, sa
-raison sociale, son SIRET et ses contacts, cela s'écrit ainsi :
+Une forme courte ne donne que le champ, ou le gabarit : la recherche
+est alors `strict`. `global_key:` porte une clé, ou une liste de clés.
+Pour un tiers, sa raison sociale, son SIRET et ses contacts, cela
+s'écrit ainsi :
 
 ```yaml
 # Les clés de la recherche générale
 # La raison sociale et le SIRET, à l'identique ; le nom et le prénom d'un contact, à une faute de frappe près.
 global_key:
-  - search: equal
-    value: nom
-  - search: equal
-    value: siret
-  - search: similarity[0.8]
+  - nom
+  - siret
+  - searchable: similarity[0.8]
     value: "{contact.nom} {contact.prenom}"
 ```
 
-Chaque clé s'écrit ici sur deux lignes. Sur une seule ligne, entre
-accolades, `similarity[0.8]` demande des guillemets : les crochets y
-ont un sens pour YAML.
+Les deux premières clés sont en forme courte : `nom` vaut
+`searchable: strict` et `value: nom`. La troisième s'écrit sur deux
+lignes. Sur une seule ligne, entre accolades, `similarity[0.8]`
+demande des guillemets : les crochets y ont un sens pour YAML.
 
 L'utilisateur saisit « Dupont » dans l'écran. Voici ce que l'écran
 fait de ces clés :
 
 - il cherche les enregistrements qui répondent à la saisie ;
 - il les trie par pertinence ;
-- il affiche chacun en vignette, avec son taux de correspondance ;
-- un clic sur la vignette ouvre l'écran de consultation ou l'écran de
+- il affiche chacun dans un [widget](../04-composants/06-surfaces.md#widget),
+  la carte de l'enregistrement, avec son taux de correspondance ;
+- un clic sur le widget ouvre l'écran de consultation ou l'écran de
   saisie, selon les droits de l'utilisateur. La suppression s'y offre
   de même, s'il en a le droit ;
 - seuls les enregistrements que l'utilisateur est autorisé à voir

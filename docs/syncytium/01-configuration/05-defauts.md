@@ -254,20 +254,28 @@ précisé ».
 
 ## Le bloc `global_key:` des settings (D2230)
 
-Le bloc `global_key:` est à la racine des settings. Il règle la
-recherche générale : sa clé `similarity:` pose le seuil de toutes les
-recherches sur les descriptions, celles des entités, des champs et des
-opérations (D2229). La recherche elle-même est au chapitre 2 :
+Le bloc `global_key:` est à la racine des settings, comme les blocs des
+types de champs. Il règle la recherche générale par deux clés (D2229,
+D2231) :
+
+- **`similarity:`** pose le seuil de toutes les recherches sur les
+  descriptions, celles des entités, des champs et des opérations. Par
+  défaut, `0.8` ;
+- **`searchable:`** dit le type de comparaison d'une clé écrite en
+  forme courte. Par défaut, `strict`.
+
+La recherche elle-même est au chapitre 2 :
 [la recherche générale](../02-modele/02-entite.md#la-recherche-générale).
 
 ```yaml
 # La recherche générale
-# Le seuil de similarité de toutes les recherches sur les descriptions : 0.8, la valeur de départ du socle.
-global_key: { similarity: 0.8 }
+# Le seuil de similarité des recherches sur les descriptions, et la comparaison d'une clé en forme courte.
+global_key: { similarity: 0.8, searchable: strict }
 ```
 
-À ne pas confondre avec la propriété `global_key:` d'une entité, qui
-déclare ses clés de recherche.
+Le bloc porte le même nom que la propriété `global_key:` d'une entité :
+il en précise les valeurs. La similarité et le type de comparaison se
+modifient sur un bloc `global_key:`.
 
 ## Hors de l'inventaire
 

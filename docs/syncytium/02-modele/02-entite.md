@@ -215,7 +215,8 @@ Une clé associe deux choses :
   `mutualizable[<nom>]` restent à la recherche d'une liste (D2222).
 
 Une forme courte ne donne que le champ, ou le gabarit : la recherche
-est alors `strict`. `global_key:` porte une clé, ou une liste de clés :
+est alors `strict`, ou le type que les settings posent par défaut
+(D2231). `global_key:` porte une clé, ou une liste de clés :
 une clé unique s'écrit sans liste, `global_key: siret`.
 Pour un tiers, sa raison sociale, son SIRET et ses contacts, cela
 s'écrit ainsi :

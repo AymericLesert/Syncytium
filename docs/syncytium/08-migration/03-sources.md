@@ -467,8 +467,9 @@ article :
   c'est un fait ;
 - **le filtre vient avec** : lire une entité, c'est appliquer le filtre
   qu'elle définit (D966). On lit l'entité décrite, jamais la table nue ;
-- **la source est lue par lots**, pas affichée : la règle du modèle,
-  jamais l'entité entière, reste entière (D891).
+- **la source est lue par lots**, pas affichée. Au modèle, la règle ne
+  change pas : un calcul porte sur une collection déclarée, jamais sur
+  une entité entière (D891).
 
 Les mêmes critères reviennent souvent d'une ligne à l'autre. Pour que la
 réponse reste rapide, le moteur met ce résultat en cache, par entité,

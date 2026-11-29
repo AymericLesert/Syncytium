@@ -179,9 +179,11 @@ l'administrateur, par les surfaces du module `_migration` (D666).
 
 ### Le rapport général
 
-Aucun rapport ne regroupe toutes les anomalies (D662) : elles vont,
-règle par règle, à qui peut les corriger. La cascade reste celle du
-modèle (D407) : les non-conformes des références (D395).
+Aucun rapport ne regroupe toutes les anomalies (D929) : elles vont,
+règle par règle, à qui peut les corriger. Le report suit la cascade du
+modèle, de l'instance au champ, le plus proche l'emportant (D407) ; les
+références devenues non conformes à leur filtre y paraissent aussi
+(D395).
 
 Un rapport général existe pourtant, qui ne les reprend pas : il
 référence le nombre d'anomalies par règle (D2078). Ses indicateurs
@@ -368,7 +370,9 @@ parent, avec ses composants conformes. Dans l'entrepôt :
 
 - l'article entre sans la cellule tarifaire fautive, et ses mouvements
   le trouvent ;
-- la commande sans ligne valide tombe entière.
+- la commande dont une ligne est fautive entre sans cette ligne ; elle
+  ne tomberait entière que si sa `validation:` exigeait une ligne,
+  `lignes.count() > 0`, ce que l'entrepôt n'écrit pas.
 
 Le rapport nomme la cause : le parent, ou la ligne.
 

@@ -101,7 +101,8 @@ Les notes de version disent, en clair, ce que la reprise apporte
 
 Rien de propre : la reprise n'est pas un appel.
 
-- le gabarit technique de l'import (D1414) est la porte du programme qui
+- le gabarit technique de l'import, le fichier d'import décrit par les
+  noms de la configuration (D1414), est la porte du programme qui
   voudrait alimenter l'application sans reprise ;
 - les règles de reprise ne sont pas des écarts du contrat (D1281).
 

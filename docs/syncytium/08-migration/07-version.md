@@ -320,8 +320,10 @@ reflète la dernière version en production. L'ascendant permet :
 
 - de basculer ;
 - ou de fournir des données sans que le modèle soit encore
-  officiellement basculé : une beta, hors du bac à sable, peut être
-  servie sans que son modèle soit déployé.
+  officiellement basculé : une beta qui écrit `migrate: false` garde
+  la copie de la base telle quelle, et les règles ascendantes lui
+  servent les données de la dernière version (D1996, D2164, D2171) ;
+  voir [la sandbox](../09-moteur/02-ingestion.md#la-sandbox).
 
 ### Le descendant
 

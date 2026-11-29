@@ -235,7 +235,10 @@ demande des guillemets : les crochets y ont un sens pour YAML.
 L'utilisateur saisit « Dupont » dans l'écran. Voici ce que l'écran
 fait de ces clés :
 
-- il cherche les enregistrements qui répondent à la saisie ;
+- il cherche les enregistrements qui répondent à la saisie. Un résultat
+  est toujours un enregistrement de l'entité qui porte `global_key:` :
+  si la saisie répond à un contact du tiers, c'est le tiers qui sort
+  (D2223) ;
 - il les trie par pertinence ;
 - il affiche chacun dans un [widget](../04-composants/06-surfaces.md#widget),
   la carte de l'enregistrement, avec son taux de correspondance ;

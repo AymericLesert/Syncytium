@@ -1409,10 +1409,11 @@ facture, et l'on arrive aux enregistrements qui y répondent, triés par
 pertinence, chacun dans un widget avec son taux de correspondance. Une
 entité y entre par `global_key:` : chaque clé donne un champ ou un
 gabarit, cherché à l'identique, ou lui associe un mode par
-`searchable:`. À ne pas confondre avec la recherche d'une liste,
-limitée à son entité.
+`searchable:`. Un résultat est un enregistrement de l'entité qui porte
+la clé. À ne pas confondre avec la recherche d'une liste, limitée à
+son entité.
 *Ex. : `global_key: siret`.*
-*(D2206, D2218, D2220 ; D226, D1371)*
+*(D2206, D2218, D2220, D2223 ; D226, D1371)*
 
 **Recherche mutualisée** (`mutualizable[nom]`) — Une boîte de recherche
 partagée par plusieurs champs : on y tape une fois, elle cherche

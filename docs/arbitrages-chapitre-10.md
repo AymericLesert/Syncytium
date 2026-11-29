@@ -233,28 +233,31 @@ restaurer et cloner, et `restore` reste à l'opération.
 
 *Où.* [Ce que les commandes ont en commun](syncytium/10-administration/10-commandes.md#ce-que-les-commandes-ont-en-commun).
 
-*L'exemple.* Le poste informatique de l'entrepôt porte deux
-instances : la production, et la version 1.0.0.1 à l'essai sur le
-staging (D2208). L'administrateur veut faire tourner les clés du
-staging seul. Il tape `syncytium rotate`.
+*L'exemple.* L'entrepôt a deux installations, la production et le
+staging (D2221). Sur le même poste informatique tournent deux instances
+d'exécution : l'une lancée sur `latest` et nommée `Prod`, l'autre
+lancée sur la 1.0.0.1 et nommée `UAT` (D2234). L'administrateur veut
+faire tourner les clés du staging seul. Il tape `syncytium rotate`.
 
 *Ce qui manque.* `copy` et `document` nomment leur environnement.
 `rotate`, `encrypt` et `decrypt` n'en nomment aucun (D708, D730) : ils
 ont été décidés quand un poste informatique ne portait qu'une
-instance. **<u>Rien ne dit comment une commande sait sur quel
-environnement elle agit</u>** ; D2208 demande que le lancement précise
-l'environnement et la version, sans en poser la forme. Le texte écrit
-ces commandes telles qu'elles ont été décidées.
+instance. Le lancement, lui, nomme une version, qui précise son
+environnement, et donne à l'instance un nom libre (D2234).
+**<u>Rien ne dit comment une commande qui n'est pas un lancement sait
+sur quel environnement elle agit</u>**. Le texte écrit ces commandes
+telles qu'elles ont été décidées.
 
 *La question.* Comment l'administrateur dit-il que `rotate` vise le
 staging ?
 
-1. Par un argument, toujours écrit : `syncytium rotate staging`, comme
-   `syncytium copy production staging`.
-2. Par une option, `syncytium rotate --environment staging`, que l'on
-   omet quand le poste informatique ne porte qu'un environnement.
-3. Autrement.
+1. Par l'environnement, en argument, toujours écrit :
+   `syncytium rotate staging`, comme `syncytium copy production staging`.
+2. Par le nom de l'instance d'exécution : `syncytium rotate UAT`. La
+   commande agit sur l'environnement de cette instance.
+3. Par une option, que l'on omet quand le poste informatique ne porte
+   qu'un environnement : `syncytium rotate --environment staging`.
 
-*Ma recommandation.* La réponse 1 : `copy` et `document` nomment déjà
-leur environnement de cette façon, et une commande qui change des clés
-gagne à dire où elle agit.
+*Ma recommandation.* La réponse 1 : la clé de chiffrement est celle
+d'un environnement, non d'une instance, et `copy` et `document` nomment
+déjà leur environnement de cette façon.

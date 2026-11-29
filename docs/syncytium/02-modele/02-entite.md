@@ -215,10 +215,17 @@ raison sociale, son SIRET et ses contacts, cela s'écrit ainsi :
 # Les clés de la recherche générale
 # La raison sociale et le SIRET, à l'identique ; le nom et le prénom d'un contact, à une faute de frappe près.
 global_key:
-  - { search: equal, value: nom }
-  - { search: equal, value: siret }
-  - { search: similarity[0.8], value: "{contact.nom} {contact.prenom}" }
+  - search: equal
+    value: nom
+  - search: equal
+    value: siret
+  - search: similarity[0.8]
+    value: "{contact.nom} {contact.prenom}"
 ```
+
+Chaque clé s'écrit ici sur deux lignes. Sur une seule ligne, entre
+accolades, `similarity[0.8]` demande des guillemets : les crochets y
+ont un sens pour YAML.
 
 L'utilisateur saisit « Dupont » dans l'écran. Voici ce que l'écran
 fait de ces clés :

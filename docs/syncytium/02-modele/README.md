@@ -21,6 +21,7 @@ entre parenthèses renvoient au [registre](../../conception.md).
    - [L'identité](02-entite.md#lidentité)
    - [Le cycle de vie, l'héritage, l'historique](02-entite.md#le-cycle-de-vie-lhéritage-lhistorique)
    - [Les champs, les opérations, la présentation, la partition](02-entite.md#les-champs-les-opérations-la-présentation-la-partition)
+   - [La recherche générale](02-entite.md#la-recherche-générale)
    - [La validation](02-entite.md#la-validation)
    - [Les opérations — le renvoi](02-entite.md#les-opérations--le-renvoi)
    - [La présentation — le renvoi](02-entite.md#la-présentation--le-renvoi)

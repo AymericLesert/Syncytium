@@ -1389,12 +1389,15 @@ exacte (`strict`), tolérante aux accents (`normalized`), aux fautes de
 frappe (`similarity[0.8]`), par plage (`range`) — ou pas du tout
 (l'absence). *(D367/D371)*
 
-**Recherche générale** — *En proposition (D2206).* Un écran de recherche
-pour toute l'application : on y saisit le nom d'un client ou un numéro
-de facture, et l'on arrive à la fiche, avec les éléments qui y sont
-attachés. Le modèle dit les champs qui en sont les clés. À ne pas
-confondre avec la recherche d'une liste, limitée à son entité.
-*(D2206 ; D226, D1371)*
+**Recherche générale** (`global_key:`) — Un écran de recherche pour
+toute l'application : on y saisit le nom d'un client ou un numéro de
+facture, et l'on arrive aux enregistrements qui y répondent, triés par
+pertinence, chacun en vignette avec son taux de correspondance. Une
+entité y entre par `global_key:`, qui associe un mode de recherche à
+un champ ou à un gabarit. À ne pas confondre avec la recherche d'une
+liste, limitée à son entité (`searchable:`).
+*Ex. : `global_key: { search: equal, value: siret }`.*
+*(D2206, D2218 ; D226, D1371)*
 
 **Recherche mutualisée** (`mutualizable[nom]`) — Une boîte de recherche
 partagée par plusieurs champs : on y tape une fois, elle cherche

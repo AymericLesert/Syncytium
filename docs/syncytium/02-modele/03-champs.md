@@ -197,9 +197,10 @@ la saisie, le calcul et les valeurs, la documentation.
   déclarent (D1598). Sans déclaration,
   ni à la liste ni aux champs, la liste n'a aucun critère (D1597) ; sa
   recherche texte globale ne porte, elle aussi, que sur les champs qui
-  ont `searchable:` (D1632). *En proposition (D2206)* : un écran de
-  recherche générale, pour toute l'application, s'appuiera sur les clés
-  de recherche que le modèle déclare ; sa forme reste à arbitrer.
+  ont `searchable:` (D1632). La recherche générale, pour toute
+  l'application, ne passe pas par `searchable:` : l'entité déclare ses
+  clés par `global_key:`
+  ([l'entité](02-entite.md#la-recherche-générale), D2218).
 - **Les facettes propres à un type**, `currencies:`, `units:`,
   `decimals:`, sont décrites à sa fiche ([05-types.md](05-types.md),
   [06-composes.md](06-composes.md)).

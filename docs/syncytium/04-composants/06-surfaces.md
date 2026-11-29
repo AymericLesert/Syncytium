@@ -399,6 +399,12 @@ bouton (D226–D229, D444).
 La recherche texte globale ne porte que sur les champs qui ont
 `searchable:`. Sans eux, aucune recherche (D198, D1632).
 
+Cette recherche reste celle de la liste, dans une seule entité. La
+recherche générale, pour toute l'application, se déclare à l'entité par
+`global_key:` : voir
+[la recherche générale](../02-modele/02-entite.md#la-recherche-générale)
+(D2206, D2218).
+
 L'utilisateur paramètre sa liste : le choix et l'ordre des colonnes se
 règlent à son profil. Un `manager` ou un `administrator` peut les
 publier au groupe (D198, D1632).

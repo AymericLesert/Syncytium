@@ -1,8 +1,9 @@
 # Le démarrage de l'instance et le secours
 
 > **L'instance d'exécution**, ou l'instance, est un serveur que sert
-> un démarrage de Syncytium : elle fait fonctionner une version, dans
-> une installation ([glossaire](../../glossaire.md)).
+> un démarrage de Syncytium : elle fait fonctionner une version de
+> la description, dans une installation
+> ([glossaire](../../glossaire.md)).
 
 Avant de servir le premier écran, le moteur s'assure qu'il peut le
 faire sans risque : ses secrets sont chiffrés, il est servi en HTTPS,

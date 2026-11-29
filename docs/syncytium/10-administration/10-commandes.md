@@ -117,9 +117,9 @@ ligne pour l'instance, avec ses prérequis (D1447).
 ## Le lancement d'une instance
 
 Une instance d'exécution est un serveur que sert un démarrage de
-Syncytium : elle fait fonctionner une version. Un poste informatique
-peut en porter plusieurs : chaque lancement dit donc ce qu'il lance
-(D2208, D2219).
+Syncytium : elle fait fonctionner une version de la description. Un
+poste informatique peut en porter plusieurs : chaque lancement dit donc
+ce qu'il lance (D2208, D2219, D2224).
 
 | Ce que le lancement précise | Ce que cela veut dire |
 |---|---|

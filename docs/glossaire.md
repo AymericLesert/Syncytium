@@ -854,9 +854,10 @@ production et le staging.*
 *(D16, D2208, D2219, D2221)*
 
 **Instance d'exécution**, ou **instance** — Un serveur que sert un
-démarrage de Syncytium : elle fait fonctionner une version, dans une
-installation. La production a la sienne sur `latest`, la dernière
-version de production, qu'elle suit toujours ; une version antérieure
+démarrage de Syncytium : elle fait fonctionner une version de la
+description, dans une installation. La production a la sienne sur
+`latest`, la dernière version de production, qu'elle suit toujours ;
+une version antérieure
 peut fonctionner à côté, par la compatibilité ascendante, pour
 vérifier un comportement. Chaque version `beta` a la sienne, en
 préproduction ou sur un staging. *(D2208, D2219)*

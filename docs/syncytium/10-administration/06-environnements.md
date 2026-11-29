@@ -96,7 +96,7 @@ La sauvegarde a son fichier : [la sauvegarde](07-sauvegarde.md).
 > **Une installation** est Syncytium mis en place pour un
 > environnement : la production, la préproduction, un staging. **Une
 > instance d'exécution** est un serveur que sert un démarrage de
-> Syncytium : elle fait fonctionner une version
+> Syncytium : elle fait fonctionner une version de la description
 > ([glossaire](../../glossaire.md)).
 
 Un environnement ne tourne pas dans le même serveur qu'un autre. Chaque

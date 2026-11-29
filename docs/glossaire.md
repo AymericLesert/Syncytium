@@ -1337,6 +1337,13 @@ exacte (`strict`), tolérante aux accents (`normalized`), aux fautes de
 frappe (`similarity[0.8]`), par plage (`range`) — ou pas du tout
 (l'absence). *(D367/D371)*
 
+**Recherche générale** — *En proposition (D2206).* Un écran de recherche
+pour toute l'application : on y saisit le nom d'un client ou un numéro
+de facture, et l'on arrive à la fiche, avec les éléments qui y sont
+attachés. Le modèle dit les champs qui en sont les clés. À ne pas
+confondre avec la recherche d'une liste, limitée à son entité.
+*(D2206 ; D226, D1371)*
+
 **Recherche mutualisée** (`mutualizable[nom]`) — Une boîte de recherche
 partagée par plusieurs champs : on y tape une fois, elle cherche
 partout où elle est branchée. *Ex. : `searchable: mutualizable[who]`

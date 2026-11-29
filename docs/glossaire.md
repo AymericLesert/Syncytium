@@ -860,7 +860,9 @@ description, dans une installation. La production a la sienne sur
 une version antérieure
 peut fonctionner à côté, par la compatibilité ascendante, pour
 vérifier un comportement. Chaque version `beta` a la sienne, en
-préproduction ou sur un staging. *(D2208, D2219)*
+préproduction ou sur un staging. Elle se lance en précisant sa
+version, qui précise l'environnement ; son nom, libre, se donne au
+lancement : `Prod`, `UAT`, `MonApp`. *(D2208, D2219, D2224, D2234)*
 
 **Instance de la base de données** — Le modèle et ses données, tels
 qu'un connecteur storage les porte : ce que `create_instance` crée. Une

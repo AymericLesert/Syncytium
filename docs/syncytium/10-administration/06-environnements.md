@@ -119,8 +119,8 @@ comportement était conforme dans une ancienne version.
 
 Cette séparation protège la production : une version à l'essai qui
 s'emballe ne touche pas le serveur où l'entreprise travaille. Le
-lancement d'une instance dit donc deux choses, son environnement et sa
-version : voir
+lancement d'une instance dit donc sa version, qui précise son
+environnement, et lui donne un nom (D2234) : voir
 [le lancement d'une instance](10-commandes.md#le-lancement-dune-instance).
 
 Dans l'entrepôt, cela fait deux installations, d'une instance

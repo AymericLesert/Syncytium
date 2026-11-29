@@ -119,17 +119,19 @@ ligne pour l'instance, avec ses prérequis (D1447).
 Une instance d'exécution est un serveur que sert un démarrage de
 Syncytium : elle fait fonctionner une version de la description. Un
 poste informatique peut en porter plusieurs : chaque lancement dit donc
-ce qu'il lance (D2208, D2219, D2224).
+ce qu'il lance (D2208, D2219, D2224, D2234).
 
 | Ce que le lancement précise | Ce que cela veut dire |
 |---|---|
-| l'environnement | celui que l'instance sert : la production, la préproduction, un staging |
 | la version `latest` | la dernière version de production. L'instance suit toujours la version la plus élevée : dès qu'une version plus récente est déposée, elle l'ingère, et migre ses données s'il le faut |
 | une version nommée | cette version-là. C'est obligatoire pour une version `beta` : chacune a son instance. Une version de production antérieure à la dernière se lance aussi par son numéro : elle fonctionne par la compatibilité ascendante, pour vérifier un comportement |
+| le nom de l'instance | un nom libre, donné en paramètre d'appel : `Prod`, `UAT`, `MonApp` |
+
+Le lancement ne nomme pas l'environnement : la version le précise.
 
 Dans l'entrepôt (le cas 5), la production se lance sur `latest` : elle
 sert la 1.0.0.0, et suivra la version qui lui succédera. La version à
-l'essai se lance par son numéro, 1.0.0.1, sur le staging.
+l'essai se lance par son numéro, 1.0.0.1 : elle tourne sur le staging.
 
 Ce que l'instance fait d'une version déposée est au chapitre 9 :
 [le démarrage d'une version](../09-moteur/02-ingestion.md).

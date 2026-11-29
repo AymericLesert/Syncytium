@@ -287,7 +287,9 @@ D2168) :
 
 - `staging`, le test. C'est la sandbox des versions `beta` :
   l'environnement que le statut `beta` désigne fonctionne en sandbox,
-  quel que soit son nom (D907, D2165, D2168) ;
+  quel que soit son nom (D907, D2165, D2168). Une préproduction est
+  un environnement de cette sorte : rien ne la distingue d'un staging
+  de façon formelle, le concepteur décide (D2234) ;
 - `production`, la production active ;
 - `passive`, la production passive du PCA-PRA.
 

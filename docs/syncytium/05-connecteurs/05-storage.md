@@ -105,10 +105,11 @@ lu par son connecteur en relèvent (D883).
 
 ## La conversion au type
 
-Le contrat d'un type inclut ses règles de conversion vers chaque
-storage, sur le patron du visiteur (D681, D682) : la classe visite le
-type, le type se décrit, la classe rend la forme native, `amount` en
-DECIMAL ici, en deux colonnes là. Le contrat couvre :
+Un type déclare une fois sa déclinaison : un type élémentaire, ou une
+liste nommée de types élémentaires, `amount` en `{ valeur: decimal,
+devise: text[3] }`. Le storage ne connaît que les élémentaires, et
+convertit chacun vers son type de stockage (D1298, qui amende D681 ;
+D682). Le contrat couvre :
 
 - **les trois gestes du champ**, la création, la modification, avec
   l'altération et le transcodage, la suppression ;
@@ -119,7 +120,8 @@ DECIMAL ici, en deux colonnes là. Le contrat couvre :
 Les méthodes d'entité se composent des gestes des types, les méthodes
 d'enregistrement des fonctions de valeur : la symétrie de la structure
 et de la donnée. `get_instance` compose les reconnaissances des types.
-Un storage nouveau visite tous les types sans qu'aucun ne change.
+Un type nouveau n'oblige aucun storage, un storage nouveau n'oblige
+aucun type (D1300).
 
 ## La migration à chaud et l'orchestration
 

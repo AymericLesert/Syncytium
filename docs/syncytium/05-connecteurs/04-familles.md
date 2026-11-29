@@ -174,7 +174,8 @@ application (D1788). Ses valeurs s'enregistrent dans le module
 groupe nommé de l'application, une pour `administrator` et une pour le
 groupe de l'application : l'utilisateur qui se connecte doit être actif
 dans le système, présent dans le groupe de l'application et dans l'un
-de ses groupes (D1792) ; c'est le connecteur qui contrôle ces trois
+de ses groupes (D1792) ; sans aucun de ces groupes, il entre tout de
+même, au degré `reader` (D1793) ; c'est le connecteur qui contrôle ces trois
 conditions, non le socle, et le groupe de l'application n'est qu'une
 porte d'entrée, sans rôle dans l'application (D1793).
 
@@ -191,8 +192,10 @@ la classe `sirene` (D1724).
 
 ## `webhook`
 
-Ce connecteur ne sort pas : il déclare des entrées que Syncytium sert
-(D640). Chaque point d'entrée porte :
+Ce connecteur déclare des entrées que Syncytium sert (D640). Un
+`webhook` sert aussi en sortie : l'effet `webhook` d'une opération le
+nomme, pour déclencher une action sur une application distante (D1420,
+D1746). Chaque point d'entrée porte :
 
 - le mode de l'API, `get`, `put`, `post` ou `delete` ;
 - la route versionnée, `api/<version>/webhook/<point d'entrée>` (D623,

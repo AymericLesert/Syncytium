@@ -163,8 +163,15 @@ confidentialité. La valeur n'est jamais écrite en clair : elle est la
 référence d'une variable d'environnement, `${ENTREPOT_PASSWORD}`, et la
 variable est chiffrée par une clé propre à l'environnement et à la
 machine (D603, D902). Un secret ne paraît jamais en clair dans un
-journal. Le dépôt versionné ne porte aucune valeur en clair (D336). Un
-secret laissé en clair est signalé chaque jour, `unencrypted:` (D901).
+journal. Le dépôt versionné ne porte aucune valeur en clair (D603). Un
+secret laissé en clair dans le fichier des variables empêche le
+démarrage (D902, D944).
+
+Une autre clé touche au chiffrement, sans porter de secret :
+`unencrypted:`. Un connecteur est appelé chiffré par défaut ; celui qui
+l'est en clair le déclare par cette clé (D705). La dérogation ne dort
+pas dans un fichier : elle paraît chaque jour au tableau de bord de la
+santé et dans le mail des faits marquants (D901).
 
 ### Le rythme, `every:`
 
@@ -417,9 +424,9 @@ connecteurs qu'il attend, nommés et typés (D913). La déclaration de
 l'opération lie chacun à un connecteur de l'environnement par `uses:`,
 toujours écrit (D914). Il n'y a aucune liaison implicite, même quand
 l'environnement n'offre qu'un candidat de la famille : l'erreur
-d'ingestion nomme alors l'attendu, sa famille et le candidat unique. La
-surcharge locale par une propriété au nom du rôle (D611) est ce
-`uses:`.
+d'ingestion nomme alors l'attendu, sa famille et le candidat unique. Le
+hook nomme le rôle qu'il attend ; `uses:` l'associe à un connecteur
+compatible, de la même famille (D611).
 
 Le nom du rôle est disponible au contexte d'exécution,
 `context.connector.<rôle>` (D612). Plusieurs connecteurs par item ne

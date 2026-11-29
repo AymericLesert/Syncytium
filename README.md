@@ -45,6 +45,36 @@ Deux rythmes en découlent. Le moteur évolue sur sollicitation, par une
 mise à jour technique. La description évolue à chaud : une nouvelle version
 se dépose, les données migrent, les écrans et les API suivent.
 
+## La finalité
+
+Syncytium vise à formaliser un système d'information dans une description
+structurée, indépendante de son implémentation, afin de permettre aux
+humains et à l'intelligence artificielle de le concevoir, le construire,
+l'exploiter, le documenter et le faire évoluer.
+
+Quatre ambitions s'y complètent :
+
+1. **Structurer** : décrire les données, les processus, les règles et les
+   responsabilités. Le concepteur écrit les entités et leurs champs, les
+   opérations, les contrôles, les groupes et leurs droits.
+2. **Comprendre** : rendre explicites les connaissances métier,
+   documentaires et réglementaires. La description porte ses propres
+   explications, et la documentation s'en génère.
+3. **Construire** : permettre différentes implémentations à partir d'un
+   socle commun. La description ne dit pas la technique : la base,
+   l'annuaire, la messagerie s'y branchent par des connecteurs.
+4. **Faire évoluer** : exploiter l'IA pour accompagner la transformation
+   continue du système d'information. Une nouvelle version se dépose, les
+   données migrent ; le moteur donne à l'IA ses consignes pour construire
+   ou améliorer une application.
+
+La spécification n'est donc pas un simple préalable au développement.
+Elle est déjà une première réalisation du projet : elle formalise la
+connaissance et les principes sur lesquels l'IA et les implémentations
+travailleront. Syncytium ne part plus du logiciel pour construire le
+système d'information. Il part de la description du système
+d'information pour produire les logiciels qui lui sont nécessaires.
+
 ## Une application en vingt-neuf lignes
 
 Tout Syncytium tient dans cette promesse. Voici une application complète,

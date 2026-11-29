@@ -24,14 +24,15 @@ loin. Chaque cascade a ses étages.
 | `history:` | `settings.yml` de la version, le module, l'entité ; l'opt-out par `history: false` ; le défaut du socle est inactif | D168, D1174 |
 | le catalogue des textes du moteur | le core, le hook, l'application, qui reprend, surcharge ou ajoute, une langue entière au besoin | D1160–D1163, D1465 |
 | tout défaut du socle | la valeur de Syncytium, `settings.yml` de la version, le module, l'entité, le champ ; dans les settings, le type de composant, le composant, la propriété | D1175, D1239 |
-| le report des anomalies | l'entité source et ses phases, ou la règle de migration et les siennes, puis le défaut de D407 | D929, D1058 |
+| le report des anomalies | l'entité source et ses phases, ou la règle de migration et les siennes, puis le défaut du socle : le rapport existe, à la demande, vers l'administrateur (D407) | D929, D1058 |
 
 ## 5. L'ingestion — ce qui est refusé
 
 La description se vérifie en entier à l'ingestion, avant de servir
 (D328). Une erreur d'ingestion refuse la version. Les causes :
 
-- le format déclaré plus récent que le moteur (D330) ;
+- le format déclaré plus récent que le moteur : le refus tombe sur la
+  seule lecture de la première ligne, avant l'ingestion (D330) ;
 - une même version dans deux dossiers de statut, ou une transition
   interdite (D344, D345) ;
 - un doublon de nom, entité, type ou hook (D344, D396, D408) ;
@@ -93,4 +94,4 @@ Une alerte signale sans refuser :
   visibilité passée à `private` (D1528).
 
 Une version en erreur rejoint le registre des versions essayées (D326),
-avec sa cause. Le retry passe par l'incrément du build (D323).
+avec sa cause. Le retry passe par l'incrément du build (D326).

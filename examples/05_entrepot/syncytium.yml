@@ -7,8 +7,8 @@ from: Syncytium-1.0
 name: entrepot
 
 # La langue technique de l'instance
-# Celle des journaux, des traces et des erreurs techniques, parmi les langues du core et des hooks de langue ;
-# elle ne change plus.
+# Celle des journaux, des traces et des erreurs techniques, parmi les langues du core ou une langue que le projet
+# apporte ; elle ne change plus.
 language: fr
 
 # La description du projet

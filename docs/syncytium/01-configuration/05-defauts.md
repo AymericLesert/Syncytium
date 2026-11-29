@@ -257,7 +257,7 @@ Trois choses ressemblent à des défauts et n'en sont pas :
 
 - le seuil de complétude n'a pas de défaut : le moteur mesure et ne
   refuse pas (D1221) ;
-- le statut `production` seul accepté (D1115) est une règle, non un
-  défaut ;
+- un projet peut ne déclarer que le statut `production`, sans `beta`
+  (D1115) : c'est une règle, non un défaut ;
 - les profils de confidentialité (D885) ne sont pas des settings : ils
   vivent à la racine du projet, dans `syncytium.yml` (D1536).

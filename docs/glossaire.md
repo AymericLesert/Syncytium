@@ -313,6 +313,12 @@ rendre de champ : `sections` et `section`, `tabs` et `tab`, `pages`,
 l'utilisateur, le moment, l'instance, le module, la page d'un document,
 les paramètres. *Ex. : `context.now`, `context.user`.* *(D254, D588–D591)*
 
+**Core** — Une version de Syncytium, que nomme la première clé de
+`syncytium.yml` : `from: Syncytium-1.0`. Chaque core a son moteur
+d'interprétation de la configuration et sa conversion en documentation ;
+un core plus récent sait lire les descriptions du précédent. *(D1083,
+D1361)*
+
 **Couverture des données** — Dans une reprise, le taux des lignes lues
 sans erreur, rapportées aux lignes lues ; ce que `filter:` écarte n'y
 entre pas. Ce n'est pas la clé de lecture d'une source, qui s'appelle
@@ -760,8 +766,8 @@ modification photographie l'agrégat entier. On en règle la profondeur :
 tout (`perpetual`), une période (`temporal[365]`), les dernières
 modifications (`update[10]`), rien (`false`). *(D168/D411)*
 
-**Hook** — Le prolongement par code : un type, un composant graphique ou une
-fonction sur mesure, écrits contre le contrat de Syncytium. Le hook rend transparent l'usage de développements spécifiques à un projet. De façon homogène, Syncytium fournit un cadre d'exécution et pour ne pas à avoir à tout recréer, Syncytium fournit déjà un ensemble de Hooks.Les types de champ, les composants graphiques, les écrans de saisie, les formats CSV ou Excel fournis avec Syncytium sont des hooks. Quatre familles : le type, le composant, l'opération, le connecteur ; la fonction est une méthode du type, le style et la langue ne sont pas des hooks. *(D52/D408, D1671, D1672, D1702)*
+**Hook** — Le prolongement par code : un type, un composant graphique, une
+opération ou un connecteur sur mesure, écrits contre le contrat de Syncytium. Le hook rend transparent l'usage de développements spécifiques à un projet. De façon homogène, Syncytium fournit un cadre d'exécution et pour ne pas à avoir à tout recréer, Syncytium fournit déjà un ensemble de Hooks.Les types de champ, les composants graphiques, les écrans de saisie, les formats CSV ou Excel fournis avec Syncytium sont des hooks. Quatre familles : le type, le composant, l'opération, le connecteur ; la fonction est une méthode du type, le style et la langue ne sont pas des hooks. *(D52/D408, D1671, D1672, D1702)*
 
 **Horodatage** (`datetime[timestamp]`) — Un instant absolu, stocké en
 temps universel et affiché à l'heure de chacun. S'oppose à la valeur
@@ -1338,7 +1344,7 @@ sur le nom et le prénom.* *(D367)*
 
 **Réglage** (`settings.yml`, `settings:`) — Toute valeur ou tout statut
 par défaut de Syncytium se surcharge dans les settings — les types et
-leurs défauts, `normalize:`, `reset:`, les profils, `history:`… — en
+leurs défauts, `normalize:`, `reset:`, `history:`… — en
 cascade : la version, le module, l'entité, le champ ; le plus proche
 l'emporte. *(D359/D1175)*
 
@@ -1393,7 +1399,9 @@ la porte. Le chapitre 4 du dictionnaire de la donnée en a le nom.
 description : logos, icônes, fonds. Une ressource peut être également un fichier binaire, word, excel, ... En fait, cela représente tout fichier complémentaire utile au bon fonctionnement du projet (Ex : cas de fichiers modèles pour PDF, Word, Excel, ...).
 Le dossier est **versionné** — il vit dans la version, déclaré par
 `version.yml` (« un jeu d'icônes, des templates de fichiers…
-dépendent de la version d'exécution »). La fiche d'une ressource :
+dépendent de la version d'exécution »). Il existe aussi à la racine du
+projet, pour les invariants, et dans un module, pour ce qui lui est
+attaché (D1529, D1530). La fiche d'une ressource :
 `name`, `description`, `file`, `credit:` — le crédit des éléments
 tiers, par courtoisie. Toute image et toute icône passe par les
 ressources : la configuration cite l'identifiant de la ressource,

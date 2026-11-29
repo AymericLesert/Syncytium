@@ -7,7 +7,7 @@ ses environnements. Le moteur lit ces fichiers et fait le reste.
 Ce chapitre dit **la forme** de cette configuration : le format, les
 mécanismes qui reviennent partout, l'arbre des fichiers et ce que chacun
 porte. Le sens de chaque élément vit dans son propre chapitre : l'entité
-et les champs, les types, les composants, les hooks, les connecteurs, la
+et les champs, les types, les composants, les connecteurs, la
 reprise, les droits, l'administration, la sécurité, la documentation. Les
 décisions citées entre parenthèses renvoient au
 [registre](../../conception.md).
@@ -131,7 +131,9 @@ plus courte : une entité, quatre champs, une application complète.
 ### Le core en tête
 
 La première clé de `syncytium.yml` nomme le core de Syncytium qui
-interprète la description (D322, D1083, D1361). L'entrepôt l'écrit
+interprète la description (D322, D1083, D1361). Un core est une version
+de Syncytium : son moteur d'interprétation de la configuration, et sa
+conversion en documentation. L'entrepôt l'écrit
 ainsi :
 
 ```yaml
@@ -194,17 +196,17 @@ Chaque exemple du dépôt passe un analyseur YAML avant validation.
 Un fichier d'exemple se lit comme une page (D1084). Avant chaque clé, une
 courte introduction dit sa nature. Puis, si ce n'est pas trivial, ce que
 la clé apporte. Le commentaire est collé à sa clé ; une ligne vide sépare
-deux clés. L'entrepôt commence ainsi :
+deux clés. L'entrepôt finit ainsi son `syncytium.yml` :
 
 ```yaml
 # Les environnements d'exécution
-# Chaque environnement porte ses connecteurs, sa journalisation, son
-# nettoyage et ses réglages ; rien ne se déduit de l'arborescence, la
-# déclaration fait foi.
+# Chaque environnement porte le storage de l'application, ses connecteurs, sa journalisation et son nettoyage ; rien ne
+# se déduit de l'arborescence, la déclaration fait foi.
 environments: ~{environments/environments.yml}
 
-# Le nom du projet
-name: entrepot
+# Les versions de l'application
+# Le statut d'une version est son dossier : beta sur le staging, production sur la production.
+versions: ~{versions/versions.yml}
 ```
 
 Trois règles complètent la forme :

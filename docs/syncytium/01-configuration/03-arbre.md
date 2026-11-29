@@ -57,6 +57,7 @@ versionnées et celles du module, D1279–D1280 pour les groupes de champs.
   - [`confidentiality:` — les profils de confidentialité](#confidentiality--les-profils-de-confidentialité)
   - [`visibility:` et `promotional:` — ce qui se lit sans compte](#visibility-et-promotional--ce-qui-se-lit-sans-compte)
   - [`author:`, `contact:`, `copyright:` — le projet nommé](#author-contact-copyright--le-projet-nommé)
+  - [`home:` — la page d'accueil](#home--la-page-daccueil)
   - [`resources:` — les ressources, à trois étages](#resources--les-ressources-à-trois-étages)
   - [`description:` — en ligne ou par fichier](#description--en-ligne-ou-par-fichier)
 - [3.2 `environments/` — la configuration technique commune (D325, D342)](#32-environments--la-configuration-technique-commune-d325-d342)
@@ -72,6 +73,8 @@ Le fichier d'entrée dit ce qui vaut pour toute l'application, hors des
 versions : qui elle est, dans quelle langue elle parle au technicien, ce
 qui se lit sans compte, où sont ses environnements et ses versions.
 
+L'entrepôt l'écrit ainsi :
+
 ```yaml
 # Le format de la configuration
 # La version de la grammaire que parle ce projet : un moteur qui ne la connaît pas refuse le projet à la lecture de
@@ -82,30 +85,15 @@ from: Syncytium-1.0
 name: entrepot
 
 # La langue technique de l'instance
-# Celle des journaux, des traces et des erreurs techniques, parmi les langues du core et des hooks de langue ;
-# elle ne change plus.
+# Celle des journaux, des traces et des erreurs techniques, parmi les langues du core ou une langue que le projet
+# apporte ; elle ne change plus.
 language: fr
 
-# Les profils de confidentialité
-# Un niveau et les groupes qui voient le champ, nommés une fois et référencés au champ ; chaque profil porte son
-# niveau (level) et ses groupes (groups) : confidentiality: financier.
-confidentiality:
-  financier:
-    level: protected
-    groups: [achats, direction]
-
 # La description du projet
-description: L'entrepôt de données de l'entreprise — les données de Cegid PMI standardisées
-
-# Ce qui se lit sans aucun compte : public, private ou promotional
-visibility: promotional
-
-# La promotionnelle
-# false : l'application n'a pas de documentation promotionnelle et n'en aura pas.
-promotional: true
+description: L'entrepôt de données de l'entreprise — les données de Cegid PMI standardisées, harmonisées et fiabilisées
 
 # Le concepteur
-# Celui qui a conçu l'application ; la documentation le nomme.
+# Celui qui a conçu l'entrepôt ; la documentation le nomme.
 author: Aymeric Lesert
 
 # Le contact
@@ -113,18 +101,52 @@ author: Aymeric Lesert
 contact: entrepot@entreprise.example
 
 # Les droits d'auteur
-# Le titulaire des droits sur la configuration.
+# Le titulaire des droits sur la configuration de l'entrepôt.
 copyright: © 2026 L'entreprise
 
+# La promotionnelle
+# L'entrepôt est un miroir interne de l'ERP : il n'a pas de documentation promotionnelle et n'en aura pas.
+promotional: false
+
+# La page d'accueil
+# Globale, hors des versions : la présentation de l'entrepôt et la mention d'information du RGPD, ancrée là.
+home: ~{documentation/home.md}
+
+# Les profils de confidentialité
+# Un niveau et les groupes qui voient le champ, nommés une fois et référencés au champ ; chaque profil porte son
+# niveau (level) et ses groupes (groups) : confidentiality: financier.
+confidentiality:
+
+  # Le profil financier
+  # Les prix de revient, les prix d'achat, les valeurs de stock, le bancaire.
+  financier:
+    level: protected
+    groups: [achats, direction]
+
+  # Le profil de la direction
+  # Les marges, les commissions.
+  direction:
+    level: protected
+    groups: direction
+
+  # Le profil commercial
+  # Les conditions commerciales.
+  commercial:
+    level: protected
+    groups: [commercial, direction]
+
 # Les environnements d'exécution
+# Chaque environnement porte le storage de l'application, ses connecteurs, sa journalisation et son nettoyage ; rien ne
+# se déduit de l'arborescence, la déclaration fait foi.
 environments: ~{environments/environments.yml}
 
 # Les versions de l'application
+# Le statut d'une version est son dossier : beta sur le staging, production sur la production.
 versions: ~{versions/versions.yml}
-
-# Les ressources invariantes du projet : les images, les logos, les documents
-resources: ~{resources/resources.yml}
 ```
+
+L'entrepôt n'écrit pas deux clés que le projet accepte encore,
+`visibility:` et `resources:` : elles sont décrites plus bas.
 
 ### `from:` — le core, et l'amorçage
 
@@ -136,23 +158,23 @@ crée l'instance, et met à disposition la suite d'outils qui facilitera
 l'exploitation du projet (D1358, D1360). Le détail est au guide
 d'exploitation ([documentation.md](../../documentation.md) §17).
 
-Le mot `from:` a un seul sens, en trois places (D1086) :
+Le mot `from:` a un seul sens, l'origine, en quatre places (D1086, D1985) :
 
 - au projet, le modèle Syncytium dont la configuration parle la langue ;
 - dans une migration, la base d'origine, vers la destination qu'elle met
   à jour ;
 - dans une version `beta`, la version d'origine, dont la base est
-  copiée dans la sandbox (D2166).
+  copiée dans la sandbox (D2166) ;
+- sur un champ renommé, l'ancien nom, `from: abrege` (D1985).
 
 ### `language:` — la langue technique
 
 `language:` est la langue des journaux, des traces et du catalogue des
 erreurs techniques (D1460, D1531). Elle est l'une des langues du core,
-ou d'un hook de langue du projet (D1467). Elle vaut pour l'instance
-entière et ne change plus : hors des versions, à la racine, la clé est
-immuable (D1532). C'est l'anglais ou le français, selon le mode
-d'installation de Syncytium, ou une langue que le projet apporte
-(D1465).
+l'anglais ou le français selon le mode d'installation de Syncytium, ou
+une langue que le projet apporte (D1465) : la langue n'est pas un hook
+(D1671). Elle vaut pour l'instance entière et ne change plus : hors des
+versions, à la racine, la clé est immuable (D1532).
 Le concepteur l'écrit, et `syncytium init` la vérifie (D2080).
 
 ### `confidentiality:` — les profils de confidentialité
@@ -163,7 +185,7 @@ courte ; la forme longue, `confidentiality: { level: , groups: [..] }`,
 s'écrit au champ sans profil (D1798). Un profil ne porte jamais le nom
 d'un niveau, `public`, `protected`, `private` : la forme courte se lit
 sans confusion (D1799). Les profils ne sont pas des
-settings : ils vivent ici, hors des versions, à la racine de Syncytium
+settings : ils vivent ici, hors des versions, à la racine du projet
 (D885, D1536).
 
 ### `visibility:` et `promotional:` — ce qui se lit sans compte
@@ -195,6 +217,15 @@ appartient la configuration :
 La page des versions les reprend, avec les auteurs de chaque version et
 les droits de chaque ressource ([documentation.md](../../documentation.md)
 §26).
+
+### `home:` — la page d'accueil
+
+`home:` nomme la page d'accueil de l'application : un fichier Markdown,
+que la clé cite par `~{…}`. Les autres textes de la documentation sont
+versionnés avec la configuration. La page d'accueil ne l'est pas : elle
+est présente sur l'application de façon globale, et vit donc au projet,
+hors des versions (D1156, D1164). L'entrepôt y range sa présentation et
+la mention d'information du RGPD.
 
 ### `resources:` — les ressources, à trois étages
 
@@ -381,8 +412,8 @@ Voici, clé par clé, ce que le fichier d'un environnement peut porter :
   `retention:`, tous les `interval:`. La rétention est une durée, `90d`,
   ou un nombre sans unité, les n derniers fichiers (D1076). Le journal
   et les watchers y ont leur règle (D1070, D1071) ; le détail d'une
-  migration vit dans le module `_migration`, que Syncytium nettoie
-  lui-même (D1889).
+  migration n'en relève pas : il vit dans les fichiers du dossier
+  interne, et `retention:`, sous `mirror:`, le règle (D2164).
 - **`connectors:`** : les connecteurs de l'environnement,
   `~{connectors.yml}`, chacun par son rôle nommé (D617) : `type:` la
   famille, `class:` l'implémentation, `parameters:` avec les secrets
@@ -525,7 +556,7 @@ chapitre 7.
 version: 1.0.0.0
 
 # Les langues de la version, la première par défaut
-languages: [fr, en]
+languages: fr
 
 # Les notes de version
 # Les évolutions de cette version ; l'historique se lit par la concaténation des notes.
@@ -563,9 +594,8 @@ Sous `beta` seulement, deux clés de plus (D2166, D2168). `from:` nomme
 la version d'origine, par son seul numéro, `from: v1.0.0.1` : sa base
 est copiée dans la sandbox. Sans `from:`, l'origine est la dernière
 version en production (D2177). `migrate:` dit si cette copie est migrée :
-`true` par défaut, `false` pour la copie seule (D2171). `from:` est
-supprimée à la
-promotion (D928) : voir
+`true` par défaut, `false` pour la copie seule (D2171). À la promotion,
+le concepteur retire `from:` en déplaçant le dossier (D928) : voir
 [la sandbox](../09-moteur/02-ingestion.md#la-sandbox). Les décisions des
 autres clés : D217 et D1101 pour les
 langues, D808 et D1096 pour les notes, D1355 pour les auteurs, D1219

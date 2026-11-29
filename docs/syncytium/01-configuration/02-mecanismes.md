@@ -37,8 +37,9 @@ entities:
   - ~{fabrique/fabrique.yml}
 ```
 
-Une valeur nue est un littéral. Un fichier non marqué `~{…}` n'est pas
-chargé, et l'ingestion le refuse. Quatre règles accompagnent la marque :
+Une valeur nue est un littéral. Un nom de fichier écrit sans la marque
+n'est pas chargé : c'est une erreur d'ingestion, qui refuse la version
+([les règles](06-regles.md)). Quatre règles accompagnent la marque :
 
 - **le chemin est relatif au fichier courant** (D768) : chaque fichier se
   lit seul et se déplace avec son sous-arbre ;
@@ -124,13 +125,20 @@ l'une de quatre choses.
   de sa clé (D1089).
 - **Une imbrication** : `${triggers.${environment.name}.filename}`.
 
+L'entrepôt nomme ainsi le fichier de son journal, à la racine de
+`logging.yml` (D1092) :
+
 ```yaml
-# Le fichier du journal
-# Son nom remonte au nom du projet, cinq niveaux plus haut dans la structure ; la date est celle de l'usage.
-handlers:
-  file:
-    filename: ${SYNCYTIUM_LOG_DIRECTORY}/${.....name}-${now:yyyy-mm-dd}.log
+# La sortie du journal
+# Un fichier par jour, au nom du projet et de la date.
+output: file:${SYNCYTIUM_LOG_DIRECTORY}/${...name}-${now:yyyy-mm-dd}.log
 ```
+
+`${...name}` remonte de trois niveaux. Depuis `output:`, un point mène
+aux clés de l'environnement `production`, deux à la carte des
+environnements, trois à la racine du projet, où `name:` vaut `entrepot`.
+Trois fichiers séparent pourtant cette ligne de `syncytium.yml` :
+chacun a pris la place de sa clé. La date, elle, est celle de l'usage.
 
 Un profil de confidentialité, nommé une fois dans `syncytium.yml`, ne
 s'interpole pas : le champ le cite par son nom, `confidentiality:
@@ -192,7 +200,8 @@ fichiers disent ce qui est inclus.
 Un seul langage sert partout où une valeur se calcule ou se vérifie (D90). Il est décrit
 dans [le langage d'expression](../03-langage/README.md) : son écriture, ses collections, ses
 fonctions. Ce chapitre garde ce qui n'est pas une expression : l'interpolation `${…}`,
-résolue au chargement, et la référence de fichier `~{…}` (D1583).
+résolue au chargement — sauf `now`, évalué à l'usage (§ 2.4) —, et la référence de fichier
+`~{…}` (D1583).
 
 ## 2.8 La forme courte et le bloc (D356)
 

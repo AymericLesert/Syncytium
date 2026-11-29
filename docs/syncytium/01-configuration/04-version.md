@@ -287,7 +287,7 @@ Quatre règles complètent la forme :
 
 Les mécanismes de ce chapitre s'appliquent tels quels à l'entité :
 `fields: ~{fields.yml}`, la forme courte, les facettes en bloc,
-l'interpolation des profils de confidentialité, les expressions. Le sens
+le profil de confidentialité cité par son nom, les expressions. Le sens
 vit dans trois chapitres :
 
 - l'en-tête de l'entité, `name`, `description`, `label`, `identity`,
@@ -303,15 +303,15 @@ vit dans trois chapitres :
 ## 3.9 `hooks/` — le mécanisme des hooks
 
 > **Un hook** est un prolongement par code : un type, un composant, une
-> opération, une fonction ou un connecteur, écrit contre le contrat de
+> opération ou un connecteur, écrit contre le contrat de
 > Syncytium. Il rend transparent l'usage d'un développement propre au
 > projet. Syncytium en fournit déjà un ensemble : ses types, ses
 > composants et ses opérations sont des hooks
 > ([glossaire](../../glossaire.md)).
 
 Un hook ajoute un nom à un catalogue de Syncytium. Ce nom s'emploie
-ensuite comme un nom du socle : le mot « hook » n'apparaît jamais dans
-la configuration (D408). Les types, les composants et les opérations
+ensuite comme un nom du socle : le mot « hook » n'apparaît jamais là où
+ce nom s'emploie (D408). Les types, les composants et les opérations
 que Syncytium embarque sont eux-mêmes des hooks : tous les types
 proposés sont, finalement, des hooks qui appartiennent à Syncytium
 (D408). Ce que Syncytium embarque et ce que le concepteur ajoute passent
@@ -600,6 +600,8 @@ Par défaut, c'est un connecteur en mémoire et quatre-vingt-dix jours ; le
 connecteur se configure pour une base très volumineuse (D1889).
 
 Le détail dans [le chapitre 8](../08-migration/README.md). Le pilotage et le suivi,
-les passages, les clés d'origine, le modèle lu, les anomalies, sont le
-module `_migration` du socle, que l'application n'expose pas (D1028) :
+les passages, les clés d'origine, le modèle lu, le compte des
+anomalies, sont le module `_migration` du socle, que l'application
+n'expose pas (D1028) ; le détail des anomalies vit dans les fichiers du
+dossier interne (D2164) :
 [migration.md](../../migration.md).

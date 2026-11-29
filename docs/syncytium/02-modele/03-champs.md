@@ -198,11 +198,10 @@ la saisie, le calcul et les valeurs, la documentation.
   ni à la liste ni aux champs, la liste n'a aucun critère (D1597) ; sa
   recherche texte globale ne porte, elle aussi, que sur les champs qui
   ont `searchable:` (D1632). La recherche générale, pour toute
-  l'application, ne passe pas par `searchable:` : l'entité déclare ses
-  clés par `global_key:`
-  ([l'entité](02-entite.md#la-recherche-générale), D2218). La recherche
-  ouverte du « ? », elle, s'appuie sur les champs qui portent
-  `searchable:` (D2227).
+  l'application, a ses propres clés, que l'entité déclare par
+  `global_key:` ([l'entité](02-entite.md#la-recherche-générale),
+  D2218) ; elle s'appuie aussi sur les champs qui portent
+  `searchable:` (D2227, D2229).
 - **Les facettes propres à un type**, `currencies:`, `units:`,
   `decimals:`, sont décrites à sa fiche ([05-types.md](05-types.md),
   [06-composes.md](06-composes.md)).

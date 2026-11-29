@@ -1405,22 +1405,20 @@ frappe (`similarity[0.8]`), par plage (`range`) — ou pas du tout
 (l'absence). *(D367/D371)*
 
 **Recherche générale** (`global_key:`) — Un écran de recherche pour
-toute l'application, à la page d'accueil. Sans enregistrement qui
-réponde, la recherche s'étend à la documentation. On y saisit le nom
-d'un client ou un numéro de
-facture, et l'on arrive aux enregistrements qui y répondent, triés par
-pertinence, chacun dans un widget avec son taux de correspondance. Une
-entité y entre par `global_key:` : chaque clé donne un champ ou un
-gabarit, cherché à l'identique, ou lui associe un mode par
-`searchable:`. Un résultat est un enregistrement de l'entité qui porte
-la clé. À ne pas confondre avec la recherche d'une liste, limitée à
-son entité, ni avec la recherche du « ? », plus ouverte : une question
-ou des mots libres, dans la documentation et dans les enregistrements,
-par leurs champs `searchable:` ; le `title:` et la `description:` d'une
-entité y précisent l'écran associé.
+toute l'application. Il s'ouvre de la page d'accueil et du « ? », avec
+les mêmes résultats. On y saisit le nom d'un client, un numéro de
+facture ou une question, et l'on arrive aux enregistrements qui y
+répondent, triés par pertinence, chacun dans un widget avec son taux
+de correspondance ; sans enregistrement qui réponde, la recherche
+s'étend à la documentation. Une entité y entre par `global_key:` :
+chaque clé donne un champ ou un gabarit, cherché à l'identique, ou lui
+associe un mode par `searchable:`. La recherche s'appuie aussi sur les
+champs `searchable:`, sur le `title:` des entités et, par similarité,
+sur les descriptions des entités, des champs et des opérations
+auxquels l'utilisateur a accès. À ne pas confondre avec la recherche
+d'une liste, limitée à son entité.
 *Ex. : `global_key: siret`.*
-*(D2206, D2218, D2220, D2223, D2225, D2226, D2227, D2228 ; D226,
-D1371)*
+*(D2206, D2218, D2220, D2223, D2225 à D2228, D2229 ; D226, D1371)*
 
 **Recherche mutualisée** (`mutualizable[nom]`) — Une boîte de recherche
 partagée par plusieurs champs : on y tape une fois, elle cherche

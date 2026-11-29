@@ -75,15 +75,15 @@ répondent chacune à l'un de ces besoins :
   D1984).
 - **`title:`** est son nom d'usage, celui qu'on montre : l'entrée de menu
   par défaut, la vue d'ensemble du modèle, les titres de la
-  documentation (D1120). La recherche du « ? » le reconnaît dans la
+  documentation (D1120). La recherche générale le reconnaît dans la
   saisie, et précise ainsi l'écran associé (D2227). Il s'écrit par
   langue, au singulier ; le
   `label:` d'une entrée de menu dit le pluriel (D1277). Sans `title:`,
   c'est le `name:`. Un formulaire sans `title:` prend celui de l'entité.
 - **`hint:`** est la description courte, un mot de précision ;
   **`description:`** la description longue, l'aide détaillée et la
-  matière du tutoriel (D209, D258, D840). La recherche du « ? » s'en
-  sert aussi, par une forme de similarité (D2228).
+  matière du tutoriel (D209, D258, D840). La recherche générale s'en
+  sert aussi, par similarité (D2228, D2229).
 - **`label:`** est le visage texte de l'entité : un gabarit qui cite ses
   champs, `"{nom}"`, `"{code} — {nom}"` (D397). Un champ `image` de
   l'entité en est le visage image (D386).
@@ -251,31 +251,34 @@ fait de ces clés :
 - seuls les enregistrements que l'utilisateur est autorisé à voir
   s'affichent.
 
-Cet écran se tient à la page d'accueil, à la manière d'un moteur de
-recherche (D2225) :
+Cet écran s'ouvre de deux endroits, et donne les mêmes résultats aux
+deux (D2225, D2229) :
 
-- un champ de texte reçoit la saisie ;
-- la liste des résultats s'ajuste au fur et à mesure de la saisie ;
-- les enregistrements passent d'abord. Si la saisie ne répond à aucun
-  enregistrement, la recherche s'étend à la documentation.
+- la page d'accueil, à la manière d'un moteur de recherche : un champ
+  de texte, et une liste de résultats qui s'ajuste au fur et à mesure
+  de la saisie ;
+- le « ? » de chaque surface (D1371).
 
-Le « ? » d'une surface garde sa propre recherche, plus ouverte. Elle
-porte sur la documentation, et aussi sur les enregistrements, au-delà
-des clés de `global_key:`. On y écrit une question, « Comment créer un
-nouveau véhicule ? », ou des mots libres, « Peugeot Partner » (D1371,
-D1374, D2226).
+On y écrit un nom, « Dupont », des mots libres, « Peugeot Partner »,
+ou une question, « Comment créer un nouveau véhicule ? ». Les
+enregistrements passent d'abord. Si la saisie ne répond à aucun
+enregistrement, la recherche s'étend à la documentation.
 
-Cette recherche ouverte s'appuie sur ce que le modèle déclare déjà
-(D2227) :
+Au-delà des clés de `global_key:`, la recherche s'appuie sur ce que le
+modèle déclare déjà (D2226 à D2228, D2229) :
 
-- les enregistrements se cherchent par leurs champs qui portent
+- les enregistrements se cherchent aussi par leurs champs qui portent
   `searchable:` ([les champs](03-champs.md)) ;
 - le `title:` d'une entité, reconnu dans la saisie, précise l'écran
   associé : « véhicule » mène à l'écran du véhicule ;
-- sa `description:` y sert aussi, par une forme de similarité : la
-  saisie n'a qu'à s'approcher du texte. Le client de l'entrepôt se
-  décrit « le tiers qui achète à l'entreprise » ; « le tiers qui
-  achète » mène à l'écran du client (D2228).
+- les descriptions se cherchent par similarité : la saisie n'a qu'à
+  s'approcher du texte. Le client de l'entrepôt se décrit « le tiers
+  qui achète à l'entreprise » ; « le tiers qui achète » mène à l'écran
+  du client ;
+- les descriptions des champs et des opérations y entrent aussi, pour
+  ceux auxquels l'utilisateur a accès ;
+- un réglage dédié pose cette similarité, pour toutes les recherches
+  sur les descriptions.
 
 D'autres clés viendront : pour créer un enregistrement d'une entité
 depuis cet écran, ou pour lister ses enregistrements.

@@ -274,8 +274,19 @@ global_key: { similarity: 0.8, searchable: strict }
 ```
 
 Le bloc porte le même nom que la propriété `global_key:` d'une entité :
-il en précise les valeurs. La similarité et le type de comparaison se
-modifient sur un bloc `global_key:`.
+il en précise les valeurs.
+
+Ces deux valeurs se surchargent par la cascade des settings : la
+version, le module, puis l'entité ; le plus proche l'emporte (D359,
+D2232). Pour le seul module des tiers, une similarité plus stricte et
+une comparaison aux accents près s'écrivent dans les settings du
+module :
+
+```yaml
+# La recherche générale dans le module
+# Une similarité plus stricte, et des formes courtes comparées aux accents près.
+global_key: { similarity: 0.9, searchable: normalized }
+```
 
 ## Hors de l'inventaire
 

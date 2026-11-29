@@ -3923,7 +3923,11 @@ qui se complète au fil des rangs — la documentation de l'écran (§7),
 un ticket, une question ; **et une recherche générale** (D1371 : « (?)
 couvre aussi une fonction de recherche générale (sur un enregistrement,
 un page, une action, ...) ») — *ma lecture* : la recherche de la
-fonctionnelle (§6, les compléments du rang 1), depuis le même menu. **À l'ouverture** (D1366) : le ticket paraît
+fonctionnelle (§6, les compléments du rang 1), depuis le même menu. *Depuis
+le 29/11/2026 (D2225)* : la recherche des enregistrements se tient à la
+page d'accueil, et s'étend à la documentation quand aucun
+enregistrement ne répond ; le « ? » garde la recherche de la
+documentation, et s'étendrait aux enregistrements. **À l'ouverture** (D1366) : le ticket paraît
 au profil de l'utilisateur, qui y retrouve tous ses tickets, et en
 notification **du groupe que la surface désigne pour ce type** (D1372 :
 « un composant gui (wizard, screen, ...) porte 3 propriétés faisant

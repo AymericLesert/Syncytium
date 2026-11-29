@@ -248,6 +248,17 @@ fait de ces clés :
 - seuls les enregistrements que l'utilisateur est autorisé à voir
   s'affichent.
 
+Cet écran se tient à la page d'accueil, à la manière d'un moteur de
+recherche (D2225) :
+
+- un champ de texte reçoit la saisie ;
+- la liste des résultats s'ajuste au fur et à mesure de la saisie ;
+- les enregistrements passent d'abord. Si la saisie ne répond à aucun
+  enregistrement, la recherche s'étend à la documentation.
+
+Le « ? » d'une surface garde sa propre recherche, dans la
+documentation (D1371, D1374).
+
 D'autres clés viendront : pour créer un enregistrement d'une entité
 depuis cet écran, ou pour lister ses enregistrements.
 

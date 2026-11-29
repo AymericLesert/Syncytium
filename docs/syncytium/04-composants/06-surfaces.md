@@ -1176,7 +1176,9 @@ formulaire (D1594, D1595).
   squelette entièrement libre (D555).
 
 La page d'accueil pointe une liste, un tableau de bord ou une page vide
-(D558). Le tableau de bord suit le module activé : le changement de
+(D558). Elle porte aussi le champ de la recherche générale : voir
+[la recherche générale](../02-modele/02-entite.md#la-recherche-générale)
+(D2225). Le tableau de bord suit le module activé : le changement de
 module change le tableau de bord (D557). Le responsive se fait au repli
 (D203).
 

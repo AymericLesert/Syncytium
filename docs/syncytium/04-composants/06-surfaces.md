@@ -267,7 +267,10 @@ ecritures:
 **Nom et famille.** `list`, une surface. C'est le même composant que la
 feuille `list` : il n'y a qu'un seul `list` (D486). Ici, c'est son visage
 déclaré : `gui: lists: <nom>:`. La première liste déclarée est la
-surface par défaut (D438). Le menu l'adresse en valeur de `link:`,
+surface par défaut (D438). Sans aucune liste déclarée, le socle en sert
+une : tous les champs, ou les premiers qui remplissent la largeur
+(D186) ; dès qu'une liste est déclarée, ce défaut n'est plus proposé
+(D438). Le menu l'adresse en valeur de `link:`,
 `sales.order[pending]` par exemple (D439, D1237).
 
 **Rôle.** La porte d'entrée de l'entité : ses enregistrements en
@@ -324,14 +327,14 @@ recherche, les gestes et les opérations, les exports, l'écran.
 
 *Les gestes et les opérations.*
 
-- `selection:`, la sélection d'une ligne ou de plusieurs (D445, D446).
+- `selection:`, la sélection d'une ligne ou de plusieurs (D445).
   Elle admet les mots et le nombre : `one`, `multiple`, `1`, `1..`,
   `1..4`, `2..4`, `..4` (D1650). `one` vaut `1` et `multiple` vaut `1..` ;
   `2..4` veut dire entre deux et quatre lignes, `..4` au plus quatre.
   Une autre valeur est une erreur d'ingestion (D1651). La banque écrit
   `selection: multiple` ;
 - `sizable: none | auto | manual | auto+manual`, le dimensionnement des
-  colonnes (D447) ;
+  colonnes (D446) ;
 - `add:`, `update:` et `delete:`, le formulaire ou le widget à appeler
   pour chaque geste (D530). Les défauts : le formulaire par défaut
   (D438), les gestes du socle (D446) ;
@@ -528,7 +531,7 @@ l'entité (D1273, D1279 ; les groupes se déclarent dans `fields:`,
 
 - un onglet par groupe ;
 - les champs hors groupe en en-tête, au-dessus de tous les onglets ;
-- sans `groups:`, pas d'onglet.
+- sans groupe de champs, pas d'onglet (D1279).
 
 Trois chemins mènent au formulaire :
 
@@ -1135,7 +1138,7 @@ confidentialité, chaque widget filtrant de lui-même. Le module.
 - `size:`, sur la pile (D535) ; depuis le menu, tout l'écran, comme le
   wizard (D549) ;
 - `screen:` (D450, D532) ;
-- `refresh:`, le rafraîchissement, aux trois modes de D249 : `static`,
+- `refresh:`, le rafraîchissement, aux trois modes de D249 : `static`, le défaut,
   `live`, `every[5min]` (D1639). Les durées suivent la grammaire
   commune (D434, D476). Un widget peut surcharger le mode, à la
   cascade (D461).
@@ -1358,7 +1361,7 @@ du modèle.
 
 - l'utilisateur et ses droits (D886), la confidentialité (D885),
   l'audience. Le modèle ne lit l'instance que par l'API, au porteur de
-  l'utilisateur, ou par la librairie interne des hooks de fonctions,
+  l'utilisateur, ou par la librairie interne des méthodes des types (D1702),
   dans la limite des autorisations accordées à l'utilisateur sur la
   consultation des données ;
 - le module activé : la session lui est adossée ; son mode d'emploi et

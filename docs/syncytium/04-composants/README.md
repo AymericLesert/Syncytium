@@ -206,13 +206,15 @@ sa représentation. Chaque type déclarable a donc son composant par
 défaut, et des composants compatibles, que `component:` choisit. Quatre
 règles valent pour tous :
 
-- **R1** — le composant par défaut d'un type porte le nom du type
-  (D458) ;
+- **R1** — le composant par défaut d'un type porte le nom du type,
+  pour `text`, `number` et `list` (D458) ; les tables qui suivent
+  donnent celui des autres types ;
 - **R2** — une borne ouvre la famille de la jauge : `gauge`, `slider`,
   `fuel` ; pas de jauge sans bornes (D276) ;
-- **R3** — des `values:` ouvrent le trio des énumérés : `dropdown` ou
-  `radios`, selon le seuil des settings (D468, D1612), et `icons` si les
-  valeurs portent des icônes ;
+- **R3** — des `values:` ouvrent le trio des énumérés : `dropdown` par
+  défaut ; `radios`, qui se déclare, dans la limite du seuil des
+  settings (D468, D1612) ; et `icons` si les valeurs portent des
+  icônes ;
 - **R4** — un hook au nom unique étend chaque ligne (D408, D452).
 
 ### Les types simples
@@ -239,7 +241,7 @@ règles valent pour tous :
 | Type | Composant par défaut | Compatibles (`component:`) |
 |---|---|---|
 | `amount` | `number`, la devise, aligné à droite (D443) | `calculator` ; R2 si borné |
-| `percentage` | `number`, le `%` en post-zone (D273) | `gauge`, le choix naturel de 0 à 100 (D274) ; `fuel` ; `slider` |
+| `percentage` | `number`, le `%` en post-zone (D273) | `gauge`, le choix naturel de 0 à 100 (D273) ; `fuel` ; `slider` |
 | `measure` | `number` et l'unité, aux trois régimes (D391) ; la matrice de conversion visible (D980) | `calculator` |
 | `duration` | un composé (D981) : `number` masqué, la virgule en centièmes (D380), et l'unité ; la matrice de conversion visible (D980) | `calculator`, sur deux `clock` : le début, la fin, la différence (D499) |
 | `phone` | `text` masqué, national par défaut (D391) | — |

@@ -81,7 +81,7 @@ viennent des `values` du champ (D377).
 
 - en modification, le clic fait le tour des états : faux, puis vrai,
   puis nul, puis faux (D374) ;
-- en lecture, l'état est affiché ; le survol montre le libellé (D281) ;
+- en lecture, l'état est affiché ; le survol montre le libellé (D282) ;
 - en résumé, en template et en Excel, le libellé ou la valeur (D130) ;
 - la case est la même sur les trois écrans.
 
@@ -90,7 +90,7 @@ viennent des `values` du champ (D377).
 filtre. Le tri-état vise les lignes nulles. Si le champ est obligatoire,
 la position nulle dit « tous » (D375, D376).
 
-**Décisions fondatrices.** D130, D281, D364, D374–D377.
+**Décisions fondatrices.** D130, D282, D364, D374–D377.
 
 **Exemple de configuration.** Dans le cas 5 (entrepôt),
 `05_entrepot/versions/beta/v1.0.0.1/stock/depot/depot.yml` :
@@ -186,13 +186,13 @@ gui:
 bascule d'un geste. L'état se lit à la position.
 
 **Types servis.** `boolean` obligatoire seulement : le champ porte
-`required`, car l'interrupteur n'a jamais d'état nul (D281, D377). Il
+`required`, car l'interrupteur n'a jamais d'état nul (D282, D377). Il
 surcharge le défaut par `component: toggle`.
 
 **Contexte consommé.** Le champ, son `mode` (D364), les droits.
 
 **Propriétés.** Rien de propre : tout se déduit. Les libellés des états
-viennent des `values` du champ (D377) et se montrent au survol (D281).
+viennent des `values` du champ (D377) et se montrent au survol (D282).
 
 **Items.** Aucun.
 
@@ -210,7 +210,7 @@ faux seulement. Le « tous » n'existe pas en toggle : c'est la
 réinitialisation du filtre qui le désengage (D375–D377). La case à trois
 états reste le composant du « tous » (D376).
 
-**Décisions fondatrices.** D130, D281, D364, D375–D377, D461.
+**Décisions fondatrices.** D130, D282, D364, D375–D377, D461.
 
 **Exemple de configuration.** La surcharge du défaut `checkbox` se
 déclare au champ, pour toutes les surfaces, ou au nœud, pour un seul
@@ -273,9 +273,9 @@ sa recherche (D367). Son `mode`, les droits.
 
 **Propriétés.**
 
-- **Les trois parties** (D271) : le libellé, la zone de saisie et la
+- **Les trois parties** (D265) : le libellé, la zone de saisie et la
   post-zone. La post-zone porte la devise, le `%`, une abréviation, ou
-  rien. Elle vient du type (D271, D391).
+  rien. Elle vient du type (D265, D391).
 - **Mono ou multi-ligne**, déduit de la taille du champ face au seuil
   de l'instance (D366). `component:` le surcharge.
 - **`shortcut:`**, le raccourci du texte long (D464). Il porte `lines`,
@@ -403,9 +403,9 @@ les droits.
 
 **Propriétés.**
 
-- **Les trois parties** (D271, D272) : le libellé, la zone de saisie et
+- **Les trois parties** (D265, D272) : le libellé, la zone de saisie et
   la post-zone. La post-zone porte l'unité, la devise ou le `%`. Selon
-  la langue, elle se place avant ou après (D272).
+  la langue, elle se place avant ou après (D267).
 - **Le masque-format** : `"00 00 00"`, `"0 000.00"`. Le `0` figure un
   chiffre ; les séparateurs se rendent selon la langue (D370, D373).
 - **L'alignement à droite** (D447).
@@ -415,7 +415,7 @@ les droits.
 **Modes et déclinaisons.**
 
 - en modification, la saisie guidée par le masque ; sur tactile, le
-  clavier numérique, la calculatrice ou le clavier stylisé (D272) ; la
+  clavier numérique, la calculatrice ou le clavier stylisé (D268) ; la
   calculatrice est le satellite `calculator` ; sur smartphone, elle
   remplace le clavier natif ;
 - en lecture, le nombre formaté ;
@@ -442,7 +442,7 @@ nouvelle se déclare avec son coefficient vers une unité connue. Le volet
 s'ouvre par une icône en post-zone, comme le lien d'une `url` (D563), et
 montre un tableau (D1635).
 
-**Décisions fondatrices.** D271–D273, D307, D369–D373, D391, D447,
+**Décisions fondatrices.** D265, D267, D268, D271–D273, D307, D369–D373, D391, D447,
 D563, D978–D980, D1635.
 
 **Exemple de configuration.** Dans le cas 4 (banque),
@@ -588,9 +588,9 @@ d'œil : la barre qui se remplit entre les bornes.
 
 **Types servis.** Les numériques bornés : `integer[a..b]`,
 `decimal[a..b]`, l'`amount` borné, un montant entre 0 et 10 000 € par
-exemple (D275). Le `percentage` dans son cadre 0..100 en est le choix
-naturel (D274). La jauge se déclare par `component: gauge`. Les bornes sont
-exigées : sans bornes, pas de jauge, une erreur d'ingestion (D344).
+exemple (D276). Le `percentage` dans son cadre 0..100 en est le choix
+naturel (D273). La jauge se déclare par `component: gauge`. Les bornes sont
+exigées : sans bornes, pas de jauge (D273, D276).
 
 **Contexte consommé.** Le champ : ses bornes, ses décimales. Son
 `mode`, les droits.
@@ -620,7 +620,7 @@ exigées : sans bornes, pas de jauge, une erreur d'ingestion (D344).
 - la lecture d'abord : la valeur en un regard, dans les listes, les
   résumés, les widgets ;
 - en modification, le glissé est possible, mais `slider` est le
-  composant de saisie dédié (D275) ;
+  composant de saisie dédié (D276) ;
 - en template et en Excel, la valeur canonique ;
 - la jauge est la même sur les trois écrans.
 
@@ -628,7 +628,7 @@ exigées : sans bornes, pas de jauge, une erreur d'ingestion (D344).
 cadre change de représentation (D391). La jauge est grisée si le champ
 est `readonly` ou si les droits l'imposent.
 
-**Décisions fondatrices.** D241, D274–D276, D344, D391, D467,
+**Décisions fondatrices.** D241, D273, D276, D391, D467,
 D494–D495, D498, D1609, D1611, D1635.
 
 **Exemple de configuration.** Dans le cas 3 (véhicule),
@@ -642,7 +642,7 @@ taux_annuel:
 ```
 
 Les autres propriétés, sur un exemple. Le `percentage` prend la jauge
-naturellement (D274). L'entier borné la prend par surcharge ; ses bornes
+naturellement (D273). L'entier borné la prend par surcharge ; ses bornes
 sont exigées. En cellule de liste, la jauge se lit d'un regard.
 
 ```yaml
@@ -760,7 +760,7 @@ gui:
 **Nom et famille.** `slider`, une feuille, le curseur, la saisie des
 numériques bornés.
 
-**Rôle.** Le curseur : une saisie simple, sans clavier (D275). La
+**Rôle.** Le curseur : une saisie simple, sans clavier (D276). La
 poignée glisse entre les bornes, la valeur suit.
 
 **Types servis.** Les numériques bornés. Les bornes sont exigées, dans
@@ -791,7 +791,7 @@ pas se déduit. Son `mode`, les droits.
 `readonly` ou si les droits l'imposent. Au clavier du poste
 informatique, les flèches ajustent d'un pas : l'accessibilité.
 
-**Décisions fondatrices.** D275, D461, D467.
+**Décisions fondatrices.** D276, D461, D467.
 
 **Exemple de configuration.** La surcharge au champ, avec des seuils de
 couleur sur la piste (D467).
@@ -829,7 +829,7 @@ l'un comme l'autre (D277).
 
 **Types servis.** `time`, dont elle est le composant par défaut. La
 partie heure d'un `datetime` aussi, en tandem avec `calendar` : la date
-et l'heure combinent le calendrier et l'horloge (D280).
+et l'heure combinent le calendrier et l'horloge (D279).
 
 **Contexte consommé.** Le champ, et la précision de son crochet :
 `time[hh]` jusqu'à `time[hh:mm:ss.sss]` (D277, D383). Son `mode`, les
@@ -853,7 +853,7 @@ d'affichage vient de la langue : le masque de langue par défaut (D383).
 (D307). En recherche, le mode vient du champ : `strict`, `range` pour
 une plage horaire, ou `mutualizable` (D381).
 
-**Décisions fondatrices.** D277, D280, D307, D381, D383.
+**Décisions fondatrices.** D277, D279, D307, D381, D383.
 
 **Exemple de configuration.** Dans le cas 5 (entrepôt),
 `05_entrepot/versions/beta/v1.0.0.1/settings.yml` :
@@ -911,7 +911,7 @@ gui:
 année, par mois ou par semaine, et les raccourcis du quotidien.
 
 **Types servis.** `date`, dont il est le composant par défaut. La
-partie date d'un `datetime` aussi, en tandem avec `clock` (D280). La
+partie date d'un `datetime` aussi, en tandem avec `clock` (D279). La
 granularité s'écrit au crochet : `date[yyyy-mm-dd]`, `date[yyyy-mm]`,
 `date[yyyy-ww]`. Le calendrier s'ouvre alors au bon grain (D382).
 
@@ -921,7 +921,7 @@ jour de la semaine en dépendent (D279). Le `mode`, les droits.
 
 **Propriétés.** Rien de propre. Les raccourcis sont livrés et
 traduits : aujourd'hui, la veille, hier, le début et la fin de mois
-(D278). La numérotation des semaines suit la langue (D279).
+(D278). La numérotation des semaines suit la langue (D278).
 
 **Items.** Aucun.
 
@@ -978,7 +978,7 @@ fermé.
 
 **Types servis.** `enum`, dont elle est le composant par défaut (D129,
 D283). Le booléen décliné en liste énumérée, par la surcharge
-`component: dropdown` (D281).
+`component: dropdown` (D282).
 
 **Contexte consommé.** Le champ, et ses `values` : la clé, le `label`,
 la `description` en infobulle, l'`icon` ou l'`image`, l'ordre de
@@ -1003,7 +1003,7 @@ ligne vide de l'optionnel porte le libellé de l'entrée `null:` (D388).
 sélection du jeu de valeurs, en multi-sélection (D388), ou
 `mutualizable` par le libellé (D369).
 
-**Décisions fondatrices.** D129, D130, D281, D283, D369, D387–D388.
+**Décisions fondatrices.** D129, D130, D282, D283, D369, D387–D388.
 
 **Exemple de configuration.** Dans le cas 3 (véhicule),
 `03_vehicule/versions/beta/v1.0.0.0/transport/vehicule/fields.yml` :
@@ -1028,7 +1028,7 @@ type:
 yeux, un clic choisit : le choix visible, sans dérouler.
 
 **Types servis.** `enum` aux petits jeux de valeurs. Le booléen décliné
-(D281). Les radios ne sont jamais un défaut : elles se déclarent par
+(D282). Les radios ne sont jamais un défaut : elles se déclarent par
 `component: radios` (D284, D285). Le seuil borne la surcharge (D468,
 D1612) : c'est un élément de la configuration générale, à la cascade
 des settings, `field: { enum: { radios: 5 } }`. Au-delà du seuil, le
@@ -1053,7 +1053,7 @@ les radios s'empilent sur smartphone.
 servent pas : le composant de recherche de l'énuméré reste la liste en
 multi-sélection (D388).
 
-**Décisions fondatrices.** D129, D130, D281, D283–D285, D387–D388,
+**Décisions fondatrices.** D129, D130, D282, D283–D285, D387–D388,
 D461, D468, D1612, D1635.
 
 **Exemple de configuration.** La surcharge au nœud : trois valeurs

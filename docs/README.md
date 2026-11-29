@@ -97,7 +97,7 @@ réorganisation, et la table des points porte un point par chapitre.
 | 7 | **Les droits et la sécurité** | `rights.md`, `security.md` | `syncytium/07-securite/` | faite le 07/11/2026 (14 points, D1783–D1823) | faite le 07/11/2026 (dix fichiers, D1824) ; réécrite le 07/11/2026 (D1825–D1833), relue le 08/11/2026 (D1834–D1853) ; relu et validé par l'auteur dans l'ancienne méthode, le lecteur tiers lancé le 28/11/2026 (D2201, qui amende D2189) |
 | 8 | **La migration** | `mapping.md`, `migration.md` | `syncytium/08-migration/` | faite le 19/11/2026 (19 points, D1863–D2023) | faite le 20/11/2026 (dix fichiers, D2033), validée (D2035) ; réécrite le 20/11/2026 (D2036–D2056), relue par l'auteur du 21 au 22/11/2026, fichier par fichier (D2057–D2103) ; la rétro-conception lue dans les grands principes, sa section redécoupée et relue (D2107–D2126) ; relu et validé par l'auteur dans l'ancienne méthode, le lecteur tiers lancé le 28/11/2026 (D2201, qui amende D2189) |
 | 9 | **Le fonctionnement du moteur** | `administration.md`, « Reçu du chapitre 7 » et « Reçu du chapitre 8 », vidés de ce qui relevait du moteur ; `migration.md`, l'exécution d'un passage ; le registre — le démarrage d'une version, l'exécution d'un passage, le mécanisme de la migration de version (D1784, D1824, D1879–D1881, D1920, D1928, D1952, D1954, D1955, D1966, D1974, D1977–D1979, D1993) | `syncytium/09-moteur/` | faite du 23/11/2026 au 28/11/2026 : le mode à l'essai, le texte d'abord (D2128) — la famille constituée et la vision globale (D2129), six arbitrages présentés, un septième le 28/11/2026 (D2138), clos (D2139) ; l'auteur relit fichier par fichier : le README et `02-ingestion.md` relus le 28/11/2026, quatre remarques (D2134), validés le même jour (D2152) ; cinq remarques sur `03-migration.md` le 28/11/2026 (D2136–D2141), le fichier validé le même jour (D2142), ses termes unifiés (D2145) ; deux remarques et un complément sur `04-passage.md` (D2142–D2144, D2146–D2149), le fichier validé le même jour (D2151) ; `05-suivi.md` validé le 28/11/2026, sans remarque (D2153) ; les remarques de l'auteur sur `06-demarrage.md` et un complément à `02-ingestion.md`, le dossier interne (D2154), ses deux réponses — la compétence complète le refus du clair, un reverse proxy partout (D2155), le fichier validé le même jour (D2156) ; `07-secrets.md` validé le 28/11/2026 (D2157) ; dans `08-disponibilite.md`, « Les frontières d'extension » réécrites à sa demande, et le traitement en masse énoncé au README (D2158), avec la taille du lot, déclarée par entité (D2159, D2160), `08-disponibilite.md` validé le même jour (D2161) : les huit fichiers sont validés ; cinq manques ouverts par la relecture, ajoutés aux arbitrages (D2162) ; les arbitrages 1 et 4 tranchés — la faible affluence, un seul compte de secours (D2163) ; les arbitrages 3, 5 et 6 clos, le 1 précisé, le 2 repris par l'auteur (D2164), le statut `sandbox` effacé (D2165), l'origine d'une beta nommée par `from:` (D2166), `versions/beta/` utilise la sandbox (D2167), l'arbitrage 2 clos et reporté dans seize fichiers (D2168), ses lectures et les clés de la faible affluence validées (D2169) ; les sept manques, points 8 à 14, présentés (D2170), six tranchés et reportés (D2171), la clé `lot_size:` nommée (D2172) et son défaut dit (D2173) : les quatorze points de la page sont clos ; `proxy:` — `external` ou `embedded` —, `data:` et `volume:` nommés (D2174), leur lecture validée (D2175) ; un quinzième point posé, `history:` sous `quiet:` (D2176), renommée `window:` ; `from:` par défaut, `release_notes:` (D2177) ; le bloc `low_traffic:` et le créneau le moins fréquenté (D2178), `window:` à `1w` par défaut (D2179) : les quinze points de la page sont clos ; à la copie d'un environnement, le détail des anomalies n'est pas copié (D2180) ; la relecture finie, le chapitre réécrit, sept fichiers sur huit, et la page des arbitrages retirée (D2181) | faite le 23/11/2026 (huit fichiers, D2130), écrite d'un trait dans la forme réécrite ; relue par l'auteur le 28/11/2026 (D2134–D2180) ; réécrite le 28/11/2026 (D2181) ; en validation depuis le 28/11/2026 : le README et `02-ingestion.md` validés (D2182) ; `03-migration.md` (D2183) ; `04-passage.md` (D2184) ; `05-suivi.md` (D2185) ; une question sur `06-demarrage.md`, trois secours et non quatre (D2186) ; `06-demarrage.md` (D2187) ; `07-secrets.md` (D2188) ; lu par un lecteur tiers le 28/11/2026, les défauts de forme corrigés, deux questions de sens à l'auteur (D2190) ; relu par un lecteur neuf, quatorze réponses justes, une troisième question de sens (D2191) ; la première tranchée, le bris de glace d'abord (D2192), la deuxième aussi, les lots d'écriture d'un passage (D2193), et la troisième, la version quittée déplacée en `forbidden` (D2194) ; le chapitre validé par l'auteur le 28/11/2026 (D2195), les quatre fichiers rouverts nommément (D2196) : les sept temps sont faits, le chapitre est clos |
-| 10 | **L'administration et l'exploitation** | `administration.md`, le registre — la supervision des tâches, D56, D61, D62 (D1689) ; `migration.md` — le détail du module `_migration` et sa facette documentation, quand le moteur et son fonctionnement l'auront fait apparaître (D2010) ; D181–D184, le stock de reprise à statuts, à trancher face au refusé non enregistré et à l'anomalie datée, D1032 et D1059 (D2018) ; la commande `syncytium retro`, à compléter à l'implémentation (D2030) ; le cadre commun des commandes de `syncytium` et leur liste (D2098) | `syncytium/10-administration/` | — | — |
+| 10 | **L'administration et l'exploitation** | `administration.md`, le registre — la supervision des tâches, D56, D61, D62 (D1689) ; `migration.md` — le détail du module `_migration` et sa facette documentation, quand le moteur et son fonctionnement l'auront fait apparaître (D2010) ; D181–D184, le stock de reprise à statuts, à trancher face au refusé non enregistré et à l'anomalie datée, D1032 et D1059 (D2018) ; la commande `syncytium retro`, à compléter à l'implémentation (D2030) ; le cadre commun des commandes de `syncytium` et leur liste (D2098) | `syncytium/10-administration/` | en cours depuis le 29/11/2026 : le mode à l'essai, le texte d'abord (D2128) — la famille `administration` constituée, soixante-dix décisions, et la vision globale posée, onze fichiers en quatre groupes (D2202) | — |
 | 11 | **La télémétrie** | `telemetry.md` | `syncytium/10-administration/telemetrie.md` | — | — |
 | 12 | **La documentation** | `documentation.md` | `syncytium/12-documentation/` ; `histoire/chantier-documentation.md` | — | — |
 | 13 | **Les API et les échanges** | `documentation.md` §10 et §27 | `syncytium/12-documentation/developpeur.md` | — | — |
@@ -118,18 +118,24 @@ est au chapitre 5 (D1730), l'opération au chapitre 6 (D1762), où
 
 ## Les points de la lecture en cours
 
-Le lecteur tiers des chapitres 1 à 8 (D2201) — ces chapitres, faits dans les
-trois temps, relus et validés par l'auteur dans cette ancienne méthode,
-passent au seul temps 7 de la compétence `doc-coauthoring` : un lecteur
-sans le registre ni l'échange lit chaque chapitre seul, avec le glossaire,
-et répond à des questions prises dans l'entrepôt (D2131–D2133). Les points
-sont les huit chapitres, dans l'ordre du plan. L'état dit « à traiter » — le
-lecteur est lancé, son rapport se trie —, « présenté » — un défaut de sens
-attend l'auteur —, ou « clos (Dnnnn) » — les défauts de forme sont
-corrigés, un lecteur neuf répond juste. La lecture porte « — » : un point
-est ici un chapitre, non un fichier (D2150). Les six fichiers du chapitre 1,
-tous validés le 28/11/2026 (D2198–D2200), ont quitté la table. Le tableau
-de bord lit cette table.
+Deux chantiers partagent la table. **Le lecteur tiers des chapitres 1 à 8**
+(D2201) — ces chapitres, faits dans les trois temps, relus et validés par
+l'auteur dans cette ancienne méthode, passent au seul temps 7 de la
+compétence `doc-coauthoring` : un lecteur sans le registre ni l'échange lit
+chaque chapitre seul, avec le glossaire, et répond à des questions prises
+dans l'entrepôt (D2131–D2133). Les points 1 à 8 sont les huit chapitres,
+dans l'ordre du plan. L'état dit « à traiter » — le lecteur est lancé, son
+rapport se trie —, « présenté » — un défaut de sens attend l'auteur —, ou
+« clos (Dnnnn) » — les défauts de forme sont corrigés, un lecteur neuf
+répond juste. La lecture porte « — » : un point est ici un chapitre, non un
+fichier (D2150). **Le chapitre 10, l'administration et l'exploitation**,
+ouvert le 29/11/2026 dans le mode à l'essai (D2128, D2202) : les points 9
+à 19 sont ses onze fichiers, dans l'ordre du sujet ; les arbitrages du
+temps 3 s'ajouteront à leur suite. L'état dit « à traiter » tant que le
+fichier n'est pas écrit, « présenté » quand il l'est, « clos (Dnnnn) » quand
+l'auteur l'a validé ; la lecture porte « — » avant l'écriture, puis les cinq
+statuts de D2150 — « à lire », « en relecture depuis le … », « relu le … »,
+« réécrit le … », « validé le … ». Le tableau de bord lit cette table.
 
 | # | Le point | L'état | La lecture |
 |---|---|---|---|
@@ -141,3 +147,14 @@ de bord lit cette table.
 | 6 | **Le lecteur tiers du chapitre 6**, les opérations : huit fichiers | à traiter | — |
 | 7 | **Le lecteur tiers du chapitre 7**, les droits et la sécurité : dix fichiers | à traiter | — |
 | 8 | **Le lecteur tiers du chapitre 8**, la migration : dix fichiers | à traiter | — |
+| 9 | **Le README du chapitre 10** : la définition, les deux faces, la doctrine, ce qui quitte le chapitre, les décisions | à traiter | — |
+| 10 | **`02-module.md`** : le module d'administration — la double garde, ses entrées, les réglages dynamiques | à traiter | — |
+| 11 | **`03-comptes.md`** : les comptes — l'entité `user`, l'organisation selon le mode d'authentification, le quotidien du compte local, les affectations | à traiter | — |
+| 12 | **`04-taches.md`** : la supervision des tâches — la file et ses contrôles, la relance, l'invalidation, l'audit avec motif | à traiter | — |
+| 13 | **`05-sante.md`** : la santé, accueil de l'administrateur, le mail des faits marquants, la veille des CVE | à traiter | — |
+| 14 | **`06-environnements.md`** : les environnements — leur nature, la vie de la sandbox, la copie, le lien actif/passif | à traiter | — |
+| 15 | **`07-sauvegarde.md`** : la sauvegarde, la restauration, les bibliothèques d'applications | à traiter | — |
+| 16 | **`08-journaux.md`** : les journaux, le nettoyage, les rétentions | à traiter | — |
+| 17 | **`09-migration.md`** : le module `_migration` — le principe, le modèle, les surfaces, les opérations | à traiter | — |
+| 18 | **`10-commandes.md`** : le cadre commun des commandes de `syncytium` et leur liste | à traiter | — |
+| 19 | **`11-documentation.md`** : ce que l'administration et le module `_migration` livrent aux neuf documentations | à traiter | — |

@@ -346,6 +346,31 @@ RELECTURE.update({1784: "methode", 1785: "methode", 2129: "methode", 2130: "meth
 # La relecture du chapitre 9 par l'auteur (D2134, le 28/11/2026) : ses remarques sont de la famille du chapitre.
 RELECTURE.update({2134: "moteur", 2135: "moteur", 2136: "moteur", 2137: "moteur", 2138: "moteur", 2139: "moteur", 2140: "moteur", 2141: "moteur", 2142: "moteur", 2143: "moteur", 2144: "moteur", 2145: "moteur", 2146: "moteur", 2147: "moteur", 2148: "moteur", 2149: "moteur", 2151: "moteur", 2152: "moteur", 2153: "moteur", 2154: "moteur", 2155: "moteur", 2156: "moteur", 2157: "moteur", 2158: "moteur", 2159: "moteur", 2160: "moteur", 2161: "moteur", 2162: "moteur", 2163: "moteur", 2164: "moteur", 2165: "moteur", 2166: "moteur", 2167: "moteur", 2168: "moteur", 2169: "moteur", 2170: "moteur", 2171: "moteur", 2172: "moteur", 2173: "moteur", 2174: "moteur", 2175: "moteur", 2176: "moteur", 2177: "moteur", 2178: "moteur", 2179: "moteur", 2180: "moteur", 2181: "moteur", 2182: "moteur", 2183: "moteur", 2184: "moteur", 2185: "moteur", 2186: "moteur", 2187: "moteur", 2188: "moteur", 2190: "moteur", 2191: "moteur", 2192: "moteur", 2193: "moteur", 2194: "moteur", 2196: "moteur"})
 
+# Le chapitre 10, l'administration et l'exploitation (D2202, le 29/11/2026) : la famille constituée à l'ouverture, dans le
+# mode à l'essai (D2128) — vingt-six entrées, ce que les chapitres 6, 7, 8 et 9 lui envoient (D1689, D1810, D1811, D2010,
+# D2018, D2098) et ce qui parle de l'administrateur dans l'application ; quarante-neuf sorties, les décisions que
+# administration.md citait sans qu'elles soient de son sujet, chacune vers la famille de son chapitre.
+RELECTURE.update({_n: "administration" for _n in [
+    57, 60,                                                   # la supervision des tâches : la relance, l'invalidation
+    712, 713, 717, 719, 720, 721, 723, 747, 1789,             # les comptes et leur quotidien, l'entité user, _administration
+    731, 732, 1452,                                           # la santé, l'accueil de l'administrateur
+    1444,                                                     # la veille des CVE
+    725, 726, 728, 729,                                       # le lien actif/passif, la restauration, les bibliothèques
+    800, 926,                                                 # la journalisation cadrée, le throttling
+    1810, 1811,                                               # la rétention des journaux, la profondeur d'history
+    2010, 2018,                                               # le module _migration au chapitre 10, D181–D184 au module
+    2098]})                                                   # le cadre des commandes de syncytium
+RELECTURE.update({_n: "methode" for _n in [2, 18, 19, 1693, 1824, 2202]})
+RELECTURE.update({_n: "moteur" for _n in [67, 1066, 1067, 1072]})
+RELECTURE.update({_n: "operations" for _n in [211, 235, 238, 1757, 1861]})
+RELECTURE.update({_n: "configuration" for _n in [322, 324, 325, 336, 338, 340, 342, 345, 415, 618, 803, 804, 805]})
+RELECTURE.update({_n: "modele" for _n in [378, 769, 772]})
+RELECTURE.update({_n: "reprise" for _n in [407, 670]})
+RELECTURE.update({_n: "cas" for _n in [884, 947, 952, 977, 978, 979, 982, 1018]})
+RELECTURE.update({462: "surfaces", 698: "securite"})
+RELECTURE.update({_n: "connecteurs" for _n in [622, 681, 684, 688]})
+RELECTURE.update({_n: "documentation" for _n in [1156, 1191, 1192]})
+
 
 
 def classer(d):

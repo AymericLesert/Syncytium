@@ -86,7 +86,7 @@ compare au schéma en production. Un schéma tenu en mémoire peut suffire
 à cette comparaison.
 
 Deux mots se précisent ici. « L'instance » est, dans tout ce fichier,
-l'instance de la base de données, non l'installation du client. Et
+l'instance de la base de données, non l'instance d'exécution. Et
 « les deux facettes » sont deux états de la même facette, le stockage :
 celui de la version en service, celui de la nouvelle. Tout le reste en
 découle :

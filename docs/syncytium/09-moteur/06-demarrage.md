@@ -1,9 +1,8 @@
 # Le démarrage de l'instance et le secours
 
-> **L'instance** est l'installation d'un client. Elle réunit ce qu'il
-> faut à l'application pour fonctionner : son moteur, ses
-> environnements, sa base, sa description
-> ([glossaire](../../glossaire.md)).
+> **L'instance d'exécution**, ou l'instance, est un serveur que sert
+> un démarrage de Syncytium : elle fait fonctionner une version, dans
+> une installation ([glossaire](../../glossaire.md)).
 
 Avant de servir le premier écran, le moteur s'assure qu'il peut le
 faire sans risque : ses secrets sont chiffrés, il est servi en HTTPS,
@@ -20,8 +19,8 @@ compte de secours et les trois secours qu'il ouvre : l'amorçage, le
 bris de glace et le mode safe. Les décisions citées entre parenthèses
 renvoient au [registre](../../conception.md).
 
-Dans ce fichier, « l'instance » seule est cette installation. « La
-nouvelle instance » et « l'instance en service », à propos d'une
+Dans ce fichier, « l'instance » seule est cette instance d'exécution.
+« La nouvelle instance » et « l'instance en service », à propos d'une
 migration de version, sont des instances de la base de données : voir
 [la comparaison des facettes](03-migration.md#la-comparaison-des-facettes).
 

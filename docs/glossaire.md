@@ -846,17 +846,24 @@ Syncytium devra prouver, décision par décision : ce que le socle garantit
 quoi que la configuration déclare. Treize, la liste de contrôle du
 chapitre 7. *(D1823)*
 
-**Instance** — L'installation d'un client. Elle regroupe tous les éléments nécessaires au fonctionnement de l'application : son moteur, ses environnements, sa base, sa
-description. Une par TPE. *(D16)* *En proposition (D2208)* : une instance
-est un serveur que sert un démarrage de Syncytium, lancé pour un
-environnement et pour une version ; un poste informatique peut en
-porter plusieurs, une par environnement ou par version beta.
+**Installation** — Syncytium mis en place pour un environnement : une
+installation de production, une de préproduction, une ou plusieurs de
+staging. Elle a besoin d'une ou de plusieurs instances d'exécution.
+*(D16, D2208, D2219)*
+
+**Instance d'exécution**, ou **instance** — Un serveur que sert un
+démarrage de Syncytium : elle fait fonctionner une version, dans une
+installation. La production a la sienne sur `latest`, la dernière
+version de production, qu'elle suit toujours ; une version antérieure
+peut fonctionner à côté, par la compatibilité ascendante, pour
+vérifier un comportement. Chaque version `beta` a la sienne, en
+préproduction ou sur un staging. *(D2208, D2219)*
 
 **Instance de la base de données** — Le modèle et ses données, tels
 qu'un connecteur storage les porte : ce que `create_instance` crée. Une
 version désigne la sienne par un pointeur ; une migration de version en
 prépare une nouvelle, à côté de l'instance en service. À distinguer de
-l'instance, l'installation d'un client. *(D680, D2138, D2145)*
+l'instance d'exécution, le serveur qui fait fonctionner une version. *(D680, D2138, D2145)*
 
 **Instance passive** — L'instance qui double la production et prend le
 relais si elle tombe. Dormante, elle ne sert rien en temps normal ; la
@@ -999,6 +1006,11 @@ d'affichage. Chaque entrée porte son libellé par langue et son lien,
 l'adresse d'une liste, d'un formulaire, d'une opération, d'un wizard ou
 d'un tableau de bord ; un sous-menu porte ses entrées.
 *Ex. : `link: banque.ecriture[pointage]`.* *(D351, D439, D1237)*
+
+**Méta-modèle**, ou **modèle de données** — Les deux termes disent la
+même chose : les modules, les entités et les champs qu'une application
+déclare. Le méta-schéma en est la description complète, avec la
+grammaire qui l'écrit. *(D2219 ; D322, D652)*
 
 **Méta-schéma** — La description complète d'un modèle de données —
 modules, entités, champs — **et la grammaire utilisée** pour les

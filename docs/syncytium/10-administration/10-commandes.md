@@ -116,16 +116,16 @@ ligne pour l'instance, avec ses prérequis (D1447).
 
 ## Le lancement d'une instance
 
-Une instance est un serveur que sert un démarrage de Syncytium. Un
-poste informatique peut en porter plusieurs, une par environnement et
-une par version à l'essai : chaque lancement dit donc ce qu'il lance
-(D2208).
+Une instance d'exécution est un serveur que sert un démarrage de
+Syncytium : elle fait fonctionner une version. Un poste informatique
+peut en porter plusieurs : chaque lancement dit donc ce qu'il lance
+(D2208, D2219).
 
 | Ce que le lancement précise | Ce que cela veut dire |
 |---|---|
-| l'environnement | celui que l'instance sert : la production, le staging |
-| la version `latest` | la dernière version : quand une version plus récente est déposée, l'instance l'ingère, et migre ses données s'il le faut |
-| une version nommée | cette version-là. C'est obligatoire pour une version `beta` : chacune a son instance |
+| l'environnement | celui que l'instance sert : la production, la préproduction, un staging |
+| la version `latest` | la dernière version de production. L'instance suit toujours la version la plus élevée : dès qu'une version plus récente est déposée, elle l'ingère, et migre ses données s'il le faut |
+| une version nommée | cette version-là. C'est obligatoire pour une version `beta` : chacune a son instance. Une version de production antérieure à la dernière se lance aussi par son numéro : elle fonctionne par la compatibilité ascendante, pour vérifier un comportement |
 
 Dans l'entrepôt (le cas 5), la production se lance sur `latest` : elle
 sert la 1.0.0.0, et suivra la version qui lui succédera. La version à

@@ -23,7 +23,7 @@ citées entre parenthèses renvoient au
 
 - [Les environnements d'une instance](#les-environnements-dune-instance)
   - [Trois natures](#trois-natures)
-  - [Une instance par environnement](#une-instance-par-environnement)
+  - [Les installations et leurs instances](#les-installations-et-leurs-instances)
   - [Ce qui est propre à chacun](#ce-qui-est-propre-à-chacun)
 - [La sandbox et ses instances](#la-sandbox-et-ses-instances)
   - [L'instance survit à l'arrêt](#linstance-survit-à-larrêt)
@@ -91,20 +91,28 @@ flowchart LR
 
 La sauvegarde a son fichier : [la sauvegarde](07-sauvegarde.md).
 
-### Une instance par environnement
+### Les installations et leurs instances
 
-> **Une instance** est un serveur que sert un démarrage de Syncytium,
-> lancé pour un environnement et pour une version
+> **Une installation** est Syncytium mis en place pour un
+> environnement : la production, la préproduction, un staging. **Une
+> instance d'exécution** est un serveur que sert un démarrage de
+> Syncytium : elle fait fonctionner une version
 > ([glossaire](../../glossaire.md)).
 
 Un environnement ne tourne pas dans le même serveur qu'un autre. Chaque
-démarrage de Syncytium sert une instance, et un même poste informatique
-peut en porter plusieurs (D2208) :
+démarrage de Syncytium sert une instance d'exécution, et une
+installation en a une ou plusieurs (D2208, D2219) :
 
-- **une instance par environnement** : la production a la sienne, le
-  staging aussi ;
-- **une instance par version à l'essai** : deux versions `beta` font
-  deux instances.
+| L'installation | Ses instances d'exécution |
+|---|---|
+| la production | une instance sur `latest`, la dernière version de production ; au besoin, une autre sur une version de production antérieure |
+| la préproduction | une instance sur la version `beta` en passe d'être homologuée |
+| un staging, ou plusieurs | une instance sur la version `beta` qui lui est dédiée |
+
+Une version de production antérieure fonctionne par le mécanisme de
+compatibilité ascendante. Ce n'est pas un fonctionnement cible : il
+sert à vérifier si un comportement était conforme dans une ancienne
+version.
 
 Cette séparation protège la production : une version à l'essai qui
 s'emballe ne touche pas le serveur où l'entreprise travaille. Le
@@ -112,9 +120,9 @@ lancement d'une instance dit donc deux choses, son environnement et sa
 version : voir
 [le lancement d'une instance](10-commandes.md#le-lancement-dune-instance).
 
-Dans l'entrepôt, cela fait deux instances : celle de la production,
-qui sert la 1.0.0.0, et celle de la version 1.0.0.1, à l'essai sur le
-staging.
+Dans l'entrepôt, cela fait deux installations, d'une instance
+chacune : la production, qui sert la 1.0.0.0, et le staging, où la
+version 1.0.0.1 est à l'essai.
 
 ### Ce qui est propre à chacun
 

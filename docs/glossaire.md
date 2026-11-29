@@ -1416,9 +1416,11 @@ gabarit, cherché à l'identique, ou lui associe un mode par
 la clé. À ne pas confondre avec la recherche d'une liste, limitée à
 son entité, ni avec la recherche du « ? », plus ouverte : une question
 ou des mots libres, dans la documentation et dans les enregistrements,
-par leurs champs `searchable:`.
+par leurs champs `searchable:` ; le `title:` et la `description:` d'une
+entité y précisent l'écran associé.
 *Ex. : `global_key: siret`.*
-*(D2206, D2218, D2220, D2223, D2225, D2226, D2227 ; D226, D1371)*
+*(D2206, D2218, D2220, D2223, D2225, D2226, D2227, D2228 ; D226,
+D1371)*
 
 **Recherche mutualisée** (`mutualizable[nom]`) — Une boîte de recherche
 partagée par plusieurs champs : on y tape une fois, elle cherche

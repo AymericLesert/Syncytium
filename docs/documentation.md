@@ -3931,7 +3931,8 @@ documentation, et s'étend aux enregistrements par des recherches plus
 ouvertes que `global_key:` — « Comment créer un nouveau véhicule ? »,
 « Peugeot Partner » (D2226). Cette recherche ouverte s'appuie sur les
 `searchable:` définis, et le `title:` des entités précise l'écran
-associé (D2227). **À l'ouverture** (D1366) : le ticket paraît
+associé (D2227) ; leur `description:` y sert aussi, par une forme de
+similarité (D2228). **À l'ouverture** (D1366) : le ticket paraît
 au profil de l'utilisateur, qui y retrouve tous ses tickets, et en
 notification **du groupe que la surface désigne pour ce type** (D1372 :
 « un composant gui (wizard, screen, ...) porte 3 propriétés faisant

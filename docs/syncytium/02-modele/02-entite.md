@@ -82,7 +82,8 @@ répondent chacune à l'un de ces besoins :
   c'est le `name:`. Un formulaire sans `title:` prend celui de l'entité.
 - **`hint:`** est la description courte, un mot de précision ;
   **`description:`** la description longue, l'aide détaillée et la
-  matière du tutoriel (D209, D258, D840).
+  matière du tutoriel (D209, D258, D840). La recherche du « ? » s'en
+  sert aussi, par une forme de similarité (D2228).
 - **`label:`** est le visage texte de l'entité : un gabarit qui cite ses
   champs, `"{nom}"`, `"{code} — {nom}"` (D397). Un champ `image` de
   l'entité en est le visage image (D386).
@@ -270,7 +271,11 @@ Cette recherche ouverte s'appuie sur ce que le modèle déclare déjà
 - les enregistrements se cherchent par leurs champs qui portent
   `searchable:` ([les champs](03-champs.md)) ;
 - le `title:` d'une entité, reconnu dans la saisie, précise l'écran
-  associé : « véhicule » mène à l'écran du véhicule.
+  associé : « véhicule » mène à l'écran du véhicule ;
+- sa `description:` y sert aussi, par une forme de similarité : la
+  saisie n'a qu'à s'approcher du texte. Le client de l'entrepôt se
+  décrit « le tiers qui achète à l'entreprise » ; « le tiers qui
+  achète » mène à l'écran du client (D2228).
 
 D'autres clés viendront : pour créer un enregistrement d'une entité
 depuis cet écran, ou pour lister ses enregistrements.

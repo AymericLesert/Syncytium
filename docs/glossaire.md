@@ -817,7 +817,10 @@ quoi que la configuration déclare. Treize, la liste de contrôle du
 chapitre 7. *(D1823)*
 
 **Instance** — L'installation d'un client. Elle regroupe tous les éléments nécessaires au fonctionnement de l'application : son moteur, ses environnements, sa base, sa
-description. Une par TPE. *(D16)*
+description. Une par TPE. *(D16)* *En proposition (D2208)* : une instance
+est un serveur que sert un démarrage de Syncytium, lancé pour un
+environnement et pour une version ; un poste informatique peut en
+porter plusieurs, une par environnement ou par version beta.
 
 **Instance de la base de données** — Le modèle et ses données, tels
 qu'un connecteur storage les porte : ce que `create_instance` crée. Une

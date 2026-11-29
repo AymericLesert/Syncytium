@@ -357,6 +357,14 @@ rejouées, la déclaration intacte ; un acte d'administration (D921),
 **réservé au statut `sandbox`** — `beta` et `production` ne se
 rechargent pas.
 
+*En proposition depuis le 29/11/2026 (D2208)* : une instance est un
+serveur que sert un démarrage de Syncytium. Un poste informatique peut
+en porter plusieurs : une par environnement, une par version beta. La
+production est ainsi à l'abri d'une beta. Le lancement précise
+l'environnement et la version : `latest` désigne la dernière, et une
+configuration mise à jour déclenche la migration de version, si elle
+est nécessaire ; une beta se lance par sa version, toujours nommée.
+
 ### Le lien actif/passif (D724)
 
 **Le passif est dormant** — ni lecture ni service pendant la vie
@@ -797,5 +805,8 @@ Il reste à dire, au chapitre 10 :
 - la grammaire commune : l'ordre des arguments, la forme des options,
   quand une commande prend un fichier ;
 - la liste entière, tenue à un seul endroit ;
-- l'installation en une ligne (D1447), à ranger avec elles.
+- l'installation en une ligne (D1447), à ranger avec elles ;
+- le lancement d'une instance : l'environnement et la version, `latest`
+  ou une version nommée, obligatoire pour une beta (D2208, en
+  proposition).
 

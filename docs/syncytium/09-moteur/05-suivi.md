@@ -14,8 +14,8 @@ la table des clés d'origine, les versions du modèle lu, la ligne
 d'exécution, ses compteurs et ses indicateurs, les anomalies, leur
 détail, et les rapports. Tout ne se garde pas au même endroit. Les
 statistiques et les indicateurs vivent en base, dans le module
-`_migration`, dont les entités et les surfaces seront décrites au
-chapitre 10 (D2010). Le détail des anomalies, lui, vit dans des
+`_migration`, dont les entités et les surfaces sont décrites au
+[chapitre 10](../10-administration/09-migration.md) (D2010). Le détail des anomalies, lui, vit dans des
 fichiers (D2164). Les décisions citées entre parenthèses renvoient au
 [registre](../../conception.md).
 

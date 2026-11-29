@@ -147,7 +147,7 @@ contribue déjà :
 |---|---|
 | une migration de version | la migration est transactionnelle : la base reste dans l'état précédent, et l'instance en service n'a pas été touchée (D9, D1974) |
 | un passage de reprise | la bascule s'applique en entier, ou pas du tout ; avant elle, rien de l'existant n'est touché (D1041, D1044) |
-| une tâche | elle n'est pas rejouée d'elle-même : elle se relance depuis la supervision des tâches, au chapitre 10 (D57) |
+| une tâche | elle n'est pas rejouée d'elle-même : elle se relance depuis [la supervision des tâches](../10-administration/04-taches.md#relancer), au chapitre 10 (D57) |
 
 ### Le redémarrage après un arrêt brutal
 
@@ -294,6 +294,7 @@ une déclaration, non un mode. Il sert précisément quand le reste
 manque.
 
 Le quotidien des comptes, l'invitation, le mot de passe oublié, le
-verrouillage, relève de l'administration : il est au chapitre 10.
+verrouillage, relève de l'administration : il est au chapitre 10,
+[les comptes](../10-administration/03-comptes.md).
 L'entrée en régime normal est au chapitre 7 :
 [l'entrée](../07-securite/03-entree.md).

@@ -221,23 +221,19 @@ ailleurs :
 - **le mécanisme de la migration de version**, au chapitre 9 (D1974) :
   voir [la migration de version, le mécanisme](../09-moteur/03-migration.md) ;
 - **le détail du module `_migration`** et sa facette documentation, au
-  chapitre 10, l'administration et l'exploitation (D2010) ;
+  chapitre 10, l'administration et l'exploitation (D2010) : voir
+  [le module `_migration`](../10-administration/09-migration.md) ;
 - **le cadre commun des commandes de `syncytium`**, au chapitre 10
-  (D2098) ;
+  (D2098) : voir [les commandes](../10-administration/10-commandes.md) ;
 - **le contrat de compatibilité vu de l'API**, au chapitre 13 ;
 - **la carte des fichiers d'un connecteur**, au
   [chapitre 5](../05-connecteurs/README.md).
-
-Ce qui attend le chapitre 10 est dans
-[administration.md](../../administration.md), « Reçu du chapitre 8 », et
-dans [migration.md](../../migration.md), qui reste en place jusqu'au
-chapitre 10.
 
 ## Les décisions
 
 Ce chapitre repose sur les décisions de la famille « la migration », relues
 du 08/11/2026 au 19/11/2026 (D1863–D2023). Il vient de l'artefact
-préparatoire `mapping.md` (D661) ; le second, `migration.md` (D1028), reste
-en place jusqu'au chapitre 10 (D2010). Elles sont 170 décisions au
+préparatoire `mapping.md` (D661) ; le second, `migration.md` (D1028), s'est
+dissous dans les chapitres 9 et 10 (D2010). Elles sont 170 décisions au
 registre :
 D3–D6, D91, D175–D179, D406, D606, D610, D632, D646, D648–D649, D651–D652, D654–D658, D660–D665, D669, D671, D673, D811, D819–D823, D828, D847–D848, D851, D869, D871, D874, D877–D880, D882, D929–D932, D943, D965–D966, D969, D986, D990, D995–D996, D1006–D1007, D1038, D1042, D1044–D1045, D1058, D1087, D1102–D1105, D1111, D1116, D1259, D1262, D1302, D1880, D1882–D1886, D1888–D1898, D1900–D1905, D1907–D1911, D1913–D1916, D1918, D1923, D1925, D1927, D1929–D1930, D1940–D1949, D1951, D1953, D1956, D1958, D1961, D1964, D1966, D1968–D1972, D1981–D1990, D1992–D1993, D1995–D1997, D2007, D2010–D2016, D2025–D2031.

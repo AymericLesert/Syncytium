@@ -143,7 +143,7 @@ Les chapitres, dans l'ordre du plan :
 7. [Les droits et la sécurité](docs/syncytium/07-securite/README.md) — réécrit.
 8. [La migration](docs/syncytium/08-migration/README.md) — fait.
 9. [Le fonctionnement du moteur](docs/syncytium/09-moteur/README.md) — fait.
-10. L'administration et l'exploitation.
+10. [L'administration et l'exploitation](docs/syncytium/10-administration/README.md) — écrit, en relecture.
 11. La télémétrie.
 12. La documentation générée.
 13. Les API et les échanges.

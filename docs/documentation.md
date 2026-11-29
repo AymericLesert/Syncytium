@@ -6,14 +6,14 @@ pour qui, à partir de quoi, sous quelle forme, et ce que le concepteur
 peut y ajouter. C'est le quinzième artefact préparatoire de la
 documentation (Q58, le domaine 6 — D602), après
 [configuration.md](syncytium/01-configuration/README.md) (D994) et
-[migration.md](migration.md) (D1028) ; il est ouvert le 04/10/2026
+[le module `_migration`](syncytium/10-administration/09-migration.md) (D1028) ; il est ouvert le 04/10/2026
 (D1118). **Il centralise les principes ; chaque artefact garde ce que
 son élément apporte à la documentation** — l'entité et ses champs dans
 [entity.md](syncytium/02-modele/02-entite.md), les hooks et leur `describe` dans
 [hooks.md](syncytium/01-configuration/04-version.md#39-hooks--le-mécanisme-des-hooks), les connecteurs dans
 [connectors.md](syncytium/05-connecteurs/README.md), les dépendances dans
 [security.md](syncytium/07-securite/README.md), les rapports de la reprise dans
-[migration.md](migration.md). Les décisions citées renvoient à la
+[le module `_migration`](syncytium/10-administration/09-migration.md). Les décisions citées renvoient à la
 [conception](conception.md). Les sections marquées *en proposition*
 sont miennes, jusqu'à leur arbitrage.
 
@@ -128,7 +128,7 @@ Les sept couvrent ce que les décisions ont décrit. Quatre compléments :
 | La documentation | Pour qui (§3) | Ce que ce document en dit déjà |
 |---|---|---|
 | **1. Fonctionnelle** — d'abord | l'utilisateur, le décideur | §6 la fonctionnelle (D1121 — les descriptions, les enchaînements, les opérations) ; §7 les masques ; §16 les enchaînements ; §19 le parcours guidé ; §22 les scénarios par personas ; §24 les modes opératoires ; §25 l'assistance — les questions et les réponses ; §14 l'export et l'import (le gabarit, la procédure) ; §15 le dictionnaire (par libellés) ; §5 la vue d'ensemble du modèle ; §9 les notes de version |
-| **2. Technique — l'information (BI, IA)** | le concepteur, l'assistant IA, le décideur | §4 « Le dictionnaire de la donnée » — la donnée et la configuration du projet (D1241, D1243) ; §5 le modèle de données ; §15 le dictionnaire (par noms) ; §8 les données ; §9 les écarts calculés ; §2 le carburant ; la reprise ([migration.md](migration.md)) ; le chat (D957) |
+| **2. Technique — l'information (BI, IA)** | le concepteur, l'assistant IA, le décideur | §4 « Le dictionnaire de la donnée » — la donnée et la configuration du projet (D1241, D1243) ; §5 le modèle de données ; §15 le dictionnaire (par noms) ; §8 les données ; §9 les écarts calculés ; §2 le carburant ; la reprise ([le module `_migration`](syncytium/10-administration/09-migration.md)) ; le chat (D957) |
 | **3. Développeur** | le technicien, le concepteur de l'application | §10 l'API (le chapitre 12 du premier §4, D1242) ; les hooks — l'inventaire et comment en écrire un (D1244) ; §14 les formats d'échange |
 | **4. Le D.A.T. — l'architecture technique** : les inter-connexions et le paramétrage externe indispensable (D1134) | l'administrateur, le concepteur | §4 chapitre 1 — les environnements et les connecteurs ; §4 chapitre 11 — les dépendances ; les secrets et les variables (D944/D321) |
 | **5. Réglementation** | l'usager, le DPO, l'administrateur | §18 la conformité — le registre (D698), la matrice des droits, la sécurité de l'instance |
@@ -409,7 +409,7 @@ décisions, D1170–D1238.)*
      D1265) — le contenu avec les étapes 3 et 5 ;
   8. la reprise des données : **acquis le 15/10/2026 (D1302)** — le
      chapitre 4.1 en six sections, le contenu dans
-     [migration.md](migration.md) ;
+     [le module `_migration`](syncytium/10-administration/09-migration.md) ;
   9. le contrat du hook de type : **acquis le 15/10/2026 (D1301)** —
      les cinq livraisons (la forme en clair, la déclinaison, les
      indicateurs, l'exemple, le marquage), dans [hooks.md](syncytium/01-configuration/04-version.md#39-hooks--le-mécanisme-des-hooks) et
@@ -427,10 +427,10 @@ décisions, D1170–D1238.)*
   (la facette du type, la déclinaison), [connectors.md](syncytium/05-connecteurs/README.md)
   (le storage refondé, `describe(model)`, les index, les partitions),
   [telemetry.md](telemetry.md) (les indicateurs),
-  [migration.md](migration.md) (le chapitre 4.1), [hooks.md](syncytium/01-configuration/04-version.md#39-hooks--le-mécanisme-des-hooks)
+  [le module `_migration`](syncytium/10-administration/09-migration.md) (le chapitre 4.1), [hooks.md](syncytium/01-configuration/04-version.md#39-hooks--le-mécanisme-des-hooks)
   (le contrat du hook de type), [configuration.md](syncytium/01-configuration/README.md)
   (les groupes, les réglages), [rights.md](syncytium/07-securite/README.md),
-  [administration.md](administration.md), [les composants](syncytium/04-composants/README.md),
+  [l'administration et l'exploitation](syncytium/10-administration/README.md), [les composants](syncytium/04-composants/README.md),
   [la migration](syncytium/08-migration/README.md), le glossaire ; la colonne 2 de la matrice
   (D1303) ; les groupes de champs dans la configuration du cas 5.
   **Ouvert au-delà du rang** : les colonnes du socle (D1305).
@@ -580,7 +580,7 @@ décisions, D1170–D1238.)*
   [usecases/05_entrepot.md](../usecases/05_entrepot.md)).
 - **Livrables** : une section « Le D.A.T. » (§28, les quatre chapitres
   acquis) ; [connectors.md](syncytium/05-connecteurs/README.md), [security.md](syncytium/07-securite/README.md),
-  [administration.md](administration.md), [hooks.md](syncytium/01-configuration/04-version.md#39-hooks--le-mécanisme-des-hooks),
+  [l'administration et l'exploitation](syncytium/10-administration/README.md), [hooks.md](syncytium/01-configuration/04-version.md#39-hooks--le-mécanisme-des-hooks),
   [configuration.md](syncytium/01-configuration/README.md) ; la colonne 4 de la matrice dans
   les onze artefacts et la matrice d'ensemble (D1435).
 - **Dépendances** : les choix techniques (D1025).
@@ -592,7 +592,7 @@ décisions, D1170–D1238.)*
   dépanner (D1134).
 - **Sections** : §17, §23 (ses opérations).
 - **Étapes** :
-  1. ce que la configuration et [administration.md](administration.md)
+  1. ce que la configuration et [l'administration et l'exploitation](syncytium/10-administration/README.md)
      génèrent (les environnements, les connecteurs, le journal, le
      nettoyage, les opérations périodiques, les commandes) et ce qui
      s'écrit : **acquis le 25/10/2026 (D1447–D1448, D1450)** — les trois
@@ -622,7 +622,7 @@ décisions, D1170–D1238.)*
   `security_advisories:` et le texte d'exploitation non écrits — « Il
   n'est pas nécessaire de les compléter ».
 - **Livrables** : §17 validé (les quatre chapitres acquis) ;
-  [administration.md](administration.md), [hooks.md](syncytium/01-configuration/04-version.md#39-hooks--le-mécanisme-des-hooks) ; la
+  [l'administration et l'exploitation](syncytium/10-administration/README.md), [hooks.md](syncytium/01-configuration/04-version.md#39-hooks--le-mécanisme-des-hooks) ; la
   colonne 9 de la matrice dans les onze artefacts et la matrice
   d'ensemble (validée le 25/10/2026, D1477).
 - **Dépendances** : les choix techniques (D1025), le D.A.T.
@@ -1289,7 +1289,7 @@ l'exploitation et de l'API ont rejoint §17 et §10 (D1242).
 | **2. La structure, avec ses évolutions** *(acquise, D1251–D1258)* | **2.1 La version** | le projet (le nom, la description, la version du format), le numéro, le statut (D338/D340), les langues, les notes de version — ni les environnements ni les storages, qui sont au guide d'exploitation (D1251) | `syncytium.yml`, `version.yml` |
 | | **2.2 Le modèle** | les trois vues de §5 — l'ensemble, le module, l'entité — par les noms (D1218) ; puis une section par module, une sous-section par entité : la description, les identités nommées (D1170–D1171), le visage (`label:`), l'historisation — et comment lire les instantanés (D168–D173) —, le `rgpd:` ; **la table des champs, par groupe** (D1273 — une section par groupe, l'implicite en tête ; l'identité `identity:` nommée « identity » par défaut, D1304) — le nom, le type en clair et ses facettes *tel qu'appliqué*, les réglages fondus (D1253), le libellé en complément dans la langue du document, l'aide, l'obligation, le défaut, le niveau de confidentialité (D1247), **les exceptions d'écriture** (D1311 — vide quand le champ suit son entité, les groupes quand son `allow:` s'en écarte) ; une liste de valeurs composées en sous-table, nommée `entité.champ` (D1271, D1274) ; **les règles de l'entité** (D1254) — les validations (la règle, sa description, son message en gabarit), les calculés et leurs formules, les états avec leur graphe et leurs transitions, les automatismes ; **les évolutions de l'entité et de chaque champ** (D1257–D1258, §9) — « depuis la version x » dans la table ; **une section par champ** (D1283) après la table : la description détaillée, l'historique (ajouté, renommé — `from:` —, retypé, déprécié avec son remplacement, supprimé, avec la version et son statut) **et les évolutions à venir** (D1285 — ce que la beta changera), les opérations qui l'écrivent et les règles qui le lisent, la télémétrie (D1216) ; toutes les entités, tous les champs (D1246–D1247) | calculé, les entités, la facette des types |
 | **3. Le stockage** *(acquis, D1255, D1260–D1261, D1292–D1300)* | | **les données telles qu'elles sont stockées** (D1260) — « le connecteur storage matérialise le stockage des types dans la base de données » ; pour tout outil de BI qui se connecte aux données sans passer par Syncytium, par le nom stable de l'instance quand le connecteur le publie (D2139) : par entité sa table, par champ sa colonne, son type physique et sa conversion, les clés, **les index dérivés des critères de recherche et de sélection du modèle, chacun avec son origine** (D1292), **les partitions** (D1293, D1300 — `partition:` à l'entité), les tables de liaison et de l'historique, les tables de Syncytium signalées ; la correspondance du nom logique au stockage (D630, D1255) — le `describe(model)` rend ce que les règles de transcription produisent pour le modèle en paramètre, une fonction pure de la configuration (D645, D1299), `get_instance()` lisant la base en place ; *ma lecture, à confirmer* : par famille de storage présente dans la configuration, sans nommer les environnements ; servi par une instance, celui de son storage | la facette stockage des types (D683), le storage |
-| **4. L'origine** *(acquise, D1262, D1302)* | **4.1 Reprise des données** | le nom de la configuration (D1256, D1259) ; **six sections** (D1302) — le déclaré : la migration déclarée, les sources (les colonnes lues et écartées), les règles (les champs mappés, les destinataires), le graphe source → cible dans les deux sens (l'index 5.1 lu depuis l'autre bout) ; l'observé, à l'instance : le modèle lu et ses versions, les passages (la couverture, les clés d'origine par statut, le refusé et ses motifs) ; le guide d'exploitation dit comment lancer et lire les rapports ; une section par migration ([migration.md](migration.md)) | la reprise |
+| **4. L'origine** *(acquise, D1262, D1302)* | **4.1 Reprise des données** | le nom de la configuration (D1256, D1259) ; **six sections** (D1302) — le déclaré : la migration déclarée, les sources (les colonnes lues et écartées), les règles (les champs mappés, les destinataires), le graphe source → cible dans les deux sens (l'index 5.1 lu depuis l'autre bout) ; l'observé, à l'instance : le modèle lu et ses versions, les passages (la couverture, les clés d'origine par statut, le refusé et ses motifs) ; le guide d'exploitation dit comment lancer et lire les rapports ; une section par migration ([le module `_migration`](syncytium/10-administration/09-migration.md)) | la reprise |
 | | **4.2 Les imports** | ce qui entre par fichier : pour chaque entité importable, le gabarit de §14 (D1211) par les noms — les colonnes, la clé de rapprochement ; le fichier se télécharge depuis l'écran d'import ; quand les modules sont fermés et que la reprise seule écrit, le chapitre le dit et renvoie à la description de la reprise (D1312) | calculé |
 | | **4.3 Les opérations** | ce qui crée ou modifie une donnée hors saisie : les opérations par entité cible, leur contrat (ce qu'elles lisent, ce qu'elles écrivent), leurs effets, les valeurs par défaut posées à la création ; chaque champ écrit par une opération le dit dans sa ligne de la partie 2 | les entités, les md des opérations |
 | **5. L'usage** *(acquise, D1263–D1265)* | **5.1 Où sert chaque champ** | l'index par entité et par champ, sur le graphe de D1198 : les formules, les validations, les opérations, les règles de reprise, les rapports, les écrans qui lisent un champ ; qui référence une entité ; l'analyse d'impact ; la vue transversale des règles, par le graphe (D1254). **Sa lisibilité, par le pli** (D1263, D1313 — mesuré sur l'article de l'entrepôt : une, onze, quarante-sept lignes) : la synthèse en une ligne par entité ; le détail replié aux champs qui pèsent — lus par une formule, une validation, une règle de reprise ou un rapport —, les usages triviaux omis ; l'exhaustif sur demande — la zone du champ (D1216) dans la documentation servie, l'annexe dans l'édition | calculé |
@@ -2313,8 +2313,8 @@ et des implémentations se généraliseront.
    [entity.md](syncytium/02-modele/02-entite.md), [05-types.md](syncytium/02-modele/05-types.md) (type par type),
    [les composants](syncytium/04-composants/README.md) (fiche par fiche), [hooks.md](syncytium/01-configuration/04-version.md#39-hooks--le-mécanisme-des-hooks),
    [connectors.md](syncytium/05-connecteurs/README.md), [mapping.md](syncytium/08-migration/README.md),
-   [rights.md](syncytium/07-securite/README.md), [administration.md](administration.md),
-   [migration.md](migration.md) — ; documentation.md garde les principes
+   [rights.md](syncytium/07-securite/README.md), [l'administration et l'exploitation](syncytium/10-administration/README.md),
+   [le module `_migration`](syncytium/10-administration/09-migration.md) — ; documentation.md garde les principes
    et la matrice d'ensemble.
 3. **Syncytium assemble.** Chaque type de document a son plan (§4, §6,
    les pièces §14–§25, les sections à naître) : l'ordre dans lequel les
@@ -2635,7 +2635,7 @@ ma lecture).
 configuration, la supervision et les opérations de maintenance » —
 distincte du D.A.T., qui décrit les inter-connexions et le paramétrage
 externe. La documentation de l'administrateur — l'écho de
-[administration.md](administration.md) pour une instance : les
+[l'administration et l'exploitation](syncytium/10-administration/README.md) pour une instance : les
 environnements et leur nature (production, staging, passif — D339), le
 storage et les connecteurs de chacun, par leur `describe()` et leurs
 paramètres **sans les valeurs confidentielles** (D944) ; le journal, ses
@@ -3575,7 +3575,7 @@ qu'avec l'instance — au dépôt, elle se montre vide, avec son cadre.
 - **Les contrôles.** La complétude de la documentation (§20) — la part
   du concepteur, non de l'administrateur (D1480) ; la
   couverture et les compteurs de la reprise
-  ([migration.md](migration.md)) ; les validations qui échouent le plus
+  ([le module `_migration`](syncytium/10-administration/09-migration.md)) ; les validations qui échouent le plus
   ; les versions servies, leur épinglage (D98/D99) et l'appel d'une
   version dépréciée (D742) ; les refus de droits journalisés (D43).
 - **Les optimisations.** Ce que les mesures suggèrent, en conseils —

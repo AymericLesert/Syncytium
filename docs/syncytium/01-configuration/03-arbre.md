@@ -436,7 +436,7 @@ Voici, clé par clé, ce que le fichier d'un environnement peut porter :
   `differential` (D1534) ou `synchronous`, et `every:`, le rythme ;
   `synchronous` sans `every:` est le flux continu. Actif et passif sont
   aux mêmes versions et configurations (D744). Le détail dans
-  [administration.md](../../administration.md).
+  [l'instance passive](../10-administration/06-environnements.md#linstance-passive).
 - **`dataset:`** : dans la sandbox de démonstration, le jeu de données
   (D1503–D1505). Cette sandbox a tous ses connecteurs mockés et son
   storage remplacé par un sqlite (D1503) ou par un storage de classe

@@ -62,7 +62,8 @@ L'API déclenche et suit, le 202 et sa ressource de suivi (D24).
 ### Le guide d'exploitation
 
 Une opération périodique figure au calendrier des opérations (D943).
-Les tâches et leur supervision sont au chapitre 10.
+Les tâches et leur supervision sont au chapitre 10 :
+[la supervision des tâches](../10-administration/04-taches.md).
 
 ### La maintenance, les risques et les améliorations
 

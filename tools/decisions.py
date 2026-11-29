@@ -48,8 +48,8 @@ FAMILLES = {
     "hooks": ("les hooks", ["hooks.md"]),
     "connecteurs": ("les connecteurs", ["connectors.md"]),
     "operations": ("les opérations", []),  # le chapitre 6 (D1675) — hooks.md, §3, jusqu'à la distribution
-    "reprise": ("la migration", ["mapping.md", "migration.md"]),  # le chapitre 8 (D2024)
-    "administration": ("l'administration et l'exploitation", ["administration.md"]),
+    "reprise": ("la migration", ["mapping.md", "migration.md"]),  # le chapitre 8 (D2024) — dissous, les noms gardés
+    "administration": ("l'administration et l'exploitation", ["administration.md"]),  # le chapitre 10 — dissous, le nom gardé
     "moteur": ("le fonctionnement du moteur", []),  # le chapitre 9 (D1784–D1785) — la famille constituée par D2129
     "telemetrie": ("la télémétrie", ["telemetry.md"]),
     "configuration": ("la configuration et son écriture", ["configuration.md"]),
@@ -370,6 +370,8 @@ RELECTURE.update({_n: "cas" for _n in [884, 947, 952, 977, 978, 979, 982, 1018]}
 RELECTURE.update({462: "surfaces", 698: "securite"})
 RELECTURE.update({_n: "connecteurs" for _n in [622, 681, 684, 688]})
 RELECTURE.update({_n: "documentation" for _n in [1156, 1191, 1192]})
+# L'écriture du chapitre 10 : D2208, l'instance, proposée par l'auteur pendant l'écriture, est de la famille.
+RELECTURE.update({2208: "administration"})
 
 
 

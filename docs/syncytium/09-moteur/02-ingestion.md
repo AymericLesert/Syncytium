@@ -483,4 +483,4 @@ l'origine. Les données d'une beta se réinitialisent donc à la demande
 
 La vie de l'instance d'une sandbox, sa conservation, sa suppression et
 ses commandes, relève de l'exploitation : elle est au chapitre 10
-(D912).
+(D912), [la sandbox et ses instances](../10-administration/06-environnements.md#la-sandbox-et-ses-instances).

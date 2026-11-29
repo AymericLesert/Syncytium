@@ -565,7 +565,8 @@ Ce transfert est un cas d'une aptitude plus générale : Syncytium sait
 convertir ou transférer des données d'un connecteur à un autre, d'un
 coup ou par différences (D606). Une reprise s'en sert, quand son
 `from:` nomme la base d'origine (D610) ; la réplication vers une
-instance passive aussi, ce que dira le chapitre 10 (D112–D114).
+instance passive aussi (D112–D114) : voir
+[l'instance passive](../10-administration/06-environnements.md#linstance-passive).
 
 ### Le contrat qui le rend possible
 

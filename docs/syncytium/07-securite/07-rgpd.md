@@ -189,7 +189,7 @@ Sans anonymisation déclarée, Syncytium ne fait rien, et le registre dit
 « rétention non précisée » (D1813). Le registre lit la rétention dans
 la règle ; quand une donnée est touchée par plusieurs traitements, sa
 rétention est la plus longue période parmi eux (D1328). Deux choses sont
-de l'exploitation, au chapitre 10 (D1810, D1811) : la rétention des
+de l'exploitation, au [chapitre 10](../10-administration/08-journaux.md) (D1810, D1811) : la rétention des
 journaux et des fichiers, `cleanup.yml`, qui supprime entier le détail
 d'une migration à son échéance (D1073), les traces de journal à
 rétention paramétrable (D41) ; et la profondeur de l'historique (D411).

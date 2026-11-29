@@ -1,0 +1,36 @@
+# Le logigramme du compte local
+# De la création du compte par l'administrateur à sa connexion : l'invitation à durée limitée, le secret que
+# l'utilisateur définit lui-même, les échecs comptés jusqu'au verrouillage.
+title: Le quotidien d'un compte local, de l'invitation au verrouillage
+steps:
+  - start: Début
+  - action: L'administrateur crée le compte
+    note: sans mot de passe
+  - action: Un lien d'invitation est envoyé
+    id: invitation
+  - decision: Lien suivi à temps ?
+    no: {to: expire}
+  - action: L'utilisateur définit son secret
+  - action: Il se connecte
+    id: connexion
+  - decision: Mot de passe juste ?
+    no: {to: echec}
+  - action: Il entre
+  - end: Fin
+sides:
+  expire:
+    from: 3
+    col: 2
+    steps:
+      - action: Le compte n'entre pas
+        id: expire
+        note: un nouveau lien
+    to: invitation
+  echec:
+    from: 6
+    col: 2
+    steps:
+      - action: L'échec est compté
+        id: echec
+        note: au seuil, verrouillé
+    to: connexion

@@ -604,4 +604,4 @@ les passages, les clés d'origine, le modèle lu, le compte des
 anomalies, sont le module `_migration` du socle, que l'application
 n'expose pas (D1028) ; le détail des anomalies vit dans les fichiers du
 dossier interne (D2164) :
-[migration.md](../../migration.md).
+[le module `_migration`](../10-administration/09-migration.md).

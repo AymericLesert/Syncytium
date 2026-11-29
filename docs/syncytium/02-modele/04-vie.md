@@ -133,7 +133,7 @@ Quatre règles en découlent :
 - **la réactivation est l'acte exceptionnel de l'administrateur** (D140,
   D903), sous contrôle de collision des clés avec les actifs ; elle ne se
   déclare pas et n'est offerte ni à l'utilisateur ni au manager : c'est
-  un geste du module d'administration ([administration.md](../../administration.md)) ;
+  un geste du module d'administration ([les actes réservés au module](../10-administration/02-module.md#les-actes-réservés-au-module)) ;
 - **les colonnes qui portent l'inactivation** sont celles du socle, à
   étudier à l'implémentation (D1305) ; la règle, elle, ne dépend pas du
   stockage.

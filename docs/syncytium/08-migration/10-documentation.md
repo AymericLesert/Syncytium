@@ -78,7 +78,7 @@ Le chapitre 4.1, « Reprise des données », décrit la migration déclarée
 
 La clé de partition de la couverture dit comment la source se lit (D879,
 D1050). Elle se distingue de la partition de stockage (D1293). Le détail
-est dans [migration.md](../../migration.md).
+est dans [la partition et la dernière valeur parcourue](../09-moteur/04-passage.md#la-partition-et-la-dernière-valeur-parcourue).
 
 ### La réglementation
 
@@ -128,7 +128,7 @@ Rien n'est écrit par le concepteur :
 
 - **les risques de la famille « la reprise »** (D1490) : les anomalies
   et les rejets des passages, leur tendance, la couverture. Voir
-  [migration.md](../../migration.md) ;
+  [la facette du module `_migration`](../10-administration/11-documentation.md#la-facette-du-module-_migration) ;
 - **une anomalie qui dit une règle absente, ou une source qui a
   changé**, est une lecture métier : elle est servie à partir de
   `manager` (D1493).
@@ -162,4 +162,6 @@ aussi sa part :
 | les autres documentations | rien |
 
 Le module `_migration` et sa facette se décrivent au chapitre 10, avec
-l'administration et l'exploitation (D2010).
+l'administration et l'exploitation (D2010) : voir
+[le module `_migration`](../10-administration/09-migration.md) et
+[sa facette](../10-administration/11-documentation.md#la-facette-du-module-_migration).

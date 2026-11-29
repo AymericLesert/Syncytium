@@ -11,7 +11,7 @@ qui a été lu, écrit et refusé, et par qui. Ce fichier dit les quatre
 enregistrements, l'audit des lectures, la trace des écritures, les actes
 privilégiés, les refus et les événements de sécurité. La forme du journal,
 ses niveaux, son throttling et sa rétention sont à l'exploitation, le
-chapitre 10 ; ce que l'on déduit de ces enregistrements, les risques d'un
+[chapitre 10](../10-administration/08-journaux.md) ; ce que l'on déduit de ces enregistrements, les risques d'un
 usage inapproprié, est à la télémétrie, le chapitre 11 (D1816). Les
 décisions citées entre parenthèses renvoient au
 [registre](../../conception.md).
@@ -147,7 +147,7 @@ jamais un secret : ni un mot de passe même erroné, ni une valeur
 ligne par requête, reste au proxy (D925). Le journal comme fichier, par
 environnement, ses niveaux, sa rétention, et le throttling qui agrège
 les occurrences répétées d'un même événement contre la saturation
-(D343, D737, D800, D926), sont au chapitre 10 ; la pente des refus, les
+(D343, D737, D800, D926), sont au [chapitre 10](../10-administration/08-journaux.md) ; la pente des refus, les
 pics et le modèle de risque, au chapitre 11 (D43). La documentation
 réglementaire porte, par module soumis, un chapitre de la journalisation
 des accès, l'audité, le journalisé, qui consulte, la rétention (D1336).

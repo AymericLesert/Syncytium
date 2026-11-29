@@ -40,7 +40,7 @@ GUID Entra en priorité, parce qu'il ne change pas ; le courriel en repli,
 qui peut changer ; le login en local (D82). Changer d'adresse ou
 fusionner un doublon sont des opérations d'administration (D721, D722),
 au chapitre 10, comme l'entité système `user` qui porte les comptes
-(D719).
+(D719) : voir [les comptes](../10-administration/03-comptes.md).
 
 ## L'authentification
 
@@ -133,7 +133,8 @@ D745), est au chapitre 9, le moteur : voir
 [le démarrage de l'instance et le secours](../09-moteur/06-demarrage.md).
 Le quotidien du compte local,
 l'invitation, le mot de passe oublié, le renouvellement, le verrouillage
-(D720, D721, D722, D723), est au chapitre 10, l'administration.
+(D720, D721, D722, D723), est au chapitre 10, l'administration :
+[le quotidien d'un compte local](../10-administration/03-comptes.md#le-quotidien-dun-compte-local).
 
 ## La session
 

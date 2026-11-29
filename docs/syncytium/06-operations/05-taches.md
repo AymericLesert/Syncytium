@@ -3,7 +3,8 @@
 Une opération se déclare une fois, et s'exécute mille fois : chacune de
 ses exécutions est une tâche. Ce fichier dit ce qu'est une tâche, la
 file qui la porte, son mode, son exécution et ses essais, puis ses
-droits et sa relance ; la supervision relève du chapitre 10.
+droits et sa relance ; la supervision relève du chapitre 10,
+[la supervision des tâches](../10-administration/04-taches.md).
 
 ## Le sommaire
 
@@ -100,4 +101,5 @@ La file et ses contrôles globaux, tout annuler, tout mettre en pause,
 tout relancer (D61) ; la supervision des tâches, annuler, reporter,
 reprioriser, le journal des exécutions (D56) ; l'audit de chaque action
 de supervision, avec son motif (D62) : tout cela est au chapitre 10,
-l'administration (D1689, D1758).
+l'administration (D1689, D1758) :
+[la supervision des tâches](../10-administration/04-taches.md).

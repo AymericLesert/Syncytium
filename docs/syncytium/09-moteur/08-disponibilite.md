@@ -277,4 +277,5 @@ D2146). Voir
 
 La continuité d'une instance à l'autre, la sauvegarde, la restauration
 et l'instance passive, relève de l'exploitation : elle est au
-chapitre 10.
+chapitre 10, [les environnements](../10-administration/06-environnements.md) et
+[la sauvegarde](../10-administration/07-sauvegarde.md).

@@ -291,7 +291,8 @@ Le fichier `monapp.yml` porte :
 - le dossier racine.
 
 Le cadre commun des commandes de `syncytium` se définit au chapitre 10,
-l'administration et l'exploitation (D2098).
+l'administration et l'exploitation (D2098) : voir
+[les commandes de `syncytium`](../10-administration/10-commandes.md).
 
 ### Le fichier de la commande
 

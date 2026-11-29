@@ -14,7 +14,7 @@ viennent enfin ce que la sécurité enregistre, les invariants, et ce que tout
 cela livre à la documentation. Le démarrage d'une
 version, les secrets et le chiffrement sont au
 [chapitre 9, le moteur](../09-moteur/README.md) ; les
-journaux et la rétention à l'exploitation, le chapitre 10 ; la détection à la
+journaux et la rétention à l'exploitation, le [chapitre 10](../10-administration/README.md) ; la détection à la
 télémétrie, le chapitre 11 (D1786). Les décisions citées entre parenthèses renvoient au
 [registre](../../conception.md).
 

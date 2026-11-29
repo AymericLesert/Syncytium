@@ -108,7 +108,8 @@ syncytium decrypt DB_PASSWORD
 ```
 
 `decrypt` n'est utile qu'à celui qui a déjà la machine. Le cadre commun
-des commandes de `syncytium` sera posé au chapitre 10.
+des commandes de `syncytium` est au chapitre 10 :
+[les commandes](../10-administration/10-commandes.md).
 
 ### Le clair refusé au démarrage
 

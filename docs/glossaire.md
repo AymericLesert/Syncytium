@@ -19,6 +19,12 @@ autre opération. Une opération se déclare comme une suite d'actions.
 le passage d'étape d'un wizard. L'utilisateur acte, Syncytium exécute.
 *(D432, D444, D456)*
 
+**Administration** — Les actes qui règlent une application en service
+sans toucher à sa description : les comptes, les affectations, les
+réglages, la supervision. Ils vivent en base, se font dans le module
+d'administration, au degré `administrator`, et laissent tous une trace.
+*(D341, D699, D710)*
+
 **Agrégat** — Un enregistrement « racine » et tout ce qu'il possède,
 pris comme un tout indivisible. Une commande et ses lignes s'enregistrent,
 s'historisent et disparaissent ensemble. À ne pas confondre avec la fonction
@@ -204,11 +210,23 @@ composition, une association. Elle porte ses méthodes : `sum`, `count()`,
 `first`, `group`, `sort`… *Ex. : `lignes.sum(montant)`.* *(D580, D887,
 D1015–D1017)*
 
+**Commande** (`syncytium …`) — Un geste de l'exploitation lancé hors de
+l'application, sur la machine de l'instance : l'installation, le
+chiffrement d'un secret, la rotation des clés, la copie d'un
+environnement, les instances d'une sandbox, l'édition d'une
+documentation, la rétro-conception. *(D708, D730, D1080, D1360, D2098)*
+
 **Compétence** (*skill*) — Un savoir-faire écrit pour un assistant
 d'IA, tenu dans le projet Syncytium : il lui dit comment mener un
 geste, et quoi vérifier. Deux sont annoncées : garantir que toute
 classe de storage respecte le contrat ; repérer une valeur laissée en
 clair et la faire chiffrer, avant le dépôt. *(D2136, D2154, D2155)*
+
+**Compte** — L'identité sous laquelle une personne ou un programme
+entre dans l'application. L'entité système `user` le porte, avec ses
+groupes et ses modules ; son identifiant interne est stable, quel que
+soit son login ou son adresse. Quatre types : technique, utilisateur
+interne, client provisionné, client auto-créé. *(D77, D82, D719)*
 
 **Compte de secours** — Le compte administrateur qui ouvre
 l'application quand aucune autre entrée n'est possible. Il n'y en a
@@ -400,6 +418,12 @@ l'ont touchée. Au plancher `manager`, à la demande de l'usager ; le
 résultat, une édition à cartouche, journalisée ; la famille `rgpd` des
 opérations réglementaires, où `anonymize` entre comme `rgpd.anonymize`.
 *(D1149, D1331–D1333)*
+
+**Exploitation** — Ce qui tient l'instance en état de servir : ses
+environnements, ses sauvegardes, ses journaux, son nettoyage, ses
+commandes. Elle se fait autour de l'application, dans les fichiers des
+environnements et par les commandes de `syncytium`. *(D342, D727,
+D2098)*
 
 **Exécution à blanc** (Dry-run) — La répétition générale afin de valider la conformité d'une nouvelle version du modèle. Cela ouvre droit à un rapport sur les non-repects ou les impossibilités liés à la migration. Le but est de garantir la stabilité du système et sa continuité de service. *(D120)* Pour une reprise, c'est un passage arrêté après la comparaison : les différences se montrent sans être reportées. *(D649, D1044)*
 
@@ -828,6 +852,11 @@ version désigne la sienne par un pointeur ; une migration de version en
 prépare une nouvelle, à côté de l'instance en service. À distinguer de
 l'instance, l'installation d'un client. *(D680, D2138, D2145)*
 
+**Instance passive** — L'instance qui double la production et prend le
+relais si elle tombe. Dormante, elle ne sert rien en temps normal ; la
+réplication l'alimente, aux mêmes versions et configurations que
+l'active ; la bascule est manuelle. *(D114, D724, D744)*
+
 **Instantané** — La photographie complète d'un agrégat à une date,
 rangée dans l'historique. On la consulte, on ne la modifie pas.
 *(D169)*
@@ -837,6 +866,13 @@ de la configuration à la place d'une valeur : une variable de
 l'environnement, un chemin de la structure ; un profil de
 confidentialité se cite par son nom, sans interpolation (D1798).
 *Ex. : `host: ${ENTREPOT_HOST}`.* *(D321, D802)*
+
+**Journal** (`logging:`, `logging.yml`) — Le fichier où le moteur
+écrit ce qui se passe dans l'instance, à l'un de six niveaux :
+`verbose`, `debug`, `info`, `warning`, `error`, `exception`. Un par
+environnement, dans la langue technique ; il porte les événements de
+sécurité, jamais un secret, et se lit hors de l'application. Le journal
+d'accès reste au reverse proxy. *(D343, D737, D800, D925, D926)*
 
 **Langage d'expression** — La langue unique des formules : calculs,
 validations, filtres, gabarits.
@@ -1039,6 +1075,13 @@ documentation en mode public, rien, ou la page de présentation seule.
 entités, son menu, sa page d'accueil — la donnée et l'expérience
 ensemble. Un module décrit une partie fonctionnelle d'une application (aussi appelée module fonctionnel) comme pour un ERP : la gestion ADV, le référentiel des produits, la gestion et la planification de la production, ...
 *(D347/D416)*
+
+**Module d'administration** (`_administration`) — Le module interne
+par lequel l'administrateur règle l'application en service : les
+réglages, les comptes, les sessions, l'audit, les tâches, les
+migrations, la santé, la sauvegarde. Syncytium construit et maintient
+son menu ; il exige le degré `administrator`, l'affectation ne suffit
+pas. *(D710, D711, D751, D1789)*
 
 **Module interne** (`_syncytium`, `_migration`, `_administration`,
 `_assistance`, `_chat`) — Un
@@ -1426,8 +1469,10 @@ après une bascule, fait pointer Syncytium vers l'instance de la version
 antérieure et vers la version ingérée correspondante : son coût est
 infime, mais les données traitées depuis la bascule sont perdues.
 L'administrateur déplace ensuite le dossier de la version quittée vers
-`forbidden/` : sans ce geste, le moteur y retournerait.
-*(D171, D678, D2136, D2194)*
+`forbidden/` : sans ce geste, le moteur y retournerait. La restauration
+d'une **instance**, depuis une sauvegarde, est une commande, hors de
+l'application : l'application restaurée a sa propre vie.
+*(D171, D678, D728, D751, D2136, D2194)*
 
 **Résumé** (`summary:`) — L'enregistrement en bref, petit par principe :
 il se déploie depuis une référence. Il n'existe que déclaré.
@@ -1451,9 +1496,21 @@ seul numéro ; sans origine, Syncytium crée le modèle. La copie est migrée, s
 les données dans la forme de la beta. Il n'y a pas de statut ni de
 dossier `sandbox`. *(D907, D2164–D2168, D2171)*
 
+**Santé** — Le tableau de bord de l'état de l'instance, accueil de
+l'administrateur, tenu en temps réel et servi aussi par l'API : la
+disponibilité et la charge d'abord, puis les connecteurs et le passif,
+les passages de la nuit, les erreurs, les CVE à traiter, les
+sauvegardes, les tickets. *(D731, D732, D1452, D1453)*
+
 **Satellite** — Une feuille qui en sert une autre : la calculatrice d'un
 nombre, la jauge, le curseur. Elle se choisit par `component:`.
 *(D272, D461)*
+
+**Sauvegarde** (`backup:`) — La copie datée d'une instance entière, sa
+base, ses fichiers et sa configuration, vers une destination où elle
+est gardée un temps. Elle se restaure hors de l'application, par une
+commande ; l'application restaurée a sa propre vie. *(D727–D729,
+D751)*
 
 **Secret** (`*`) — Une valeur confidentielle dont l'application a
 besoin : un mot de passe de connecteur, une clé d'API, la clé d'un type
@@ -1524,6 +1581,12 @@ ou plusieurs styles »), parmi lesquelles le concepteur et les
 utilisateurs choisissent. Le socle impose l'affichage de ses
 composants graphiques ; le style ne le change pas, et n'est pas un
 hook. Les styles se déclinent pour un thème. *(D752, D1672)*
+
+**Supervision des tâches** — L'écran du module d'administration où
+l'administrateur suit la file des tâches et agit sur elle : annuler,
+reporter, reprioriser, relancer ; tout annuler, tout mettre en pause,
+tout relancer ; invalider un résultat gardé. Chaque action y porte un
+motif. *(D56, D57, D60–D62)*
 
 **Surface** — Un écran généré et nommé, que le menu adresse : la liste,
 le formulaire, le résumé, le widget, le wizard, le tableau de bord, le

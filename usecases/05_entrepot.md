@@ -35,7 +35,7 @@ le modèle, la source, le mapping, la déclinaison du module `_migration`.
 Le cadrage, les données réelles et les frottements gardent leur date :
 les trois taux, les rejets et l'empreinte qu'ils citent ont été refaits
 par les bases du module (D1030–D1080) — le module se lit dans
-[../docs/migration.md](../docs/migration.md), sa déclinaison dans « Le
+[le module `_migration`](../docs/syncytium/10-administration/09-migration.md), sa déclinaison dans « Le
 morceau 5 » ci-dessous. Restent la relecture complète par l'auteur
 (D1021), le jeu de données construit (D869 — non abordé, D1524) et la PR. À la validation
 du modèle, la 1.0.0.0 est promue de `beta/` à `production/` — fait le
@@ -1550,7 +1550,7 @@ d'autre : les entités gardent les surfaces que le socle propose sans
 déclaration (D437–D438).
 
 **Le morceau 5 — la déclinaison du module `_migration` sur PMI**
-(D1020 ; réécrit le 28/09/2026 sur [../docs/migration.md](../docs/migration.md)
+(D1020 ; réécrit le 28/09/2026 sur [le module `_migration`](../docs/syncytium/10-administration/09-migration.md)
 restructuré — D1030–D1080). Le module est celui du socle : l'exemple ne
 le déclare pas (D1028), il déclare la migration que le module pilote.
 Ce que la mise à jour de l'entrepôt produit, où cela vit, qui le lit.

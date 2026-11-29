@@ -6,7 +6,7 @@ niveaux : les domaines, les rangs du chantier de la documentation, leurs
 un état et une date de fin. Elle est calculée depuis le
 [registre](../conception.md), le [plan du chantier](../documentation.md)
 et le [plan de la documentation](../README.md) par `python tools/plan.py`,
-le 28/11/2026 (D1660).*
+le 29/11/2026 (D1660).*
 
 ## Le sommaire
 
@@ -232,7 +232,7 @@ son rang ; pour le rang en cours, celle de sa dernière décision.
 
 | # | Le titre | L'état | La fin |
 |---|---|---|---|
-| 1 | ce que la configuration et administration.md génèrent | acquise | 25/10/2026 |
+| 1 | ce que la configuration et l'administration et l'exploitation génèrent | acquise | 25/10/2026 |
 | 2 | les procédures | acquise | 25/10/2026 |
 | 3 | la supervision quotidienne | acquise | 25/10/2026 |
 | 4 | le dépannage | acquise | 25/10/2026 |
@@ -274,16 +274,16 @@ réécriture (D1521, D1543). Il est fait quand les trois le sont.
 
 | # | Le titre | L'état | La fin |
 |---|---|---|---|
-| 1 | La configuration et son écriture | fait | 10/11/2026 |
-| 2 | Le modèle et les types | fait | 10/11/2026 |
-| 3 | Le langage d'expression | fait | 31/10/2026 |
-| 4 | Les surfaces et les composants | fait | 10/11/2026 |
-| 5 | Les connecteurs | fait | 10/11/2026 |
-| 6 | Les opérations | fait | 10/11/2026 |
-| 7 | Les droits et la sécurité | fait | 08/11/2026 |
-| 8 | La migration | fait | 22/11/2026 |
-| 9 | Le fonctionnement du moteur | en cours | — |
-| 10 | L'administration et l'exploitation | à faire | — |
+| 1 | La configuration et son écriture | fait | 29/11/2026 |
+| 2 | Le modèle et les types | fait | 29/11/2026 |
+| 3 | Le langage d'expression | fait | 29/11/2026 |
+| 4 | Les surfaces et les composants | fait | 29/11/2026 |
+| 5 | Les connecteurs | fait | 29/11/2026 |
+| 6 | Les opérations | fait | 29/11/2026 |
+| 7 | Les droits et la sécurité | fait | 29/11/2026 |
+| 8 | La migration | fait | 29/11/2026 |
+| 9 | Le fonctionnement du moteur | fait | 28/11/2026 |
+| 10 | L'administration et l'exploitation | en cours | — |
 | 11 | La télémétrie | à faire | — |
 | 12 | La documentation | à faire | — |
 | 13 | Les API et les échanges | à faire | — |

@@ -288,8 +288,8 @@ D2168) :
 - `staging`, le test. C'est la sandbox des versions `beta` :
   l'environnement que le statut `beta` désigne fonctionne en sandbox,
   quel que soit son nom (D907, D2165, D2168). Une préproduction est
-  un environnement de cette sorte : rien ne la distingue d'un staging
-  de façon formelle, le concepteur décide (D2234) ;
+  un environnement de cette sorte : le concepteur la déclare comme un
+  staging, et elle a son propre statut de versions (D2234, D2237) ;
 - `production`, la production active ;
 - `passive`, la production passive du PCA-PRA.
 
@@ -495,6 +495,12 @@ déclaré dans `versions.yml` (D1869). Le bloc `deprecation:` est autre
 chose : il s'écrit sur un élément d'une version en service, un champ,
 une entité, une surface, une opération, et annonce seulement son
 retrait (D1871).
+
+*En proposition (D2237)* : la préproduction a son statut, entre `beta`
+et `production`. Il se nommerait `preproduction`, avec son dossier
+`versions/preproduction/` et son environnement ; une version y
+passerait depuis `beta`, puis vers `production`, par un geste de
+fichier.
 
 Seuls les statuts utilisés se déclarent dans `versions.yml` (D804).
 Aucun n'est obligatoire : `production` peut se déclarer sans `beta`

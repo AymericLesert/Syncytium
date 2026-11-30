@@ -107,7 +107,7 @@ instances (D2208, D2219, D2221) :
 | L'installation | Ses instances d'exécution |
 |---|---|
 | la production | une instance sur `latest`, la dernière version de production ; au besoin, une autre sur une version de production antérieure |
-| la préproduction | une instance sur la version `beta` en passe d'être homologuée |
+| la préproduction | une instance sur la version en passe d'être homologuée, qui a quitté le statut `beta` pour celui de la préproduction (D2237) |
 | un staging, ou plusieurs | une instance sur la version `beta` qui lui est dédiée |
 
 Une version de production antérieure fonctionne par le mécanisme de

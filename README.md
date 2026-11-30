@@ -38,8 +38,10 @@ les hooks ; le cytoplasme est le socle.*
    open source. C'est ce dépôt.
 2. **Un noyau, une solution.** Une application métier décrite sur le
    framework. Le concepteur écrit la description, en YAML.
-3. **La cellule, une instance.** La solution déployée chez une TPE, avec
-   ses données, ses comptes et sa propre vie.
+3. **La cellule, la solution en service.** La solution déployée chez une
+   TPE, avec ses données, ses comptes et sa propre vie : ses
+   installations, une par environnement, et les instances d'exécution
+   qui les font tourner.
 
 Deux rythmes en découlent. Le moteur évolue sur sollicitation, par une
 mise à jour technique. La description évolue à chaud : une nouvelle version

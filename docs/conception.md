@@ -19277,6 +19277,35 @@ avant la synthèse Q16).
 
 ## 11. Journal des échanges
 
+- **2026-11-30 — LA PAUSE : LA FINALITÉ, LA RECHERCHE GÉNÉRALE, L'INSTALLATION ET LA PRÉPRODUCTION SONT ARRÊTÉES ; À LA
+  REPRISE, LA LECTURE DES CHAPITRES 1 À 8, PUIS DU 10 (D2205–D2250, 2250 décisions).** L'auteur : « je marque une pause
+  ... après la pause, nous reprendrons la lecture des chapitres 1 à 8, puis 10 » (D2250). **Ce fil**, « spécification et
+  évolution », s'est ouvert le 29/11 sur un texte apporté par l'auteur et deux propositions d'évolution ; il a pris
+  trente-cinq décisions, mêlées dans la plage à celles de deux autres fils du même dépôt, le lecteur tiers des chapitres
+  1 à 8 (D2203, D2204, D2207, D2209–D2214) et le chapitre 10 (D2215, D2216, D2235, D2239). **La finalité** (D2205,
+  D2217, D2243, D2246) : formaliser un système d'information dans une description structurée, indépendante de son
+  implémentation ; quatre ambitions ; l'implémentation est l'architecture technique et le développement, et les
+  spécifications se partagent avec la communauté ; le texte est au §1 et au README de la racine, où la cellule devient «
+  la solution en service ». **La recherche générale** (D2206, D2218, D2220, D2222, D2223, D2225–D2233, D2244, D2245,
+  D2248) : D226, qui l'avait écartée, est amendée ; une entité y entre par `global_key:`, une clé ou une liste de clés,
+  chacune un champ ou un gabarit, cherché en `strict` ou selon `searchable:` ; un seul écran, ouvert de la page
+  d'accueil et du « ? », aux mêmes résultats — les enregistrements d'abord, en widgets triés par pertinence avec un taux
+  de correspondance, puis la documentation ; la recherche s'appuie aussi sur les champs `searchable:`, sur le `title:`
+  des entités et, par similarité, sur le `hint:` et la `description:` des entités, des champs et des opérations ; le
+  bloc `global_key:` des settings règle la similarité, `0.8`, et le type de comparaison d'une forme courte, en cascade ;
+  le véhicule et la banque déclarent leur clé. **L'installation et l'instance d'exécution** (D2208, D2219, D2221, D2224,
+  D2234, D2236, D2242) : une installation par environnement, une ou plusieurs instances d'exécution par installation,
+  chacune sur une version de la description ; Syncytium se lance en précisant la version, `latest` ou un numéro, et un
+  nom libre ; la version précise l'environnement par son statut ; D801 est amendée, le mode d'exécution disparaît ; le
+  modèle de données est le méta-modèle. **La préproduction** (D2237, D2238, D2240, D2241, D2247, D2249) : un cinquième
+  statut, `preproduction`, entre `beta` et `production`, facultatif, avec son dossier et son environnement en sandbox ;
+  `from:` y est conservé, la recharge y vaut, le passage rejoue les gestes du dépôt d'une beta ; une seule installation
+  de staging. **Le modèle de Claude** : Fable, dans sa dernière version, sans numéro figé. **Trois fils dans le même
+  dossier** : un doublon de numéro, D2206, levé par l'autre fil ; chaque commit de ce fil ne porte que ses lignes.
+  **L'état** : aucune lecture de ce fil n'est en proposition ; l'arbitrage 8 du chapitre 10 a été remis à jour par son
+  fil (D2235). **À la reprise** : la lecture des chapitres 1 à 8 — les dix-sept défauts de sens du lecteur tiers (D2214)
+  et les textes entrés depuis le 29/11, que D2250 liste par fichier — ; puis le chapitre 10, au temps 4, avec ses huit
+  arbitrages.
 - **2026-11-27 — LA PAUSE : LA COMPÉTENCE `doc-coauthoring` TIENT LES SEPT TEMPS D'UN CHAPITRE ; LE CHAPITRE 9 EN EST
   AU TEMPS 4, LA RELECTURE DE L'AUTEUR (D2131–D2133, 2133 décisions).** L'auteur : « je marque une pause ». **La
   compétence** : `.claude/skills/doc-coauthoring/`, la première du dépôt, écrite en proposition (D2131) — `SKILL.md`

@@ -218,23 +218,30 @@ Une forme courte ne donne que le champ, ou le gabarit : la recherche
 est alors `strict`, ou le type que les settings posent par défaut
 (D2231). `global_key:` porte une clé, ou une liste de clés :
 une clé unique s'écrit sans liste, `global_key: siret`.
-Pour un tiers, sa raison sociale, son SIRET et ses contacts, cela
-s'écrit ainsi :
+Pour le tiers de l'entrepôt (le cas 5), sa raison sociale, son SIRET
+et ses contacts commerciaux, cela s'écrirait ainsi :
 
 ```yaml
 # Les clés de la recherche générale
-# La raison sociale et le SIRET, à l'identique ; le nom et le prénom d'un contact, à une faute de frappe près.
+# La raison sociale et le SIRET, à l'identique ; le nom et le prénom des contacts commerciaux, à une faute près.
 global_key:
   - nom
   - siret
   - searchable: similarity[0.8]
-    value: "{contact.nom} {contact.prenom}"
+    value: '"{contacts.nom} {contacts.prenom}" if contacts.fonction = "commercial"'
 ```
 
 Les deux premières clés sont en forme courte : `nom` vaut
 `searchable: strict` et `value: nom`. La troisième s'écrit sur deux
 lignes. Sur une seule ligne, entre accolades, `similarity[0.8]`
 demande des guillemets : les crochets y ont un sens pour YAML.
+
+La valeur de la troisième clé est une expression : un gabarit, que
+suit une condition. Le gabarit assemble le nom et le prénom de chaque
+contact du tiers ; le `if` ne garde que les contacts dont la fonction
+est « commercial ». C'est la forme « valeur `if` condition » du langage
+d'expression : voir
+[les collections](../03-langage/03-collections.md) (D2244).
 
 L'utilisateur saisit « Dupont » dans l'écran. Voici ce que l'écran
 fait de ces clés :

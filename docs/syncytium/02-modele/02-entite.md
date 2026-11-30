@@ -301,7 +301,9 @@ modèle déclare déjà (D2226 à D2228, D2229) :
   qui achète à l'entreprise » ; « le tiers qui achète » mène à l'écran
   du client ;
 - les descriptions des champs et des opérations y entrent aussi, pour
-  ceux auxquels l'utilisateur a accès ;
+  ceux auxquels l'utilisateur a accès, selon ses droits et la
+  confidentialité. Un champ ou une opération trouvé ainsi mène à
+  l'écran de son entité (D2248) ;
 - un réglage dédié pose cette similarité, pour toutes les recherches
   sur les descriptions : `global_key: { similarity: 0.8 }`, dans les
   settings

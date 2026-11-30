@@ -20,7 +20,7 @@ environments/
 │   ├── cleanup.yml                  # le nettoyage des fichiers — les règles de rétention
 └── staging/ …
 versions/
-├── versions.yml                     # <statut>: ~{…} — beta, production, deprecated, forbidden
+├── versions.yml                     # <statut>: ~{…} — beta, preproduction, production, deprecated, forbidden
 ├── beta/
 │   ├── beta.yml                     # environment: staging ; versions: [le pattern]
 │   └── v1.0.0.0/
@@ -289,7 +289,9 @@ D2168) :
   l'environnement que le statut `beta` désigne fonctionne en sandbox,
   quel que soit son nom (D907, D2165, D2168). Une préproduction est
   un environnement de cette sorte : le concepteur la déclare comme un
-  staging, et elle a son propre statut de versions (D2234, D2237) ;
+  staging. Elle a son propre statut de versions, `preproduction`, et
+  fonctionne en sandbox, sur une copie de la base de production
+  (D2234, D2237, D2238) ;
 - `production`, la production active ;
 - `passive`, la production passive du PCA-PRA.
 
@@ -476,9 +478,11 @@ security_advisories:
 
 Le statut d'une version est son emplacement (D338, D340). Déposer une
 version dans un dossier, c'est la publier pour l'environnement de ce
-dossier. Il y a quatre dossiers possibles :
+dossier. Il y a cinq dossiers possibles (D2238) :
 
 - `beta/`, sur le staging ;
+- `preproduction/`, sur la préproduction : la version en passe d'être
+  homologuée ;
 - `production/`, sur la production ;
 - `deprecated/`, les versions dépréciées, conservées ;
 - `forbidden/`, les versions interdites, conservées. Une version que
@@ -486,7 +490,8 @@ dossier. Il y a quatre dossiers possibles :
   moteur y retournerait (D2194).
 
 Il n'y a pas de dossier `sandbox/` (D2165, D2167). Une version `beta`
-fonctionne dans une sandbox, l'environnement que son statut désigne :
+ou `preproduction` fonctionne dans une sandbox, l'environnement que son
+statut désigne :
 voir [la sandbox](../09-moteur/02-ingestion.md#la-sandbox).
 
 Dans `deprecated/`, la dépréciation est effective : la version est
@@ -496,15 +501,11 @@ chose : il s'écrit sur un élément d'une version en service, un champ,
 une entité, une surface, une opération, et annonce seulement son
 retrait (D1871).
 
-*En proposition (D2237)* : la préproduction a son statut, entre `beta`
-et `production`. Il se nommerait `preproduction`, avec son dossier
-`versions/preproduction/` et son environnement ; une version y
-passerait depuis `beta`, puis vers `production`, par un geste de
-fichier.
-
 Seuls les statuts utilisés se déclarent dans `versions.yml` (D804).
 Aucun n'est obligatoire : `production` peut se déclarer sans `beta`
-(D1115). Le statut porte son environnement, et liste ses versions par un
+(D1115), et un projet sans préproduction ne déclare pas
+`preproduction` (D2237, D2238). Le statut porte son environnement, et
+liste ses versions par un
 pattern (D805, D806).
 
 ```yaml
@@ -527,9 +528,12 @@ versions:
 Les transitions sont des gestes de fichier, dans un seul sens (D344,
 D345) :
 
-- `beta` vers `production` ;
+- `beta` vers `preproduction`, quand la version est prête à être
+  homologuée (D2238) ;
+- `preproduction` vers `production` ;
+- `beta` vers `production`, sans passer par la préproduction ;
 - `production` vers `deprecated` ou `forbidden` ;
-- `beta` vers `forbidden` ;
+- `beta` ou `preproduction` vers `forbidden` ;
 - jamais l'inverse ; une même version dans deux dossiers est une erreur.
 
 Les statuts et leurs transitions, dans un seul sens (D344, D345) :
@@ -538,6 +542,9 @@ Les statuts et leurs transitions, dans un seul sens (D344, D345) :
 stateDiagram-v2
     direction LR
     [*] --> beta : la version déposée
+    beta --> preproduction : avant l'homologation
+    preproduction --> production : la promotion
+    preproduction --> forbidden : l'interdiction
     beta --> production : la promotion, from retiré
     beta --> forbidden : l'interdiction
     production --> deprecated : la dépréciation

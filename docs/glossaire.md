@@ -848,10 +848,10 @@ chapitre 7. *(D1823)*
 
 **Installation** — Syncytium mis en place pour un environnement, une
 installation par environnement : une de production, une de
-préproduction, une ou plusieurs de staging. Elle a besoin d'une ou de
+préproduction, une de staging. Elle a besoin d'une ou de
 plusieurs instances d'exécution. *Ex. : l'entrepôt en a deux, la
 production et le staging.*
-*(D16, D2208, D2219, D2221)*
+*(D16, D2208, D2219, D2221, D2238)*
 
 **Instance d'exécution**, ou **instance** — Un serveur que sert un
 démarrage de Syncytium : elle fait fonctionner une version de la
@@ -859,8 +859,9 @@ description, dans une installation. La production a la sienne sur
 `latest`, la dernière version de production, qu'elle suit toujours ;
 une version antérieure
 peut fonctionner à côté, par la compatibilité ascendante, pour
-vérifier un comportement. Chaque version `beta` a la sienne, en
-préproduction ou sur un staging. Elle se lance en précisant sa
+vérifier un comportement. Chaque version `beta` a la sienne, sur le
+staging ; la version en préproduction a la sienne. Elle se lance en
+précisant sa
 version, qui précise l'environnement ; son nom, libre, se donne au
 lancement : `Prod`, `UAT`, `MonApp`. *(D2208, D2219, D2224, D2234)*
 
@@ -1248,6 +1249,12 @@ composition ; l'enfant l'atteint par `owner`. *Ex. : `owner.km_initial`.*
 **Post-zone** — La partie qui suit la zone de saisie d'un champ : la
 devise, le `%`, une unité, une icône. *(D265, D271)*
 
+**Préproduction** (`preproduction`) — Le statut d'une version en passe
+d'être homologuée, entre `beta` et `production`, et l'environnement que
+ce statut nomme. La version y fonctionne en sandbox, sur une copie de
+la base de production, et se lance par son numéro. Le statut est
+facultatif. *(D2219, D2237, D2238)*
+
 **Procédure** (`procedure`) — Une fiche du guide d'exploitation : quand
 et qui, le geste ou la commande, ce qui se passe, ce qui est tracé, ce
 qui peut mal tourner et la position de sécurité ; treize fiches, la
@@ -1266,8 +1273,9 @@ hiérarchie d'héritage, son identité gardée : le tiers devient client à sa
 première commande. Voir État hiérarchique. *(D145, D355)*
 
 **Promotion d'une version** — Le passage d'une version d'un statut au
-suivant, de `beta` vers `production` : un geste de fichier, le dossier
-de la version déplacé. *(D344, D345)*
+suivant, de `beta` vers `preproduction` ou vers `production`, de
+`preproduction` vers `production` : un geste de fichier, le dossier
+de la version déplacé. *(D344, D345, D2238)*
 
 **Propriété** — Une clé portée par un élément de la configuration, qui
 en règle un aspect : `type:`, `label:`, `required:`, `formula:` sur un
@@ -1527,7 +1535,9 @@ dernière version en production, ou la version que `from:` nomme par son
 seul numéro ; sans origine, Syncytium crée le modèle. La copie est migrée, sauf si `version.yml` écrit
 `migrate: false` : les règles de migration ascendantes délivrent alors
 les données dans la forme de la beta. Il n'y a pas de statut ni de
-dossier `sandbox`. *(D907, D2164–D2168, D2171)*
+dossier `sandbox`. Une version au statut `preproduction` fonctionne de
+même en sandbox, sur une copie de la base de production.
+*(D907, D2164–D2168, D2171, D2238)*
 
 **Santé** — Le tableau de bord de l'état de l'instance, accueil de
 l'administrateur, tenu en temps réel et servi aussi par l'API : la
@@ -1730,7 +1740,7 @@ enfreinte refuse et trace. *Ex. : `- end_date >= start_date`.*
 
 **Version (de description)** — Identifiant numérique décrivant la version de la configuration d'une application (x.y.z.w).
 Les nombres permettent de trier par ordre croissant les différentes versions d'une application.
-Chaque version peut avoir l'un des 4 statuts : bêta, production, dépréciée, interdite.
+Chaque version peut avoir l'un des 5 statuts : bêta, préproduction, production, dépréciée, interdite.
 Le fait de déposer une version, nous considérons que la version est publiée. *(D324/D340)*
 Dans la configuration, chaque version fera l'objet d'une entrée et cette entrée est un sous-dossier de l'application. Chaque sous-dossier reprend alors tous les éléments nécessaires au bon fonctionnement de l'application.
 *Ex. : le dossier `v1.0.0.1/`, et son `version.yml`.* *(D322)*

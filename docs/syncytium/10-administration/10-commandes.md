@@ -124,7 +124,7 @@ ce qu'il lance (D2208, D2219, D2224, D2234).
 | Ce que le lancement précise | Ce que cela veut dire |
 |---|---|
 | la version `latest` | la dernière version de production. L'instance suit toujours la version la plus élevée : dès qu'une version plus récente est déposée, elle l'ingère, et migre ses données s'il le faut |
-| une version nommée | cette version-là. C'est obligatoire pour une version `beta` : chacune a son instance. Une version de production antérieure à la dernière se lance aussi par son numéro : elle fonctionne par la compatibilité ascendante, pour vérifier un comportement |
+| une version nommée | cette version-là. C'est obligatoire pour une version `beta` ou `preproduction` : chacune a son instance. Une version de production antérieure à la dernière se lance aussi par son numéro : elle fonctionne par la compatibilité ascendante, pour vérifier un comportement |
 | le nom de l'instance | un nom libre, donné en paramètre d'appel : `Prod`, `UAT`, `MonApp` |
 
 Le lancement ne nomme pas l'environnement : la version le précise, par

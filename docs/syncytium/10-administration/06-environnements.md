@@ -94,7 +94,7 @@ La sauvegarde a son fichier : [la sauvegarde](07-sauvegarde.md).
 ### Les installations et leurs instances
 
 > **Une installation** est Syncytium mis en place pour un
-> environnement : la production, la préproduction, un staging. **Une
+> environnement : la production, la préproduction, le staging. **Une
 > instance d'exécution** est un serveur que sert un démarrage de
 > Syncytium : elle fait fonctionner une version de la description
 > ([glossaire](../../glossaire.md)).
@@ -107,8 +107,8 @@ instances (D2208, D2219, D2221) :
 | L'installation | Ses instances d'exécution |
 |---|---|
 | la production | une instance sur `latest`, la dernière version de production ; au besoin, une autre sur une version de production antérieure |
-| la préproduction | une instance sur la version en passe d'être homologuée, qui a quitté le statut `beta` pour celui de la préproduction (D2237) |
-| un staging, ou plusieurs | une instance sur la version `beta` qui lui est dédiée |
+| la préproduction | une instance sur la version en passe d'être homologuée, au statut `preproduction` (D2237, D2238) |
+| le staging | une instance par version `beta` : chacune a la sienne, sur sa copie de la base |
 
 Une version de production antérieure fonctionne par le mécanisme de
 compatibilité ascendante. Elle n'a pas sa propre base : elle travaille

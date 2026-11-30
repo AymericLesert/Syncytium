@@ -398,6 +398,10 @@ utilise la sandbox, et la sandbox est l'environnement que `beta.yml`
 désigne, quel que soit son nom (D2165, D2167, D2168). Dans l'entrepôt
 (le cas 5), c'est le staging.
 
+Une version au statut `preproduction` fonctionne de même dans une
+sandbox : l'environnement que son statut désigne, sur une copie de la
+base de production (D2237, D2238).
+
 ### L'origine d'une beta
 
 Une version `beta` a une origine : la version dont la base est copiée

@@ -3762,7 +3762,7 @@ rang 10 (D1316).
 ### 1. La page des versions (D1347)
 
 **Ce qu'elle liste** : toutes les versions que le projet connaît, dans
-les quatre dossiers (D340 ; rien ne s'efface, D345), du numéro le plus
+les cinq dossiers (D340, D2238 ; rien ne s'efface, D345), du numéro le plus
 haut au plus bas — le numéro, le statut, l'environnement que le statut
 implique (beta sur le staging, production sur la production), les
 langues, les notes de version écrites (D808, D1096) ; rien de plus sur
@@ -3819,7 +3819,7 @@ source (git, scion,...). Si la documentation veut l'exposer, cela peut
 proposition `repository:` retirée ; *ma lecture* : le concepteur qui
 veut nommer le dépôt l'écrit dans la présentation générale (§6,
 chapitre 1). **Comment il se versionne, calculé** (D1357) : le dossier
-des versions et ses quatre statuts (D324, D340) — déposer une version
+des versions et ses cinq statuts (D324, D340, D2238) — déposer une version
 dans un dossier est le geste, l'ingestion porte le statut (D344) ; par
 version, l'arbre des fichiers tel que l'ingestion l'a lu, les fichiers
 atteints par `~{…}` (D1082), rien d'autre. **Les fichiers après

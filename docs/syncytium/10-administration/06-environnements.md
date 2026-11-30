@@ -2,14 +2,16 @@
 
 > **Un environnement** est un cadre d'exécution hermétique de
 > l'application : la production, où l'on travaille ; le staging, où
-> l'on essaie ; l'instance passive, qui attend en secours. Chacun a ses
-> connecteurs, ses journaux et ses secrets
+> l'on essaie ; la préproduction, où une version s'homologue ; l'instance
+> passive, qui attend en secours. Chacun a ses connecteurs, ses journaux
+> et ses secrets
 > ([glossaire](../../glossaire.md)).
 
 Une application ne vit pas en un seul exemplaire. À côté de celui où
 l'entreprise travaille, il en faut un pour essayer une version sans
-rien risquer, et parfois un autre, prêt à prendre le relais si le
-premier tombe. Ces exemplaires se ressemblent, mais ne doivent jamais
+rien risquer, parfois un autre pour l'homologuer avant de la servir à
+tous, et parfois un dernier, prêt à prendre le relais si le premier
+tombe. Ces exemplaires se ressemblent, mais ne doivent jamais
 se mélanger : un essai n'envoie pas de mail à un vrai client. Le
 chapitre 1 dit comment un environnement s'écrit ; celui-ci dit comment
 on les fait vivre ensemble. Il présente leur nature, puis les trois
@@ -22,7 +24,7 @@ citées entre parenthèses renvoient au
 ## Le sommaire
 
 - [Les environnements d'une instance](#les-environnements-dune-instance)
-  - [Trois natures](#trois-natures)
+  - [Quatre natures](#quatre-natures)
   - [Les installations et leurs instances](#les-installations-et-leurs-instances)
   - [Ce qui est propre à chacun](#ce-qui-est-propre-à-chacun)
 - [La sandbox et ses instances](#la-sandbox-et-ses-instances)
@@ -39,12 +41,13 @@ citées entre parenthèses renvoient au
 
 ## Les environnements d'une instance
 
-### Trois natures
+### Quatre natures
 
 | L'environnement | Son rôle | Les versions qu'il sert |
 |---|---|---|
 | la production active | le quotidien : l'entreprise y travaille | celles du statut `production` |
 | le staging | l'essai : une version s'y éprouve avant d'être promue | celles du statut `beta` |
+| la préproduction | l'homologation : la version en passe d'être servie à tous y reçoit son dernier contrôle | celles du statut `preproduction` |
 | l'instance passive | le secours : elle prend le relais si la production tombe | les mêmes que la production |
 
 Le lien entre un statut de versions et son environnement s'écrit : le
@@ -60,7 +63,9 @@ versions:
   - ~{v[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/version\.yml}
 ```
 
-L'entrepôt a deux environnements, et pas d'instance passive :
+La préproduction est facultative : un projet qui s'en passe promeut ses
+versions de `beta` à `production` (D2237, D2238). L'entrepôt a deux
+environnements, sans préproduction ni instance passive :
 
 ```yaml
 # L'environnement de production
@@ -81,10 +86,12 @@ Les liens entre les environnements, ceux que ce fichier décrit :
 flowchart LR
     P["la production<br/>les versions en service"]
     S["le staging<br/>la sandbox des versions beta"]
+    R["la préproduction<br/>la version à homologuer"]
     I["l'instance passive<br/>dormante"]
     A["une archive<br/>la sauvegarde"]
     P -- "l'origine d'une beta, copiée d'office" --> S
     P -- "syncytium copy, à la demande" --> S
+    P -- "une copie de la base" --> R
     P -- "la réplication" --> I
     P -- "la sauvegarde" --> A
 ```
@@ -152,7 +159,8 @@ de chaque clé est au chapitre 1 :
 ## La sandbox et ses instances
 
 > **La sandbox** est l'environnement fermé où une version `beta`
-> fonctionne : celui que le statut `beta` désigne
+> fonctionne : celui que le statut `beta` désigne. Une version au statut
+> `preproduction` fonctionne de même en sandbox
 > ([glossaire](../../glossaire.md)).
 
 Une version à l'essai ne travaille pas sur les données de la
@@ -161,7 +169,8 @@ origine dans la sandbox, et la porte à la version à l'essai. Ce
 mécanisme est au chapitre 9 :
 [la sandbox](../09-moteur/02-ingestion.md#la-sandbox). Chaque version
 à l'essai a ainsi son instance, lancée sur la base copiée pour elle
-(D2208). Reste à dire comment cette instance vit, et comment elle
+(D2208, D2238). La préproduction fonctionne de la même façon, sur une
+copie de la base de production. Reste à dire comment cette instance vit, et comment elle
 disparaît.
 
 ### L'instance survit à l'arrêt

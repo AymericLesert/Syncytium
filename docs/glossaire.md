@@ -1252,8 +1252,10 @@ devise, le `%`, une unité, une icône. *(D265, D271)*
 **Préproduction** (`preproduction`) — Le statut d'une version en passe
 d'être homologuée, entre `beta` et `production`, et l'environnement que
 ce statut nomme. La version y fonctionne en sandbox, sur une copie de
-la base de production, et se lance par son numéro. Le statut est
-facultatif. *(D2219, D2237, D2238)*
+la base de production, et se lance par son numéro. Elle garde son
+`from:`, retiré seulement à la promotion en production, et se recharge
+comme une beta. Le statut est facultatif.
+*(D2219, D2237, D2238, D2240)*
 
 **Procédure** (`procedure`) — Une fiche du guide d'exploitation : quand
 et qui, le geste ou la commande, ce qui se passe, ce qui est tracé, ce
@@ -1404,10 +1406,11 @@ actifs : un acte exceptionnel de l'administrateur, sous contrôle de
 collision des clés. *(D140, D903)*
 
 **Recharge** (`reload`) — La réinitialisation, à la demande, des
-données d'une version `beta` : la base de l'origine est recopiée dans
+données d'une version `beta` ou `preproduction` : la base de l'origine
+est recopiée dans
 la sandbox, migrée sauf `migrate: false`, et les clés tournent. Un
 geste de l'administrateur ; une version en `production` ne se recharge
-pas. *(D922, D2164, D2168)*
+pas. *(D922, D2164, D2168, D2240)*
 
 **Recherche** (`searchable`) — La manière dont un champ se cherche :
 exacte (`strict`), tolérante aux accents (`normalized`), aux fautes de

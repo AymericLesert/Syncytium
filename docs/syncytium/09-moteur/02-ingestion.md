@@ -162,7 +162,8 @@ Le moteur vérifie ces gestes avant d'ingérer :
 | une même version dans deux dossiers de statut | une erreur (D344) |
 | une transition interdite, de `production` vers `beta` par exemple | une erreur (D344, D345) |
 | une version sous `production` qui porte encore `from:` | une erreur avant l'ingestion : la ligne se retire à la promotion (D928) |
-| une version `beta` dont `from:` nomme une version absente | une erreur : le lien est cassé, le concepteur réécrit `from:` (D928, D2166) |
+| une version `beta` ou `preproduction` dont `from:` nomme une version absente | une erreur : le lien est cassé, le concepteur réécrit `from:` (D928, D2166, D2240) |
+| une version sous `preproduction` qui porte `from:` | rien à signaler : elle garde son origine (D2240) |
 
 Les dossiers sont le geste, l'état ingéré est la vérité : le statut
 d'une version est porté par son ingestion, que le registre consigne
@@ -471,8 +472,9 @@ et la règle ascendante le présente sous le nouveau : voir
 
 ### La recharge
 
-> **La recharge** réinitialise les données d'une version `beta` : elle
-> recopie la base de son origine ([glossaire](../../glossaire.md)).
+> **La recharge** réinitialise les données d'une version `beta` ou
+> `preproduction` : elle recopie la base de son origine
+> ([glossaire](../../glossaire.md)).
 
 Un essai use ses données : après quelques jours, on veut repartir de
 l'origine. Les données d'une beta se réinitialisent donc à la demande
@@ -482,8 +484,8 @@ l'origine. Les données d'une beta se réinitialisent donc à la demande
   `migrate: false`, et rejoue la rotation des clés ;
 - est un geste de l'administrateur, tracé, et consigné au registre des
   versions (D921) ;
-- ne vaut que pour une version `beta` : une version en `production` ne
-  se recharge pas.
+- vaut pour une version `beta` et pour une version en préproduction
+  (D2240) : une version en `production` ne se recharge pas.
 
 La vie de l'instance d'une sandbox, sa conservation, sa suppression et
 ses commandes, relève de l'exploitation : elle est au chapitre 10

@@ -542,8 +542,8 @@ Les statuts et leurs transitions, dans un seul sens (D344, D345) :
 stateDiagram-v2
     direction LR
     [*] --> beta : la version déposée
-    beta --> preproduction : avant l'homologation
-    preproduction --> production : la promotion
+    beta --> preproduction : avant l'homologation, from conservé
+    preproduction --> production : la promotion, from retiré
     preproduction --> forbidden : l'interdiction
     beta --> production : la promotion, from retiré
     beta --> forbidden : l'interdiction

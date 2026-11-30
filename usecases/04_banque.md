@@ -815,3 +815,5 @@ Aucun orphelin.
 **Le 05/11/2026, D1774** : les listes de l'écriture écrivent `actions: [duplicate]`, le verbe du catalogue, et non plus `copy`.
 
 **Le 22/11/2026, D2093** : l'écriture reçoit son identité, `identity: [fichier, numero]` — le champ `fichier` est nouveau, vide pour une écriture saisie ; les règles `002_depots`, `005_ecritures` et `007_soldes` alimentent `fichier: connector.filename` et `numero: connector.line` ; la description de `005_ecritures` ne dit plus « sans identité — création seule » : toute entité porte une identité (D1035).
+
+**Le 30/11/2026, D2245** : `banque/compte/compte.yml` déclare `global_key: numero` — le numéro du compte, en forme courte, cherché à l'identique : le compte entre dans la recherche générale (D2218, D2220).

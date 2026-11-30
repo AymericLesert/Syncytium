@@ -30,6 +30,12 @@ identity: immatriculation
 # Le champ énuméré qui porte les états.
 states: statut
 
+# La clé de la recherche générale
+# Le nom porte la marque et le modèle : il se cherche à une faute de frappe près.
+global_key:
+  searchable: similarity[0.8]
+  value: nom
+
 # Les champs
 # Rangés par groupe.
 fields: ~{fields.yml}
@@ -242,6 +248,17 @@ contact du tiers ; le `if` ne garde que les contacts dont la fonction
 est « commercial ». C'est la forme « valeur `if` condition » du langage
 d'expression : voir
 [les collections](../03-langage/03-collections.md) (D2244).
+
+Deux cas du dépôt déclarent leur clé (D2245). Le véhicule (le cas 3)
+cherche son nom, qui porte la marque et le modèle, à une faute de
+frappe près : l'extrait est en tête de ce fichier. La banque (le cas
+4) cherche le numéro du compte, à l'identique, en forme courte :
+
+```yaml
+# La clé de la recherche générale
+# Le numéro du compte, à l'identique.
+global_key: numero
+```
 
 L'utilisateur saisit « Dupont » dans l'écran. Voici ce que l'écran
 fait de ces clés :

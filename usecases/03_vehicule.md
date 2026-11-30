@@ -843,3 +843,5 @@ Aucun orphelin.
 **Le 05/11/2026, D1771** : le commentaire de tête de `transport/vehicule/operations.yml` dit « le hook porte le code de l'opération », non plus « le hook est l'opération ».
 
 **Le 22/11/2026, D2092** : `transport/entretien/entretien.yml` déclare `identity: numero`, le rang de la ligne dans le journal, au sein du véhicule ; la règle `005_entretiens.yml` alimente `numero:` par `connector.line` et repositionne le compteur par `entretien.numero.update(numero)` ; sa description ne dit plus « sans identité, la création seule » : toute entité porte une identité (D1035).
+
+**Le 30/11/2026, D2245** : `transport/vehicule/vehicule.yml` déclare `global_key:` — le nom, qui porte la marque et le modèle, cherché par `similarity[0.8]` : le véhicule entre dans la recherche générale (D2218, D2220).

@@ -14,6 +14,10 @@ label: "{libelle}"
 # L'identité
 identity: numero
 
+# La clé de la recherche générale
+# Le numéro du compte, à l'identique.
+global_key: numero
+
 # Les champs
 fields:
 

@@ -18,6 +18,12 @@ identity: immatriculation
 # Le champ énuméré qui porte les états.
 states: statut
 
+# La clé de la recherche générale
+# Le nom porte la marque et le modèle : il se cherche à une faute de frappe près.
+global_key:
+  searchable: similarity[0.8]
+  value: nom
+
 # Les champs
 # Rangés par groupe.
 fields: ~{fields.yml}

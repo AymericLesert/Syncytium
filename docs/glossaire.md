@@ -1531,16 +1531,17 @@ la commande, et pour
 changer d'algorithme : c'est le seul geste qui rechiffre ou rehache.
 *(D730, D915, D916)*
 
-**Sandbox** — L'environnement fermé où une version `beta` fonctionne :
-celui que le statut `beta` désigne, le staging dans les cas. La beta y
+**Sandbox** — L'environnement fermé où une version `beta` ou
+`preproduction` fonctionne : celui que son statut désigne, le staging
+pour les betas des cas. La beta y
 a sa propre base, copiée d'office au dépôt depuis son origine : la
 dernière version en production, ou la version que `from:` nomme par son
 seul numéro ; sans origine, Syncytium crée le modèle. La copie est migrée, sauf si `version.yml` écrit
 `migrate: false` : les règles de migration ascendantes délivrent alors
 les données dans la forme de la beta. Il n'y a pas de statut ni de
-dossier `sandbox`. Une version au statut `preproduction` fonctionne de
-même en sandbox, sur une copie de la base de production.
-*(D907, D2164–D2168, D2171, D2238)*
+dossier `sandbox`. La mise en service d'une version en préproduction
+suit celle d'une beta : la base de son origine y est copiée de neuf.
+*(D907, D2164–D2168, D2171, D2238, D2247)*
 
 **Santé** — Le tableau de bord de l'état de l'instance, accueil de
 l'administrateur, tenu en temps réel et servi aussi par l'API : la

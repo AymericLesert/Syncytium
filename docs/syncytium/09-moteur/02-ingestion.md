@@ -15,7 +15,8 @@ fichier suit ce chemin : les étapes d'une ingestion, ses contrôles,
 l'identité d'une version, le registre qui garde la mémoire des essais,
 l'estampille que la base porte, ce qui reste après l'ingestion, dont le
 dossier où le moteur range ce qu'il génère, et enfin la sandbox où
-fonctionne une version `beta`. Les décisions citées entre parenthèses
+fonctionne une version `beta` ou `preproduction`. Les décisions citées
+entre parenthèses
 renvoient au [registre](../../conception.md).
 
 ## Le sommaire
@@ -390,21 +391,18 @@ l'intégrité des références, qui survit à l'effacement (D138, D139).
 
 ## La sandbox
 
-> **La sandbox** est l'environnement fermé où une version `beta`
-> fonctionne : elle y a sa propre base, copiée de celle de son origine
-> ([glossaire](../../glossaire.md)).
+> **La sandbox** est l'environnement fermé où une version `beta` ou
+> `preproduction` fonctionne : elle y a sa propre base, copiée de celle
+> de son origine ([glossaire](../../glossaire.md)).
 
 Une version à l'essai ne doit rien abîmer. Elle ne travaille donc
 jamais sur la base de la production : elle travaille sur une copie,
 dans un environnement à part. Cet environnement est la sandbox. Il n'y
-a pas de dossier `versions/sandbox/` : c'est le statut `beta` qui
-utilise la sandbox, et la sandbox est l'environnement que `beta.yml`
-désigne, quel que soit son nom (D2165, D2167, D2168). Dans l'entrepôt
-(le cas 5), c'est le staging.
-
-Une version au statut `preproduction` fonctionne de même dans une
-sandbox : l'environnement que son statut désigne, sur une copie de la
-base de production (D2237, D2238).
+a pas de dossier `versions/sandbox/` : ce sont les statuts `beta` et
+`preproduction` qui utilisent la sandbox. La sandbox d'une version est
+l'environnement que le fichier de son statut désigne, quel que soit
+son nom (D2165, D2167, D2168, D2238, D2247). Dans l'entrepôt (le cas 5),
+`beta.yml` désigne le staging.
 
 ### L'origine d'une beta
 
@@ -450,6 +448,13 @@ son origine est donc la 1.0.0.0.
 | la copie | la base de la 1.0.0.0 est copiée dans la sandbox, le staging ; l'origine n'est jamais touchée (D907) |
 | la migration, sauf si la version écrit `migrate: false` | la copie est portée à la 1.0.0.1 |
 | la rotation des clés | les valeurs chiffrées copiées sont rechiffrées sous la clé de la sandbox (D915) : voir [la rotation](07-secrets.md#la-rotation-des-clés) |
+
+Le passage d'une version en préproduction suit le même chemin (D2247).
+Le geste de fichier, de `versions/beta/` à `versions/preproduction/`,
+vaut un dépôt : la version change d'environnement, et les quatre gestes
+se rejouent dans la sandbox de la préproduction. La base de l'origine y
+est copiée de neuf : la version n'emporte pas les données de ses
+essais sur le staging.
 
 ### La migration de la copie, au choix du concepteur
 

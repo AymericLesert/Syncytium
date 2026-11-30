@@ -94,8 +94,11 @@ migrées dans la nuit, au créneau le moins fréquenté : voir
 La migration jouée, la version devient sollicitable, par les API et par
 les écrans (D328).
 
-L'application rejoint la version la plus élevée du statut de son mode
-d'exécution : `beta` ou `production` (D801, D2165). Le numéro qui compte
+Une instance lancée sur `latest` rejoint la version de production la
+plus élevée, et la suit : dès qu'une version plus récente est déposée,
+elle l'ingère. Une instance lancée sur un numéro reste sur cette
+version : c'est le cas de toute version `beta` ou `preproduction`
+(D801, D2219, D2234, D2242). Le numéro qui compte
 est celui que `version.yml` porte en tête. Le statut dit
 l'environnement qui sert la version. Dans l'entrepôt, le fichier du
 statut `beta`, `beta.yml`, désigne le staging :

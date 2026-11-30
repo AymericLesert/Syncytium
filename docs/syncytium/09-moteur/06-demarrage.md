@@ -53,8 +53,9 @@ migration de version, sont des instances de la base de données : voir
 | l'estampille | la base est à la version attendue, ou en retard sur elle (D93) | [l'estampille](02-ingestion.md#lestampille) |
 | le dossier des versions | ses statuts et ses transitions sont cohérents (D344) | [la cohérence du dossier](02-ingestion.md#la-cohérence-du-dossier-des-versions) |
 
-Le démarrage une fois acquis, l'application rejoint la version la plus
-élevée de son statut : voir
+Le démarrage une fois acquis, une instance lancée sur `latest` rejoint
+la version de production la plus élevée, et la suit ; une instance
+lancée sur un numéro reste sur cette version (D2242) : voir
 [quand l'ingestion se déclenche](02-ingestion.md#quand-lingestion-se-déclenche).
 
 ### La condition indispensable
